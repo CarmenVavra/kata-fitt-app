@@ -25,3 +25,7 @@ Thumbs.db
 .deploy.env
 /database/database.sqlite
 /storage/framework/phpstan
+
+# Übungsvideos/-medien (Urheberrecht, Dateigröße) – nur lokal bzw. per Upload auf den Server
+/public/exercise-media/*
+!/public/exercise-media/README.md
