@@ -1,0 +1,72 @@
+<?php
+
+namespace Tests\Feature\Auth;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class RegistrationTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_registration_screen_shows_both_steps(): void
+    {
+        $this->get('/registrieren')
+            ->assertOk()
+            ->assertSee('Konto erstellen')
+            ->assertSee('Was hast du zu Hause?')
+            ->assertSee('Bauchmuskeltrainingsrad');
+    }
+
+    public function test_new_users_can_register_with_equipment(): void
+    {
+        $response = $this->post('/registrieren', [
+            'first_name' => 'Petra',
+            'last_name' => 'Winter',
+            'email' => 'Petra.Winter@Example.de',
+            'password' => 'geheim1234',
+            'password_confirmation' => 'geheim1234',
+            'equipment' => ['boxsack', 'hanteln'],
+        ]);
+
+        $response->assertRedirect(route('home'));
+        $this->assertAuthenticated();
+
+        $user = User::where('email', 'petra.winter@example.de')->firstOrFail();
+        $this->assertSame('Petra', $user->first_name);
+        $this->assertEqualsCanonicalizing(['boxsack', 'hanteln'], $user->equipment()->pluck('slug')->all());
+        $this->assertSame('dark', $user->theme);
+    }
+
+    public function test_equipment_can_be_skipped(): void
+    {
+        $this->post('/registrieren', [
+            'first_name' => 'Petra',
+            'last_name' => 'Winter',
+            'email' => 'petra@example.de',
+            'password' => 'geheim1234',
+            'password_confirmation' => 'geheim1234',
+            'equipment' => ['boxsack'],
+            'skip_equipment' => '1',
+        ])->assertRedirect(route('home'));
+
+        $this->assertSame(0, User::firstOrFail()->equipment()->count());
+    }
+
+    public function test_registration_validates_input(): void
+    {
+        User::factory()->create(['email' => 'vergeben@example.de']);
+
+        $this->post('/registrieren', [
+            'first_name' => '',
+            'last_name' => 'Winter',
+            'email' => 'vergeben@example.de',
+            'password' => 'kurz',
+            'password_confirmation' => 'anders',
+            'equipment' => ['koerpergewicht', 'gibtsnicht'],
+        ])->assertSessionHasErrors(['first_name', 'email', 'password', 'equipment.0', 'equipment.1']);
+
+        $this->assertGuest();
+    }
+}

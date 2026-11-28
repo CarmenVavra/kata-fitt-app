@@ -1,0 +1,156 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\WorkoutStatus;
+use App\Notifications\ResetPasswordNotification;
+use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Carbon;
+
+/**
+ * @property int $id
+ * @property string $first_name
+ * @property string $last_name
+ * @property string $email
+ * @property string $theme
+ * @property bool $sound_gong
+ * @property bool $sound_countdown
+ * @property bool $reminder_enabled
+ * @property int $volume
+ * @property int $xp
+ * @property int $current_streak
+ * @property int $longest_streak
+ * @property Carbon|null $last_workout_on
+ * @property-read string $full_name
+ * @property-read string $initials
+ */
+class User extends Authenticatable
+{
+    /** @use HasFactory<UserFactory> */
+    use HasFactory, Notifiable;
+
+    /**
+     * @var list<string>
+     */
+    protected $fillable = [
+        'first_name',
+        'last_name',
+        'email',
+        'password',
+        'theme',
+        'sound_gong',
+        'sound_countdown',
+        'reminder_enabled',
+        'volume',
+    ];
+
+    /**
+     * Standardwerte (entsprechen den DB-Defaults, damit frische Models vollständig sind).
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'theme' => 'dark',
+        'sound_gong' => true,
+        'sound_countdown' => true,
+        'reminder_enabled' => false,
+        'volume' => 2,
+        'xp' => 0,
+        'current_streak' => 0,
+        'longest_streak' => 0,
+    ];
+
+    /**
+     * @var list<string>
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+            'sound_gong' => 'boolean',
+            'sound_countdown' => 'boolean',
+            'reminder_enabled' => 'boolean',
+            'volume' => 'integer',
+            'xp' => 'integer',
+            'current_streak' => 'integer',
+            'longest_streak' => 'integer',
+            'last_workout_on' => 'date',
+        ];
+    }
+
+    /**
+     * @return BelongsToMany<Equipment, $this>
+     */
+    public function equipment(): BelongsToMany
+    {
+        return $this->belongsToMany(Equipment::class);
+    }
+
+    /**
+     * @return HasMany<Workout, $this>
+     */
+    public function workouts(): HasMany
+    {
+        return $this->hasMany(Workout::class);
+    }
+
+    /**
+     * @return HasMany<Workout, $this>
+     */
+    public function completedWorkouts(): HasMany
+    {
+        return $this->workouts()->where('status', WorkoutStatus::Completed->value);
+    }
+
+    /**
+     * @return Attribute<string, never>
+     */
+    protected function fullName(): Attribute
+    {
+        return Attribute::get(fn (): string => trim($this->first_name.' '.$this->last_name));
+    }
+
+    /**
+     * @return Attribute<uppercase-string, never>
+     */
+    protected function initials(): Attribute
+    {
+        return Attribute::get(fn (): string => mb_strtoupper(
+            mb_substr($this->first_name, 0, 1).mb_substr($this->last_name, 0, 1)
+        ));
+    }
+
+    /**
+     * Aktuelle Serie – verfällt, wenn die letzte Einheit zu lange her ist.
+     */
+    public function activeStreak(): int
+    {
+        if ($this->last_workout_on === null) {
+            return 0;
+        }
+
+        $gap = (int) $this->last_workout_on->startOfDay()->diffInDays(today());
+
+        return $gap > (int) config('katafit.streak_max_gap_days') ? 0 : $this->current_streak;
+    }
+
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(new ResetPasswordNotification($token));
+    }
+}

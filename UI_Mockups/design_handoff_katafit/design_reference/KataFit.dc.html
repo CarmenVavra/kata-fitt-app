@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0}button,input{font-family:inherit}a{color:var(--red-text);text-decoration:none}a:hover{color:var(--red-hi);text-decoration:underline}::-webkit-scrollbar{width:0;height:0}</style>
+</helmet>
+<div style="{{ rootStyle }}">
+
+<sc-if value="{{ showSide }}" hint-placeholder-val="{{ false }}">
+<aside data-screen-label="Sidebar" style="width:264px;flex:none;background:var(--surface);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;gap:12px;padding:0 8px 24px">
+<div style="width:44px;height:44px;border-radius:14px;background:var(--red);color:#fff;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center">K</div>
+<div style="font-size:22px;font-weight:800;letter-spacing:-.02em">Kata<span style="color:var(--red-text)">Fit</span></div>
+</div>
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="4">
+<button onClick="{{ n.go }}" style="{{ n.ss }}"><svg viewBox="0 0 24 24" width="22" height="22" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="{{ n.d }}"></path></svg><span>{{ n.long }}</span></button>
+</sc-for>
+<div style="flex:1"></div>
+<button onClick="{{ goProfile }}" style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--raised);border:0;color:var(--text);cursor:pointer;text-align:left">
+<span style="width:44px;height:44px;border-radius:50%;background:var(--red-soft);color:var(--red-text);font-weight:800;display:flex;align-items:center;justify-content:center">PW</span>
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:700">Petra Winter</span><span style="font-size:13px;color:var(--muted)">Weißer Gürtel · 9. Kyu</span></span>
+</button>
+</aside>
+</sc-if>
+
+<sc-if value="{{ showRail }}" hint-placeholder-val="{{ false }}">
+<aside data-screen-label="Navigation Rail" style="width:96px;flex:none;background:var(--surface);border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;align-items:center;gap:8px">
+<div style="width:48px;height:48px;border-radius:15px;background:var(--red);color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:16px">K</div>
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="4">
+<button onClick="{{ n.go }}" style="{{ n.rs }}"><svg viewBox="0 0 24 24" width="24" height="24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="{{ n.d }}"></path></svg><span>{{ n.label }}</span></button>
+</sc-for>
+</aside>
+</sc-if>
+
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;min-height:0">
+
+<sc-if value="{{ topMobile }}" hint-placeholder-val="{{ false }}">
+<header style="flex:none;padding:16px 16px 4px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:12px">
+<div style="flex:1;min-width:0"><div style="font-size:14px;color:var(--muted);font-weight:500">{{ subtitle }}</div><h1 style="margin:0;font-size:25px;line-height:1.15;font-weight:800;letter-spacing:-.02em">{{ title }}</h1></div>
+<div style="display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--raised);border:1px solid var(--line)">
+<button aria-label="Dark Mode" onClick="{{ setDark }}" style="{{ tgDark }}"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.moon }}"></path></svg></button>
+<button aria-label="Light Mode" onClick="{{ setLight }}" style="{{ tgLight }}"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.sun }}"></path></svg></button>
+</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<span style="height:40px;padding:0 14px 0 10px;border-radius:999px;background:var(--amber-soft);color:var(--amber-text);display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700"><span style="width:22px;height:8px;border-radius:2px;background:#F3F4F6;border:1px solid rgba(128,128,128,.5)"></span>Weißer Gürtel · 9. Kyu</span>
+<span style="height:40px;padding:0 14px 0 12px;border-radius:999px;background:var(--green-soft);color:var(--green-text);display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700"><svg viewBox="0 0 24 24" width="18" height="18" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.flame }}"></path></svg>5 Tage Serie</span>
+</div>
+</header>
+</sc-if>
+
+<sc-if value="{{ topWide }}" hint-placeholder-val="{{ false }}">
+<header style="{{ topWideStyle }}">
+<div style="flex:1;min-width:0"><div style="font-size:15px;color:var(--muted);font-weight:500">{{ subtitle }}</div><h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:800;letter-spacing:-.02em">{{ title }}</h1></div>
+<span style="height:44px;padding:0 16px 0 12px;border-radius:999px;background:var(--amber-soft);color:var(--amber-text);display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:700"><span style="width:24px;height:9px;border-radius:2px;background:#F3F4F6;border:1px solid rgba(128,128,128,.5)"></span>Weißer Gürtel · 9. Kyu</span>
+<span style="height:44px;padding:0 16px 0 14px;border-radius:999px;background:var(--green-soft);color:var(--green-text);display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.flame }}"></path></svg>5 Tage Serie</span>
+<div style="display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--raised);border:1px solid var(--line)">
+<button aria-label="Dark Mode" onClick="{{ setDark }}" style="{{ tgDark }}"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.moon }}"></path></svg></button>
+<button aria-label="Light Mode" onClick="{{ setLight }}" style="{{ tgLight }}"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.sun }}"></path></svg></button>
+</div>
+</header>
+</sc-if>
+
+<main style="{{ mainStyle }}">
+
+<sc-if value="{{ isAuth }}" hint-placeholder-val="{{ false }}">
+<div style="{{ authWrap }}">
+<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Brand Panel" style="position:relative;overflow:hidden;background:var(--surface);border-right:1px solid var(--line);padding:56px;display:flex;flex-direction:column;justify-content:space-between;gap:40px">
+<div style="position:absolute;right:-160px;top:-160px;width:480px;height:480px;border-radius:50%;border:44px solid var(--red-soft)"></div>
+<div style="position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;border:2px solid var(--red-soft)"></div>
+<div style="display:flex;align-items:center;gap:14px;position:relative">
+<div style="width:52px;height:52px;border-radius:16px;background:var(--red);color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center">K</div>
+<div style="font-size:28px;font-weight:800;letter-spacing:-.02em">Kata<span style="color:var(--red-text)">Fit</span></div>
+</div>
+<div style="position:relative;display:flex;flex-direction:column;gap:20px;max-width:560px">
+<h2 style="margin:0;font-size:52px;line-height:1.05;font-weight:800;letter-spacing:-.03em">Weniger entscheiden.<br>Mehr trainieren.</h2>
+<p style="margin:0;font-size:19px;color:var(--muted);line-height:1.5">Alle ein bis zwei Tage eine Einheit. KataFit wählt für dich: Karate, Kraft oder Dehnen.</p>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+<sc-for list="{{ rotation }}" as="r" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:18px;background:var(--raised)"><span style="{{ r.badge }}">{{ r.l }}</span><span style="display:flex;flex-direction:column"><span style="font-weight:700;font-size:17px">{{ r.t }}</span><span style="font-size:14px;color:var(--muted)">{{ r.s }}</span></span></div>
+</sc-for>
+</div>
+</div>
+<div style="position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:560px">
+<sc-for list="{{ beltStrip }}" as="b" hint-placeholder-count="7"><div style="{{ b.style }}"></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<div style="{{ authCol }}">
+<div style="width:100%;max-width:{{ authMax }}">
+<sc-if value="{{ notDesktop }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:28px">
+<div style="width:48px;height:48px;border-radius:15px;background:var(--red);color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center">K</div>
+<div style="font-size:26px;font-weight:800;letter-spacing:-.02em">Kata<span style="color:var(--red-text)">Fit</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="Login" style="display:flex;flex-direction:column;gap:20px">
+<div><h1 style="margin:0 0 8px;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.025em">Willkommen zurück</h1><p style="margin:0;font-size:17px;color:var(--muted)">Schön, dich zu sehen. Dein Training wartet.</p></div>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600">E-Mail-Adresse<input type="email" defaultValue="petra.winter@example.de" style="height:56px;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:0 16px;font-size:17px;outline:none" style-focus="border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600">Passwort<input type="password" defaultValue="geheim1234" style="height:56px;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:0 16px;font-size:17px;outline:none" style-focus="border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)"></label>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+<button onClick="{{ toggleRemember }}" style="display:flex;align-items:center;gap:12px;min-height:48px;background:none;border:0;color:var(--text);font-size:15px;font-weight:500;cursor:pointer;padding:0"><span style="{{ rememberBox }}"><sc-if value="{{ remember }}"><svg viewBox="0 0 24 24" width="18" height="18" style="fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.check }}"></path></svg></sc-if></span>Angemeldet bleiben</button>
+<a href="#" onClick="{{ goForgot }}" style="display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:15px">Passwort vergessen?</a>
+</div>
+<button onClick="{{ doLogin }}" style="height:60px;width:100%;border-radius:16px;border:0;background:var(--red);color:#fff;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px" style-hover="background:var(--red-hi)"><svg viewBox="0 0 24 24" width="22" height="22" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.arrow }}"></path></svg>Bei KataFit anmelden</button>
+<p style="margin:0;text-align:center;font-size:16px;color:var(--muted)">Noch kein Konto? <a href="#" onClick="{{ goRegister }}" style="font-weight:700">Jetzt registrieren</a></p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRegister }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Registrierung" style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:8px"><span style="flex:1;height:6px;border-radius:99px;background:var(--red)"></span><span style="{{ step2Bar }}"></span><span style="font-size:13px;font-weight:700;color:var(--muted);margin-left:6px">Schritt {{ step }} von 2</span></div>
+<sc-if value="{{ step1 }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:18px">
+<div><h1 style="margin:0 0 8px;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.025em">Konto erstellen</h1><p style="margin:0;font-size:17px;color:var(--muted)">In einer Minute startklar.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600">Vorname<input type="text" defaultValue="Petra" style="height:56px;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:0 16px;font-size:17px;outline:none" style-focus="border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600">Name<input type="text" defaultValue="Winter" style="height:56px;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:0 16px;font-size:17px;outline:none" style-focus="border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)"></label>
+</div>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600">E-Mail-Adresse<input type="email" defaultValue="petra.winter@example.de" style="height:56px;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:0 16px;font-size:17px;outline:none" style-focus="border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600">Passwort<input type="password" defaultValue="geheim1234" style="height:56px;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:0 16px;font-size:17px;outline:none" style-focus="border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)"><span style="font-size:13px;color:var(--muted);font-weight:400">Mindestens 8 Zeichen</span></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600">Passwort bestätigen<input type="password" defaultValue="geheim1234" style="height:56px;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:0 16px;font-size:17px;outline:none" style-focus="border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)"></label>
+<button onClick="{{ toStep2 }}" style="height:60px;width:100%;border-radius:16px;border:0;background:var(--red);color:#fff;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px" style-hover="background:var(--red-hi)">Weiter<svg viewBox="0 0 24 24" width="22" height="22" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.arrow }}"></path></svg></button>
+<p style="margin:0;text-align:center;font-size:16px;color:var(--muted)">Schon ein Konto? <a href="#" onClick="{{ goLogin }}" style="font-weight:700">Anmelden</a></p>
+</div>
+</sc-if>
+<sc-if value="{{ step2 }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:18px">
+<div><h1 style="margin:0 0 8px;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.025em">Was hast du zu Hause?</h1><p style="margin:0;font-size:17px;color:var(--muted)">So planen wir nur Übungen, die du wirklich machen kannst. Später im Profil änderbar.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+<sc-for list="{{ equipTiles }}" as="g" hint-placeholder-count="6">
+<button onClick="{{ g.go }}" style="{{ g.style }}"><span style="{{ g.iconBox }}"><svg viewBox="0 0 24 24" width="26" height="26" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ g.d }}"></path></svg></span><span style="font-size:15px;font-weight:700;line-height:1.25">{{ g.name }}</span><sc-if value="{{ g.on }}"><span style="position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:#04130D;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.check }}"></path></svg></span></sc-if></button>
+</sc-for>
+</div>
+<button onClick="{{ doLogin }}" style="height:60px;width:100%;border-radius:16px;border:0;background:var(--red);color:#fff;font-size:18px;font-weight:700;cursor:pointer" style-hover="background:var(--red-hi)">Konto erstellen &amp; starten</button>
+<button onClick="{{ doLogin }}" style="height:48px;width:100%;border-radius:14px;border:0;background:transparent;color:var(--muted);font-size:16px;font-weight:600;cursor:pointer">Später auswählen</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isForgot }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Passwort vergessen" style="display:flex;flex-direction:column;gap:20px">
+<a href="#" onClick="{{ goLogin }}" style="display:inline-flex;align-items:center;gap:6px;min-height:48px;font-weight:700;font-size:15px;color:var(--muted)"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.back }}"></path></svg>Zurück zum Login</a>
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div><h1 style="margin:0 0 8px;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.025em">Passwort vergessen?</h1><p style="margin:0;font-size:17px;color:var(--muted);line-height:1.5">Kein Problem. Wir schicken dir einen Link, mit dem du ein neues Passwort setzt.</p></div>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600">E-Mail-Adresse<input type="email" defaultValue="petra.winter@example.de" style="height:56px;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:0 16px;font-size:17px;outline:none" style-focus="border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)"></label>
+<button onClick="{{ doSend }}" style="height:60px;width:100%;border-radius:16px;border:0;background:var(--red);color:#fff;font-size:18px;font-weight:700;cursor:pointer" style-hover="background:var(--red-hi)">Reset-Link senden</button>
+</div>
+</sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="width:72px;height:72px;border-radius:50%;background:var(--green-soft);color:var(--green-text);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="36" height="36" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.check }}"></path></svg></div>
+<div><h1 style="margin:0 0 8px;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.025em">Link wurde gesendet</h1><p style="margin:0;font-size:17px;color:var(--muted);line-height:1.5">Bitte prüfe dein Postfach: <strong style="color:var(--text)">petra.winter@example.de</strong>. Der Link ist 30 Minuten gültig.</p></div>
+<button onClick="{{ goLogin }}" style="height:60px;width:100%;border-radius:16px;border:0;background:var(--red);color:#fff;font-size:18px;font-weight:700;cursor:pointer" style-hover="background:var(--red-hi)">Zurück zum Login</button>
+<button onClick="{{ doResend }}" style="height:48px;width:100%;border-radius:14px;border:0;background:transparent;color:var(--muted);font-size:16px;font-weight:600;cursor:pointer">Keine E-Mail erhalten? Erneut senden</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Heute" style="max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:20px">
+<section style="position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:24px;display:flex;flex-direction:column">
+<div style="position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;border:26px solid var(--red-soft)"></div>
+<div style="position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:2px solid var(--red-soft)"></div>
+<div style="position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="height:28px;padding:0 12px;border-radius:999px;background:var(--red);color:#fff;font-size:13px;font-weight:800;display:inline-flex;align-items:center;letter-spacing:.02em">{{ tagLabel }}</span><span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red-text)">Kein Nachdenken nötig</span></div>
+<h2 style="position:relative;margin:16px 0 6px;font-size:34px;line-height:1.08;font-weight:800;letter-spacing:-.025em">{{ plan.title }}</h2>
+<p style="position:relative;margin:0;font-size:16px;color:var(--muted);line-height:1.45">{{ planSub }}</p>
+<div style="position:relative;display:flex;align-items:center;gap:10px;margin:22px 0 14px"><svg viewBox="0 0 24 24" width="28" height="28" style="fill:none;stroke:var(--green-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.clock }}"></path></svg><span style="font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1">{{ minutes }}<span style="font-size:20px;font-weight:700;color:var(--muted)"> Min.</span></span></div>
+<div style="position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px">
+<sc-for list="{{ planGear }}" as="g" hint-placeholder-count="2">
+<span style="height:36px;padding:0 14px 0 10px;border-radius:999px;background:var(--raised);display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:none;stroke:var(--red-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ g.d }}"></path></svg>{{ g.name }}</span>
+</sc-for>
+</div>
+<button onClick="{{ startWorkout }}" style="position:relative;height:68px;width:100%;border-radius:20px;border:0;background:var(--red);color:#fff;font-size:20px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 10px 28px rgba(225,29,72,.32)" style-hover="background:var(--red-hi)"><svg viewBox="0 0 24 24" width="26" height="26" style="fill:currentColor;stroke:none"><path d="{{ ic.play }}"></path></svg>Heutiges Training starten</button>
+</section>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px">
+<button onClick="{{ toggleTen }}" style="{{ tenStyle }}"><span style="width:48px;height:48px;border-radius:15px;background:var(--green-soft);color:var(--green-text);display:flex;align-items:center;justify-content:center;flex:none"><svg viewBox="0 0 24 24" width="24" height="24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.flame }}"></path></svg></span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700">{{ tenTitle }}</span><span style="font-size:13px;color:var(--muted)">{{ tenSub }}</span></span></button>
+<button onClick="{{ openSheet }}" style="display:flex;align-items:center;gap:14px;padding:16px;min-height:80px;border-radius:20px;background:var(--surface);border:1px solid var(--line);color:var(--text);cursor:pointer;text-align:left" style-hover="background:var(--raised)"><span style="width:48px;height:48px;border-radius:15px;background:var(--raised);color:var(--text);display:flex;align-items:center;justify-content:center;flex:none"><svg viewBox="0 0 24 24" width="24" height="24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.sliders }}"></path></svg></span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700">Geräte &amp; Fokus anpassen</span><span style="font-size:13px;color:var(--muted)">Heute gezielt wählen</span></span></button>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<section style="background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:22px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px"><h3 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em">Heutiger Ablauf</h3><span style="font-size:14px;font-weight:700;color:var(--muted)">4 Phasen · {{ minutes }} Min.</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px">
+<sc-for list="{{ phases }}" as="p" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:var(--raised)"><span style="width:38px;height:38px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none">{{ p.n }}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-weight:700;font-size:16px">{{ p.name }}</span><span style="font-size:13px;color:var(--muted);line-height:1.35">{{ p.desc }}</span></span><span style="font-weight:800;font-size:15px;flex:none">{{ p.mins }}′</span></div>
+</sc-for>
+</div>
+</section>
+<sc-if value="{{ notMobile }}" hint-placeholder-val="{{ false }}">
+<section style="background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:22px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px"><h3 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em">Equipment-Schnellzugriff</h3><a href="#" onClick="{{ goProfile }}" style="font-size:14px;font-weight:700">Verwalten</a></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px">
+<sc-for list="{{ homeGear }}" as="g" hint-placeholder-count="6">
+<div style="{{ g.style }}"><svg viewBox="0 0 24 24" width="26" height="26" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ g.d }}"></path></svg><span style="font-size:14px;font-weight:700;line-height:1.25">{{ g.name }}</span><span style="font-size:12px;color:var(--muted)">{{ g.state }}</span></div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPlayer }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Workout-Player" style="min-height:100%;max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:{{ pgap }}px">
+<div style="display:flex;align-items:center;gap:12px">
+<button onClick="{{ closePlayer }}" style="height:52px;padding:0 18px 0 14px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;flex:none" aria-label="Training beenden"><svg viewBox="0 0 24 24" width="22" height="22" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.x }}"></path></svg>{{ endLabel }}</button>
+<div style="flex:1;min-width:0;text-align:center;font-size:{{ headFs }}px;font-weight:700;line-height:1.25"><span>Übung {{ exNo }} von {{ exN }}</span><span style="color:var(--muted)"> · Phase: </span><span style="color:var(--red-text)">{{ cur.phase }}</span></div>
+<button onClick="{{ toggleSound }}" style="{{ soundBtn }}" aria-label="Gong an/aus"><svg viewBox="0 0 24 24" width="24" height="24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ soundIcon }}"></path></svg></button>
+</div>
+<div style="display:flex;gap:5px"><sc-for list="{{ segs }}" as="s" hint-placeholder-count="10"><span style="{{ s.style }}"></span></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:10px;padding-top:4px">
+<h2 style="margin:0;font-size:{{ titleFs }}px;line-height:1.1;font-weight:800;letter-spacing:-.025em">{{ cur.name }}</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span style="{{ curTag }}">{{ cur.cat }}</span>
+<span style="height:32px;padding:0 14px 0 10px;border-radius:999px;background:var(--raised);display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:none;stroke:var(--red-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ curGearD }}"></path></svg>{{ curGearName }}</span></div>
+</div>
+<div style="flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px;align-items:center">
+<div style="display:flex;flex-direction:column;align-items:center;gap:20px">
+<div style="position:relative;width:100%;max-width:{{ ringMax }}px;aspect-ratio:1/1">
+<svg viewBox="0 0 200 200" style="position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)"><circle cx="100" cy="100" r="90" style="fill:none;stroke:var(--raised);stroke-width:12"></circle><circle cx="100" cy="100" r="90" style="{{ ringProg }}"></circle></svg>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:{{ timerFs }}px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums">{{ clock }}</span><span style="font-size:15px;font-weight:600;color:var(--muted)">von {{ totalClock }}</span></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:440px">
+<button onClick="{{ togglePlay }}" style="grid-column:1/-1;height:72px;border-radius:20px;border:0;background:var(--red);color:#fff;font-size:21px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px" style-hover="background:var(--red-hi)"><svg viewBox="0 0 24 24" width="28" height="28" style="fill:currentColor;stroke:none"><path d="{{ playIcon }}"></path></svg>{{ playLabel }}</button>
+<button onClick="{{ addTime }}" style="height:60px;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px" style-hover="background:var(--raised)"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round"><path d="{{ ic.plus }}"></path></svg>15 Sek.</button>
+<button onClick="{{ skipEx }}" style="height:60px;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px" style-hover="background:var(--raised)"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.skip }}"></path></svg>Überspringen</button>
+</div>
+</div>
+<section style="background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden">
+<div style="{{ mediaStyle }}"><span style="width:64px;height:64px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--text)"><svg viewBox="0 0 24 24" width="26" height="26" style="fill:currentColor;stroke:none"><path d="{{ ic.play }}"></path></svg></span><span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted);letter-spacing:.04em">VIDEO / GIF · {{ cur.name }}</span></div>
+<div style="padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Auf diese 3 Dinge achten</div>
+<sc-for list="{{ tips }}" as="t" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:14px"><span style="width:34px;height:34px;border-radius:50%;background:var(--red-soft);color:var(--red-text);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none">{{ t.n }}</span><span style="font-size:{{ tipFs }}px;font-weight:600;line-height:1.3">{{ t.t }}</span></div>
+</sc-for>
+</div>
+</section>
+</div>
+<div style="display:flex;align-items:center;gap:16px;padding:14px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--line)"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);flex:none">Danach</span><span style="flex:1;min-width:0;font-size:{{ nextFs }}px;font-weight:700">{{ nextText }}</span><svg viewBox="0 0 24 24" width="24" height="24" style="fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="{{ ic.arrow }}"></path></svg></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Abschluss" style="max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start;padding-top:{{ donePad }}px">
+<section style="position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px 24px;display:flex;flex-direction:column;gap:22px">
+<div style="position:absolute;left:50%;top:-150px;width:360px;height:360px;margin-left:-180px;border-radius:50%;border:34px solid var(--green-soft)"></div>
+<div style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">
+<div style="width:84px;height:84px;border-radius:50%;background:var(--green);color:#04130D;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="44" height="44" style="fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.check }}"></path></svg></div>
+<h1 style="margin:10px 0 0;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.025em">Stark gemacht, Petra!</h1>
+<p style="margin:0;font-size:17px;color:var(--muted);text-wrap:balance">Einheit {{ plan.letter }} · {{ plan.title }} · {{ minutes }}&nbsp;Min.</p>
+</div>
+<div style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div style="padding:16px;border-radius:20px;background:var(--amber-soft);display:flex;flex-direction:column;gap:2px"><span style="font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--amber-text);line-height:1.1">+{{ xpGain }}</span><span style="font-size:14px;font-weight:700;color:var(--amber-text)">Dojo-XP verdient</span></div>
+<div style="padding:16px;border-radius:20px;background:var(--green-soft);display:flex;flex-direction:column;gap:2px"><span style="font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--green-text);line-height:1.1;display:flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="28" height="28" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.flame }}"></path></svg>6</span><span style="font-size:14px;font-weight:700;color:var(--green-text)">Tage Serie · neu</span></div>
+</div>
+<div style="position:relative;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:700"><span>Weiß → Gelb · 8. Kyu</span><span style="color:var(--amber-text)">{{ xpNow }} / 500 XP</span></div>
+<div style="height:16px;border-radius:99px;background:var(--raised);overflow:hidden"><div style="{{ xpBar }}"></div></div>
+<span style="font-size:14px;color:var(--muted)">Noch {{ xpLeft }} XP bis zum Gelben Gürtel</span>
+</div>
+</section>
+<section style="background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:22px">
+<div><h2 style="margin:0 0 6px;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.02em">Wie fühlen sich deine Gelenke &amp; deine Energie heute an?</h2><p style="margin:0;font-size:15px;color:var(--muted)">Ehrlich antworten hilft: Die nächste Einheit passt sich sanft an.</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:16px;font-weight:700">Gelenke</div>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px"><sc-for list="{{ jointMoods }}" as="m" hint-placeholder-count="5"><button onClick="{{ m.go }}" aria-label="Gelenke {{ m.n }} von 5" style="{{ m.style }}"><svg viewBox="0 0 24 24" width="34" height="34" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9.5"></circle><path d="M9 9.8h.01M15 9.8h.01"></path><path d="{{ m.d }}"></path></svg><span style="font-size:14px;font-weight:800">{{ m.n }}</span></button></sc-for></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>steif / Schmerzen</span><span>geschmeidig</span></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:16px;font-weight:700">Energie</div>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px"><sc-for list="{{ energyMoods }}" as="m" hint-placeholder-count="5"><button onClick="{{ m.go }}" aria-label="Energie {{ m.n }} von 5" style="{{ m.style }}"><svg viewBox="0 0 24 24" width="34" height="34" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9.5"></circle><path d="M9 9.8h.01M15 9.8h.01"></path><path d="{{ m.d }}"></path></svg><span style="font-size:14px;font-weight:800">{{ m.n }}</span></button></sc-for></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>erschöpft</span><span>voller Energie</span></div></div>
+<div style="{{ moodNote }}">{{ moodText }}</div>
+<button onClick="{{ finishDone }}" style="height:60px;width:100%;border-radius:16px;border:0;background:var(--red);color:#fff;font-size:18px;font-weight:700;cursor:pointer" style-hover="background:var(--red-hi)">Speichern &amp; fertig</button>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLibrary }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Übungen / Dojo" style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px">
+<div style="position:relative"><svg viewBox="0 0 24 24" width="22" height="22" style="position:absolute;left:16px;top:17px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.search }}"></path></svg><input type="text" placeholder="Übung suchen, z. B. Mae-Geri" value="{{ q }}" onChange="{{ setQ }}" style="height:56px;width:100%;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:0 16px 0 50px;font-size:17px;outline:none" style-focus="border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)"></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="{{ chipRow }}"><sc-for list="{{ cats }}" as="c" hint-placeholder-count="6"><button onClick="{{ c.go }}" style="{{ c.style }}">{{ c.name }}</button></sc-for></div>
+<div style="{{ chipRow }}"><sc-for list="{{ gearChips }}" as="c" hint-placeholder-count="7"><button onClick="{{ c.go }}" style="{{ c.style }}"><sc-if value="{{ c.hasIcon }}"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ c.d }}"></path></svg></sc-if>{{ c.name }}</button></sc-for></div>
+</div>
+<div style="font-size:14px;font-weight:600;color:var(--muted)">{{ count }} Übungen</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px">
+<sc-for list="{{ exList }}" as="e" hint-placeholder-count="6">
+<button onClick="{{ e.go }}" style="display:flex;flex-direction:column;text-align:left;padding:0;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;overflow:hidden" style-hover="border-color:var(--red)">
+<div style="position:relative;height:96px;width:100%;background:repeating-linear-gradient(135deg,var(--stripe) 0 10px,transparent 10px 20px),var(--raised);display:flex;align-items:flex-end;padding:10px 12px"><span style="{{ e.tag }}">{{ e.cat }}</span><span style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--muted)">VIDEO</span></div>
+<div style="padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px"><span style="font-size:17px;font-weight:800;line-height:1.25;letter-spacing:-.01em">{{ e.name }}</span>
+<span style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);font-weight:600"><svg viewBox="0 0 24 24" width="18" height="18" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="{{ e.gd }}"></path></svg>{{ e.gname }}</span>
+<span style="display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700"><span style="display:flex;align-items:center;gap:6px;color:var(--muted)"><span style="{{ e.dot }}"></span>{{ e.belt }}</span><span>{{ e.dur }} Sek.</span></span></div>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isProgress }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Fortschritt" style="max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start">
+<section style="grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3 style="margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em">Dein Gürtel-Pfad</h3><span style="font-size:14px;font-weight:700;color:var(--muted)">Aktuell: Weißer Gürtel · 9. Kyu</span></div>
+<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:{{ beltGap }}px"><sc-for list="{{ belts }}" as="b" hint-placeholder-count="7"><div style="display:flex;flex-direction:column;align-items:center;gap:10px"><span style="{{ b.bar }}"></span><span style="{{ b.label }}">{{ b.name }}</span></div></sc-for></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;align-items:end">
+<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:38px;font-weight:800;letter-spacing:-.02em;color:var(--amber-text);line-height:1">340<span style="font-size:18px;color:var(--muted);font-weight:700"> / 500 XP</span></span></div><div style="height:16px;border-radius:99px;background:var(--raised);overflow:hidden"><div style="width:68%;height:100%;border-radius:99px;background:var(--amber)"></div></div></div>
+<div style="padding:14px 16px;border-radius:18px;background:var(--amber-soft);display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-text)">Nächster Meilenstein</span><span style="font-size:16px;font-weight:700">Gelber Gürtel in 160 XP · ca. 3 Einheiten</span></div>
+</div>
+</section>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px">
+<sc-for list="{{ stats }}" as="s" hint-placeholder-count="3"><div style="background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:4px"><span style="{{ s.num }}">{{ s.v }}</span><span style="font-size:14px;font-weight:600;color:var(--muted);line-height:1.3">{{ s.l }}</span></div></sc-for>
+</div>
+<section style="background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:22px"><h3 style="margin:0 0 4px;font-size:18px;font-weight:800">Trainings pro Woche</h3><span style="font-size:14px;color:var(--muted)">Letzte 8 Wochen · Ziel: 3</span>
+<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:8px;align-items:end;height:120px;margin-top:16px"><sc-for list="{{ weeks }}" as="w" hint-placeholder-count="8"><div style="{{ w.bar }}"></div></sc-for></div>
+<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:8px"><sc-for list="{{ weeks }}" as="w" hint-placeholder-count="8"><span style="text-align:center;font-size:12px;font-weight:600;color:var(--muted)">{{ w.kw }}</span></sc-for></div></section>
+</div>
+<section style="background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:baseline;justify-content:space-between"><h3 style="margin:0;font-size:18px;font-weight:800">November 2026</h3><span style="font-size:14px;font-weight:700;color:var(--green-text)">11 Einheiten</span></div>
+<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center"><sc-for list="{{ dow }}" as="d" hint-placeholder-count="7"><span style="font-size:12px;font-weight:700;color:var(--muted);padding-bottom:4px">{{ d }}</span></sc-for><sc-for list="{{ cal }}" as="c" hint-placeholder-count="30"><div style="{{ c.style }}"><span>{{ c.n }}</span><span style="font-size:11px;font-weight:800;line-height:1">{{ c.l }}</span></div></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Zuletzt</div>
+<sc-for list="{{ recent }}" as="r" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--raised)"><span style="{{ r.badge }}">{{ r.l }}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:700;font-size:15px">{{ r.t }}</span><span style="font-size:13px;color:var(--muted)">{{ r.s }}</span></span><span style="font-size:13px;font-weight:700;color:var(--green-text)">{{ r.j }}</span></div></sc-for></div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Profil &amp; Geräte" style="max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:20px">
+<section style="background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:20px;display:flex;align-items:center;gap:16px"><span style="width:64px;height:64px;border-radius:50%;background:var(--red-soft);color:var(--red-text);font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none">PW</span><span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:20px;font-weight:800">Petra Winter</span><span style="font-size:14px;color:var(--muted)">petra.winter@example.de</span><span style="font-size:13px;font-weight:700;color:var(--amber-text)">Weißer Gürtel · 340 XP</span></span></section>
+<section style="background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:20px 20px 12px"><h3 style="margin:0 0 2px;font-size:20px;font-weight:800">Mein Equipment</h3><p style="margin:0 0 8px;font-size:14px;color:var(--muted)">Nur aktive Geräte kommen in deine Pläne.</p>
+<sc-for list="{{ gearRows }}" as="g" hint-placeholder-count="6"><button onClick="{{ g.go }}" style="width:100%;min-height:64px;display:flex;align-items:center;gap:14px;background:none;border:0;border-top:1px solid var(--line);color:var(--text);cursor:pointer;padding:8px 0;text-align:left"><span style="width:44px;height:44px;border-radius:14px;background:var(--raised);color:var(--red-text);display:flex;align-items:center;justify-content:center;flex:none"><svg viewBox="0 0 24 24" width="24" height="24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ g.d }}"></path></svg></span><span style="flex:1;font-size:16px;font-weight:600">{{ g.name }}</span><span style="{{ g.track }}"><span style="{{ g.knob }}"></span></span></button></sc-for></section>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<section style="background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:14px"><h3 style="margin:0;font-size:20px;font-weight:800">Darstellung</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:18px;background:var(--raised)"><button onClick="{{ setDark }}" style="{{ segDark }}"><svg viewBox="0 0 24 24" width="22" height="22" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.moon }}"></path></svg>Dark Mode</button><button onClick="{{ setLight }}" style="{{ segLight }}"><svg viewBox="0 0 24 24" width="22" height="22" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.sun }}"></path></svg>Light Mode</button></div></section>
+<section style="background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:20px 20px 12px"><h3 style="margin:0 0 6px;font-size:20px;font-weight:800">Sound &amp; Erinnerungen</h3>
+<sc-for list="{{ toggles }}" as="g" hint-placeholder-count="3"><button onClick="{{ g.go }}" style="width:100%;min-height:68px;display:flex;align-items:center;gap:14px;background:none;border:0;border-top:1px solid var(--line);color:var(--text);cursor:pointer;padding:8px 0;text-align:left"><span style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:16px;font-weight:600">{{ g.name }}</span><span style="font-size:13px;color:var(--muted)">{{ g.sub }}</span></span><span style="{{ g.track }}"><span style="{{ g.knob }}"></span></span></button></sc-for>
+<div style="border-top:1px solid var(--line);padding:14px 0;display:flex;flex-direction:column;gap:10px"><span style="font-size:16px;font-weight:600">Lautstärke</span><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;border-radius:16px;background:var(--raised)"><sc-for list="{{ vols }}" as="v" hint-placeholder-count="3"><button onClick="{{ v.go }}" style="{{ v.style }}">{{ v.name }}</button></sc-for></div></div></section>
+<button onClick="{{ logout }}" style="height:58px;width:100%;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--red-text);font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px" style-hover="background:var(--red-soft)"><svg viewBox="0 0 24 24" width="22" height="22" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.out }}"></path></svg>Abmelden</button>
+</div>
+</div>
+</sc-if>
+
+</main>
+
+<sc-if value="{{ bottomNav }}" hint-placeholder-val="{{ false }}">
+<nav data-screen-label="Bottom Navigation" style="flex:none;display:flex;gap:4px;padding:8px 8px 14px;background:var(--surface);border-top:1px solid var(--line)">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="4"><button onClick="{{ n.go }}" style="{{ n.bs }}"><svg viewBox="0 0 24 24" width="24" height="24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ n.d }}"></path></svg><span>{{ n.label }}</span></button></sc-for>
+</nav>
+</sc-if>
+</div>
+
+<sc-if value="{{ authToggle }}" hint-placeholder-val="{{ false }}">
+<div style="{{ authTogglePos }}"><div style="display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--raised);border:1px solid var(--line)">
+<button aria-label="Dark Mode" onClick="{{ setDark }}" style="{{ tgDark }}"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.moon }}"></path></svg></button>
+<button aria-label="Light Mode" onClick="{{ setLight }}" style="{{ tgLight }}"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ ic.sun }}"></path></svg></button>
+</div></div>
+</sc-if>
+
+<sc-if value="{{ overlayOn }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;z-index:50">
+<div onClick="{{ closeOverlay }}" style="position:absolute;inset:0;background:var(--scrim)"></div>
+<div style="{{ panelStyle }}">
+<sc-if value="{{ sheetOn }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Fokus anpassen" style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 style="margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em">Geräte &amp; Fokus anpassen</h2><button onClick="{{ closeOverlay }}" aria-label="Schließen" style="width:48px;height:48px;border-radius:50%;border:0;background:var(--raised);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><path d="{{ ic.x }}"></path></svg></button></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Fokus für heute</div>
+<sc-for list="{{ focusCards }}" as="f" hint-placeholder-count="3"><button onClick="{{ f.go }}" style="{{ f.style }}"><span style="{{ f.badge }}">{{ f.l }}</span><span style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:16px;font-weight:700">{{ f.t }}</span><span style="font-size:13px;color:var(--muted)">{{ f.s }}</span></span></button></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Heute nutzen</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ sheetGear }}" as="g" hint-placeholder-count="6"><button onClick="{{ g.go }}" style="{{ g.style }}"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ g.d }}"></path></svg>{{ g.name }}</button></sc-for></div></div>
+<button onClick="{{ closeOverlay }}" style="height:60px;width:100%;border-radius:16px;border:0;background:var(--red);color:#fff;font-size:18px;font-weight:700;cursor:pointer" style-hover="background:var(--red-hi)">Übernehmen</button>
+</div>
+</sc-if>
+<sc-if value="{{ detailOn }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Übungs-Detail" style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><div style="display:flex;flex-direction:column;gap:10px"><span style="{{ det.tag }}">{{ det.cat }}</span><h2 style="margin:0;font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em">{{ det.name }}</h2></div><button onClick="{{ closeOverlay }}" aria-label="Schließen" style="width:48px;height:48px;border-radius:50%;border:0;background:var(--raised);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none"><svg viewBox="0 0 24 24" width="22" height="22" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><path d="{{ ic.x }}"></path></svg></button></div>
+<div style="height:170px;border-radius:20px;background:repeating-linear-gradient(135deg,var(--stripe) 0 12px,transparent 12px 24px),var(--raised);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><span style="width:56px;height:56px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="24" height="24" style="fill:currentColor;stroke:none"><path d="{{ ic.play }}"></path></svg></span><span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)">VIDEO / GIF · {{ det.name }}</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span style="height:34px;padding:0 14px 0 10px;border-radius:999px;background:var(--raised);display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:none;stroke:var(--red-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="{{ det.gd }}"></path></svg>{{ det.gname }}</span><span style="height:34px;padding:0 14px;border-radius:999px;background:var(--amber-soft);color:var(--amber-text);display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700"><span style="{{ det.dot }}"></span>{{ det.belt }}</span><span style="height:34px;padding:0 14px;border-radius:999px;background:var(--raised);display:inline-flex;align-items:center;font-size:14px;font-weight:700">{{ det.dur }} Sek.</span></div>
+<div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Ziel &amp; Fokus</div><div style="font-size:17px;font-weight:600">{{ det.focus }}</div></div>
+<div style="display:flex;flex-direction:column;gap:12px"><div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Schritt für Schritt</div>
+<sc-for list="{{ det.steps }}" as="s" hint-placeholder-count="4"><div style="display:flex;gap:14px;align-items:flex-start"><span style="width:32px;height:32px;border-radius:50%;background:var(--red-soft);color:var(--red-text);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;font-size:15px">{{ s.n }}</span><span style="font-size:16px;line-height:1.45;padding-top:3px">{{ s.t }}</span></div></sc-for></div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;screen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;login&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;login&quot;,&quot;register&quot;,&quot;forgot&quot;,&quot;home&quot;,&quot;player&quot;,&quot;done&quot;,&quot;library&quot;,&quot;progress&quot;,&quot;profile&quot;],&quot;section&quot;:&quot;Ansicht&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;section&quot;:&quot;Ansicht&quot;},&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;tablet&quot;,&quot;desktop&quot;],&quot;section&quot;:&quot;Ansicht&quot;},&quot;height&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;100vh&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Ansicht&quot;},&quot;frozen&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Ansicht&quot;},&quot;focus&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;A&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;A&quot;,&quot;B&quot;,&quot;C&quot;],&quot;section&quot;:&quot;Training&quot;},&quot;ten&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Training&quot;},&quot;step&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:1,&quot;max&quot;:2,&quot;section&quot;:&quot;Zustand&quot;},&quot;sent&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Zustand&quot;},&quot;sheet&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Zustand&quot;},&quot;openEx&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Zustand&quot;},&quot;ex&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:0,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Zustand&quot;},&quot;left&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Zustand&quot;},&quot;joint&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:0,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Zustand&quot;},&quot;energy&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:0,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Zustand&quot;},&quot;cat&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Alle&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Zustand&quot;},&quot;gear&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;all&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Zustand&quot;}}">
+class Component extends DCLogic {
+  state = {screen:null,theme:null,device:null,w:typeof window!=='undefined'?window.innerWidth:1200,step:null,sent:null,equip:{bag:true,dumb:true,band:true,wheel:true,vib:true,bar:true},focus:null,ten:null,sheet:null,gearSel:null,cat:null,gear:null,q:'',open:null,ex:null,left:null,running:true,joint:null,energy:null,remember:true,sound:true,count:true,remind:true,vol:null};
+
+  THEMES = {
+    dark:{'--bg':'#0F1117','--surface':'#181B24','--raised':'#232734','--text':'#F3F4F6','--muted':'#9CA3AF','--line':'rgba(255,255,255,.09)','--red':'#E11D48','--red-hi':'#F43F5E','--red-soft':'rgba(244,63,94,.14)','--red-text':'#FB7185','--green':'#10B981','--green-soft':'rgba(16,185,129,.14)','--green-text':'#34D399','--amber':'#F59E0B','--amber-soft':'rgba(245,158,11,.14)','--amber-text':'#FBBF24','--stripe':'rgba(255,255,255,.045)','--scrim':'rgba(5,6,10,.66)','--shadow':'0 8px 30px rgba(0,0,0,.4)'},
+    light:{'--bg':'#F8FAFC','--surface':'#FFFFFF','--raised':'#EEF2F7','--text':'#0F172A','--muted':'#475569','--line':'rgba(15,23,42,.10)','--red':'#E11D48','--red-hi':'#F43F5E','--red-soft':'rgba(225,29,72,.09)','--red-text':'#BE123C','--green':'#10B981','--green-soft':'rgba(16,185,129,.13)','--green-text':'#047857','--amber':'#F59E0B','--amber-soft':'rgba(245,158,11,.17)','--amber-text':'#92400E','--stripe':'rgba(15,23,42,.045)','--scrim':'rgba(15,23,42,.42)','--shadow':'0 8px 28px rgba(15,23,42,.1)'}
+  };
+  IC = {
+    home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', list:'M4 6h16M4 12h16M4 18h10', chart:'M5 20v-8M12 20V5M19 20V9', user:'M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4 21a8 8 0 0 1 16 0',
+    sun:'M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4', moon:'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',
+    flame:'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 3-7 1 1 2 2 3 2 0-3 0-5 0-7z', play:'M7 4l13 8-13 8z', pause:'M7 4h4v16H7zM13 4h4v16h-4z', skip:'M5 5l10 7-10 7zM19 5v14', plus:'M12 5v14M5 12h14',
+    vol:'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11', mute:'M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6', check:'M5 12l5 5L20 7', arrow:'M5 12h14M13 6l6 6-6 6', x:'M6 6l12 12M18 6L6 18',
+    search:'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M21 21l-5-5', clock:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2', out:'M10 4H5v16h5M15 8l4 4-4 4M19 12H9', back:'M15 6l-6 6 6 6', sliders:'M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6', person:'M12 4a2 2 0 1 0 0 4a2 2 0 1 0 0-4M12 10v6M8 12h8M10 21l2-5 2 5'
+  };
+  GEAR = [
+    {id:'bag',name:'Boxsack',full:'Boxsack',d:'M12 2v4M9 6h6a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3V8a2 2 0 0 1 2-2zM7 11h10'},
+    {id:'dumb',name:'Hanteln 3 kg',full:'2× 3 kg Hanteln',d:'M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11'},
+    {id:'band',name:'Fitnessbänder',full:'Elastische Fitnessbänder',d:'M3 12c2.5-7 5.5 7 9 0s6.5 7 9 0'},
+    {id:'wheel',name:'Bauchrad',full:'Bauchmuskeltrainingsrad',d:'M12 6a6 6 0 1 0 0 12a6 6 0 1 0 0-12M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4M2 12h4M18 12h4'},
+    {id:'vib',name:'Vibrationsboard',full:'Vibrationsboard',d:'M4 15h16a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1zM8 11V7M12 11V4M16 11V7'},
+    {id:'bar',name:'Klimmzugstange',full:'Klimmzugstange',d:'M4 3v18M20 3v18M4 7h16M9 7v4M15 7v4'}
+  ];
+  PLANS = {
+    A:{letter:'A',title:'Karate & Boxsack',sub:'Technik + Cardio',min:28,gear:['bag'],phases:[['Warm-up','Schultern lockern, Puls hochfahren'],['Karate-Technik','Mae-Geri, Gedan-Barai, Oi-Zuki'],['Kraft & Cardio','Boxsack-Kombinationen & Intervalle'],['Cool-down & Dehnen','Hüfte und Schultern lösen']],mins:[4,10,10,4]},
+    B:{letter:'B',title:'Kraft & Core',sub:'Hanteln, Bänder, Klimmzugstange, Bauchrad',min:30,gear:['dumb','band','bar','wheel'],phases:[['Warm-up','Gelenke mobilisieren'],['Oberkörper','Schulterdrücken, Rudern mit Band'],['Core & Zug','Klimmzug-Negative, Bauchrad'],['Cool-down & Dehnen','Rücken und Brust dehnen']],mins:[5,10,10,5]},
+    C:{letter:'C',title:'Mobilität & Dehnen',sub:'Vibrationsboard + Karate-Stretch',min:22,gear:['vib'],phases:[['Warm-up','Sanft ankommen'],['Vibrationsboard','Beine und Hüfte lockern'],['Karate-Stretch','Tiefe Stände & Hüftöffner'],['Atmung & Cool-down','Ruhig ausklingen']],mins:[3,7,8,4]}
+  };
+  EX = [
+    {id:'arm',name:'Armkreisen',cat:'Warm-up',gear:[],dur:30,belt:'Alle Stufen',phase:'Warm-up',focus:'Schultergelenk, obere Rückenmuskulatur',steps:['Hüftbreit stehen, Arme seitlich anheben.','Kleine Kreise vorwärts, dann größer werden.','Nach der Hälfte die Richtung wechseln.','Schultern bleiben tief und locker.'],tips:['Schultern tief halten','Ruhig weiteratmen','Kreise langsam und weit']},
+    {id:'ham',name:'Hampelmann (sanft)',cat:'Warm-up',gear:[],dur:40,belt:'Alle Stufen',phase:'Warm-up',focus:'Kreislauf, Waden, Schultern',steps:['Füße zusammen, Arme am Körper.','Mit kleinem Sprung Beine öffnen, Arme bis Schulterhöhe.','Weich landen, Knie leicht gebeugt.','Im ruhigen Rhythmus weitermachen.'],tips:['Weich landen, Knie locker','Arme nur bis Schulterhöhe','Tempo: Sprechen bleibt möglich']},
+    {id:'mae',name:'Mae-Geri – Vorwärtskick',cat:'Karate-Technik',gear:['bag'],dur:45,belt:'Weiß · 9. Kyu',phase:'Karate-Technik',focus:'Hüftbeuger, Oberschenkel, Gleichgewicht',steps:['Kampfstellung einnehmen, Hände in Deckung.','Knie des Spielbeins zur Brust ziehen.','Fuß aus dem Knie nach vorn schnellen, Ballen trifft.','Sofort einziehen und kontrolliert absetzen.'],tips:['Standbein leicht beugen','Hüfte eindrehen','Körperspannung halten']},
+    {id:'ged',name:'Gedan-Barai – Abwehr unten',cat:'Karate-Technik',gear:[],dur:45,belt:'Weiß · 9. Kyu',phase:'Karate-Technik',focus:'Schulter, Rumpfrotation, Koordination',steps:['Fester Stand, Faust des Auszugsarms an der Hüfte.','Gegenarm zur Gegenschulter führen.','Arm in einem Bogen nach unten ziehen.','Abwehr stoppt über dem vorderen Knie.'],tips:['Gegenarm zieht zur Hüfte','Rotation aus der Mitte','Blick bleibt nach vorn']},
+    {id:'oi',name:'Oi-Zuki – Fauststoß',cat:'Karate-Technik',gear:['bag'],dur:45,belt:'Weiß · 9. Kyu',phase:'Karate-Technik',focus:'Schulter, Trizeps, Rumpf',steps:['Vorwärtsstand, Fäuste an den Hüften.','Mit dem Schritt den Stoß auf Brusthöhe führen.','Faust erst im Treffmoment fest schließen.','Arm einziehen, Stellung halten.'],tips:['Faust erst am Ende fest','Hüfte dreht mit','Handgelenk bleibt gerade']},
+    {id:'gyaku',name:'Gyaku-Zuki am Boxsack',cat:'Cardio',gear:['bag'],dur:60,belt:'Gelb · 8. Kyu',phase:'Kraft & Cardio',focus:'Rumpf, Schultern, Ausdauer',steps:['Hüftbreiter Stand vor dem Sack, Ellbogen nah am Körper.','Hinteren Arm aus der Hüfte stoßen.','Hüfte und Fuß drehen mit.','Hand sofort zurück in Deckung.'],tips:['Standfest, Knie leicht gebeugt','Kraft kommt aus der Hüfte','Nach jedem Schlag in Deckung']},
+    {id:'combo',name:'Boxsack-Kombination',cat:'Cardio',gear:['bag'],dur:60,belt:'Gelb · 8. Kyu',phase:'Kraft & Cardio',focus:'Ausdauer, Koordination, Schultern',steps:['Zwei gerade Schläge, dann ein Kick.','Kurz lösen, Position halten.','Rhythmus aufbauen, Tempo steigern.','Letzte 10 Sekunden locker auslaufen.'],tips:['Vier Aktionen, dann lösen','Beim Schlag ausatmen','Handgelenke gerade halten']},
+    {id:'inter',name:'Boxsack-Intervall',cat:'Cardio',gear:['bag'],dur:45,belt:'Gelb · 8. Kyu',phase:'Kraft & Cardio',focus:'Ausdauer, Fettverbrennung',steps:['20 Sekunden zügig schlagen.','10 Sekunden locker bewegen.','Wiederholen, bis der Timer endet.','Auf gerade Haltung achten.'],tips:['Aktiv 20 / locker 10 Sek.','Rücken gerade, Bauch fest','Bei Atemnot Tempo senken']},
+    {id:'hip',name:'Hüftöffner im Reiterstand',cat:'Dehnen',gear:[],dur:45,belt:'Weiß · 9. Kyu',phase:'Cool-down & Dehnen',focus:'Hüfte, Adduktoren, Oberschenkel',steps:['Breiter Stand, Füße nach außen drehen.','Knie über den Füßen beugen.','Becken ruhig absenken, Rücken lang.','Atmen und 10 Sekunden halten.'],tips:['Rücken bleibt lang','Knie über den Füßen','Nur bis zur angenehmen Dehnung']},
+    {id:'sho',name:'Schulter- & Nackendehnung',cat:'Dehnen',gear:[],dur:45,belt:'Alle Stufen',phase:'Cool-down & Dehnen',focus:'Nacken, Schultern, oberer Rücken',steps:['Aufrecht stehen, einen Arm vor der Brust queren.','Mit dem anderen Arm sanft heranziehen.','Kopf zur Gegenseite neigen.','Nach der Hälfte die Seite wechseln.'],tips:['Schultern bleiben tief','Ruhig weiteratmen','Nicht in die Dehnung wippen']},
+    {id:'press',name:'Schulterdrücken mit 3 kg Hanteln',cat:'Kraft',gear:['dumb'],dur:45,belt:'Weiß · 9. Kyu',phase:'Oberkörper',focus:'Schultern, Trizeps, oberer Rücken',steps:['Hanteln auf Schulterhöhe, Ellbogen unter den Händen.','Bauch fest, Rippen unten.','Hanteln kontrolliert nach oben drücken.','Zwei Sekunden langsam senken.'],tips:['Bauch fest, Rippen unten','Nicht ins Hohlkreuz','Langsam senken']},
+    {id:'row',name:'Rudern mit Fitnessband',cat:'Kraft',gear:['band'],dur:45,belt:'Weiß · 9. Kyu',phase:'Oberkörper',focus:'Oberer Rücken, Bizeps, Haltung',steps:['Band um die Füße legen, aufrecht sitzen.','Ellbogen eng am Körper nach hinten ziehen.','Schulterblätter zusammenführen.','Langsam zurück, Spannung halten.'],tips:['Schultern tief halten','Ellbogen eng führen','Nicht mit dem Rücken schwingen']},
+    {id:'pull',name:'Klimmzug – langsames Ablassen',cat:'Kraft',gear:['bar'],dur:30,belt:'Gelb · 8. Kyu',phase:'Core & Zug',focus:'Latissimus, Bizeps, Griffkraft',steps:['Mit Hilfe einer Stufe in die obere Position.','Körper anspannen, Beine leicht vor.','In fünf Sekunden kontrolliert absenken.','Unten lösen, kurz atmen, neu starten.'],tips:['Fünf Sekunden ablassen','Schultern weg von den Ohren','Griff fest, Körper gespannt']},
+    {id:'wheel',name:'Bauchrad – kniend',cat:'Kraft',gear:['wheel'],dur:30,belt:'Gelb · 8. Kyu',phase:'Core & Zug',focus:'Tiefe Bauchmuskeln, Rumpfstabilität',steps:['Auf eine Matte knien, Rad unter den Schultern.','Becken leicht kippen, Bauch anspannen.','Nur so weit rollen, wie der Rücken gerade bleibt.','Mit der Bauchmuskulatur zurückziehen.'],tips:['Kleiner Weg zuerst','Becken gekippt halten','Kein Hohlkreuz']},
+    {id:'vib',name:'Kniebeuge auf dem Vibrationsboard',cat:'Dehnen',gear:['vib'],dur:45,belt:'Weiß · 9. Kyu',phase:'Vibrationsboard',focus:'Beine, Gelenkbeweglichkeit, Durchblutung',steps:['Mittig auf das Board, niedrigste Stufe wählen.','Knie weich, Füße schulterbreit.','Langsam in eine halbe Kniebeuge sinken.','Atmen und locker durch die Beine federn.'],tips:['Knie immer weich','Niedrige Stufe wählen','Oberkörper aufrecht']}
+  ];
+  SEQ = ['arm','ham','mae','ged','oi','gyaku','combo','inter','hip','sho'];
+  MOUTH = ['M8 16.5 Q12 12.5 16 16.5','M8 16 Q12 14 16 16','M8.5 15.5h7','M8 14.5 Q12 18 16 14.5','M8 14 Q12 20 16 14'];
+  BELTS = [{n:'Weiß',c:'#F3F4F6'},{n:'Gelb',c:'#FACC15'},{n:'Orange',c:'#FB923C'},{n:'Grün',c:'#22C55E'},{n:'Blau',c:'#3B82F6'},{n:'Braun',c:'#92400E'},{n:'Schwarz',c:'#0A0B0F'}];
+
+  P(k,d){const v=this.props[k];return v===undefined||v===null||v===''?d:v}
+  B(v){return v===true||v==='true'}
+  get screen(){return this.state.screen??this.P('screen','login')}
+  get theme(){return this.state.theme??this.P('theme','dark')}
+  get device(){const d=this.state.device??this.P('device','auto');if(d!=='auto')return d;const w=this.state.w;return w<700?'mobile':w<1100?'tablet':'desktop'}
+  get exi(){return Number(this.state.ex??this.P('ex',0))}
+  get left(){const c=this.EX.find(e=>e.id===this.SEQ[Math.min(this.exi,this.SEQ.length-1)]);return Number(this.state.left??this.P('left',c.dur))}
+  onResize = () => this.setState({w:window.innerWidth});
+  componentDidMount(){window.addEventListener('resize',this.onResize);if(!this.B(this.props.frozen))this.iv=setInterval(()=>this.tick(),1000);this.syncBody()}
+  componentDidUpdate(){this.syncBody()}
+  componentWillUnmount(){window.removeEventListener('resize',this.onResize);clearInterval(this.iv)}
+  syncBody(){if(this.P('device','auto')==='auto'&&typeof document!=='undefined')document.body.style.background=this.THEMES[this.theme]['--bg']}
+  tick(){if(this.screen!=='player'||!this.state.running)return;const l=this.left-1;if(l<=0)this.nextEx();else this.setState({left:l})}
+  nextEx(){const e=this.exi+1;if(e>=this.SEQ.length)this.setState({screen:'done',ex:null,left:null});else this.setState({ex:e,left:this.EX.find(x=>x.id===this.SEQ[e]).dur})}
+
+  renderVals(){
+    const ic=this.IC, T=this.THEMES[this.theme], th=this.theme, dev=this.device, mob=dev==='mobile', tab=dev==='tablet', desk=dev==='desktop', s=this.screen;
+    const set=o=>()=>this.setState(o);
+    const nav_=(e,f)=>e=>{e.preventDefault();f()};
+    const isAuth=s==='login'||s==='register'||s==='forgot';
+    const hasNav=['home','library','progress','profile'].includes(s);
+    const hv=this.P('height','100vh'), H=/^\d+$/.test(String(hv))?Number(hv):hv;
+    const rootStyle={...T,position:'relative',display:'flex',width:'100%',height:H,overflow:'hidden',background:'var(--bg)',color:'var(--text)',fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif",fontSize:16,lineHeight:1.4,WebkitFontSmoothing:'antialiased'};
+    const gmap=Object.fromEntries(this.GEAR.map(g=>[g.id,g]));
+    const catSt=c=>c==='Karate-Technik'?{background:'var(--red-soft)',color:'var(--red-text)'}:c==='Dehnen'?{background:'var(--green-soft)',color:'var(--green-text)'}:{background:'var(--raised)',color:'var(--text)'};
+    const tagBase={display:'inline-flex',alignItems:'center',alignSelf:'flex-start',height:28,padding:'0 12px',borderRadius:999,fontSize:13,fontWeight:700};
+    const sw=on=>({track:{width:56,height:32,borderRadius:999,padding:3,background:on?'var(--green)':'var(--raised)',display:'flex',alignItems:'center',justifyContent:on?'flex-end':'flex-start',flex:'none',boxShadow:on?'none':'inset 0 0 0 1px var(--line)'},knob:{width:26,height:26,borderRadius:'50%',background:on?'#fff':'var(--muted)'}});
+    const beltDot=b=>({width:12,height:12,borderRadius:'50%',background:b.startsWith('Weiß')?'#F3F4F6':b.startsWith('Gelb')?'#FACC15':'var(--muted)',border:'1px solid rgba(128,128,128,.5)',flex:'none'});
+
+    const NAV=[{id:'home',label:'Heute',long:'Heute',d:ic.home},{id:'library',label:'Dojo',long:'Übungen & Dojo',d:ic.list},{id:'progress',label:'Fortschritt',long:'Fortschritt',d:ic.chart},{id:'profile',label:'Profil',long:'Profil & Geräte',d:ic.user}];
+    const nav=NAV.map(n=>{const a=s===n.id;return {...n,go:set({screen:n.id,open:'',sheet:''}),
+      bs:{flex:1,height:60,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:4,border:0,borderRadius:16,background:a?'var(--red-soft)':'transparent',color:a?'var(--red-text)':'var(--muted)',fontSize:13,fontWeight:a?800:600,cursor:'pointer'},
+      rs:{width:76,height:72,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:5,border:0,borderRadius:18,background:a?'var(--red-soft)':'transparent',color:a?'var(--red-text)':'var(--muted)',fontSize:12,fontWeight:a?800:600,cursor:'pointer'},
+      ss:{height:54,display:'flex',alignItems:'center',gap:14,padding:'0 16px',border:0,borderRadius:16,background:a?'var(--red-soft)':'transparent',color:a?'var(--red-text)':'var(--text)',fontSize:16,fontWeight:a?800:600,cursor:'pointer',textAlign:'left'}}});
+    const titles={home:['Hallo Petra · Sa., 28. November','Bereit für deine Einheit?'],library:['15 Übungen','Übungen & Dojo'],progress:['Dein Weg zum Gelben Gürtel','Fortschritt'],profile:['Einstellungen','Profil & Geräte']};
+    const tg=on=>({width:42,height:42,borderRadius:'50%',border:0,display:'flex',alignItems:'center',justifyContent:'center',background:on?'var(--red)':'transparent',color:on?'#fff':'var(--muted)',cursor:'pointer'});
+    const seg=on=>({height:52,borderRadius:14,border:0,display:'flex',alignItems:'center',justifyContent:'center',gap:10,fontSize:16,fontWeight:700,cursor:'pointer',background:on?'var(--surface)':'transparent',color:on?'var(--text)':'var(--muted)',boxShadow:on?'0 1px 4px rgba(0,0,0,.25)':'none'});
+
+    let pad=mob?'16px 16px 24px':tab?'24px 32px 32px':'28px 40px 40px';
+    if(isAuth)pad=0; if(s==='player')pad=mob?'12px 16px 16px':tab?'20px 32px 24px':'24px 40px 28px';
+
+    // plan
+    const fk=this.state.focus??this.P('focus','A'), plan=this.PLANS[fk], ten=this.state.ten??this.B(this.props.ten);
+    const minutes=ten?10:plan.min;
+    const tenMins=[2,4,3,1];
+    const phases=plan.phases.map((p,i)=>({n:i+1,name:p[0],desc:p[1],mins:ten?tenMins[i]:plan.mins[i]}));
+    const curGearIds=this.state.gearSel||plan.gear;
+    const planGear=curGearIds.map(id=>gmap[id]);
+    const homeGear=this.GEAR.map(g=>{const on=curGearIds.includes(g.id);return {...g,state:on?'Heute dabei':'Heute nicht',style:{position:'relative',display:'flex',flexDirection:'column',gap:6,padding:14,borderRadius:18,background:on?'var(--red-soft)':'var(--raised)',color:on?'var(--red-text)':'var(--muted)',border:on?'1px solid var(--red)':'1px solid transparent',opacity:on?1:.75}}});
+    const sheetGear=this.GEAR.map(g=>{const on=curGearIds.includes(g.id);return {...g,go:()=>this.setState({gearSel:on?curGearIds.filter(x=>x!==g.id):[...curGearIds,g.id]}),style:{height:48,padding:'0 16px 0 12px',borderRadius:999,display:'inline-flex',alignItems:'center',gap:8,fontSize:15,fontWeight:700,cursor:'pointer',background:on?'var(--red-soft)':'var(--surface)',color:on?'var(--red-text)':'var(--text)',border:on?'1px solid var(--red)':'1px solid var(--line)'}}});
+    const focusCards=['A','B','C'].map(k=>{const p=this.PLANS[k],on=k===fk;return {l:k,t:p.title,s:p.min+' Min. · '+p.sub,go:set({focus:k,gearSel:null}),badge:{width:44,height:44,borderRadius:'50%',background:on?'var(--red)':'var(--raised)',color:on?'#fff':'var(--text)',fontWeight:800,display:'flex',alignItems:'center',justifyContent:'center',flex:'none'},style:{display:'flex',alignItems:'center',gap:14,padding:'12px 16px',minHeight:72,borderRadius:18,textAlign:'left',cursor:'pointer',width:'100%',color:'var(--text)',background:on?'var(--red-soft)':'var(--surface)',border:on?'1px solid var(--red)':'1px solid var(--line)'}}});
+    const tenOn=ten;
+    const tenStyle={display:'flex',alignItems:'center',gap:14,padding:16,minHeight:80,borderRadius:20,background:tenOn?'var(--green-soft)':'var(--surface)',border:tenOn?'1px solid var(--green)':'1px solid var(--line)',color:'var(--text)',cursor:'pointer',textAlign:'left'};
+
+    // player
+    const exi=Math.min(this.exi,this.SEQ.length-1), cur=this.EX.find(e=>e.id===this.SEQ[exi]), nxt=this.EX.find(e=>e.id===this.SEQ[exi+1]);
+    const left=this.left, C=565.49, fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+    const running=this.state.running, snd=this.state.sound;
+    const curG=cur.gear[0]?gmap[cur.gear[0]]:null;
+    const segs=this.SEQ.map((_,i)=>({style:{flex:1,height:10,borderRadius:99,background:i<exi?'var(--green)':i===exi?'var(--red)':'var(--raised)'}}));
+
+    // done
+    const joint=Number(this.state.joint??this.P('joint',0)), energy=Number(this.state.energy??this.P('energy',0));
+    const moods=(key,val)=>[1,2,3,4,5].map(n=>({n,d:this.MOUTH[n-1],go:set({[key]:n}),style:{height:84,borderRadius:18,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:4,cursor:'pointer',border:val===n?'2px solid var(--red)':'2px solid var(--line)',background:val===n?'var(--red-soft)':'var(--surface)',color:val===n?'var(--red-text)':'var(--muted)'}}));
+    const xpGain=ten?40:85, xpNow=340+xpGain, low=(joint>0&&joint<=2)||(energy>0&&energy<=2), picked=joint>0&&energy>0;
+    const moodNote={padding:'14px 16px',borderRadius:16,fontSize:15,fontWeight:600,lineHeight:1.4,background:low?'var(--amber-soft)':'var(--green-soft)',color:low?'var(--amber-text)':'var(--green-text)',display:picked?'block':'none'};
+
+    // library
+    const cat=this.state.cat??this.P('cat','Alle'), gsel=this.state.gear??this.P('gear','all'), q=(this.state.q||'').toLowerCase();
+    const exFiltered=this.EX.filter(e=>(cat==='Alle'||e.cat===cat)&&(gsel==='all'||e.gear.includes(gsel))&&(!q||e.name.toLowerCase().includes(q)));
+    const chip=on=>({height:44,padding:'0 16px',borderRadius:999,display:'inline-flex',alignItems:'center',gap:8,flex:'none',whiteSpace:'nowrap',fontSize:15,fontWeight:700,cursor:'pointer',background:on?'var(--red-soft)':'var(--surface)',color:on?'var(--red-text)':'var(--text)',border:on?'1px solid var(--red)':'1px solid var(--line)'});
+    const cats=['Alle','Karate-Technik','Kraft','Cardio','Dehnen','Warm-up'].map(c=>({name:c,go:set({cat:c}),style:chip(cat===c)}));
+    const gearChips=[{id:'all',name:'Alle Geräte',d:'',hasIcon:false},...this.GEAR.map(g=>({id:g.id,name:g.name,d:g.d,hasIcon:true}))].map(g=>({...g,go:set({gear:g.id}),style:chip(gsel===g.id)}));
+    const exView=e=>{const g=e.gear[0]?gmap[e.gear[0]]:null;return {...e,tag:{...tagBase,...catSt(e.cat)},gname:g?g.full:'Ohne Gerät',gd:g?g.d:ic.person,dot:beltDot(e.belt),go:set({open:e.id})}};
+    const exList=exFiltered.map(exView);
+    const openId=this.state.open??this.P('openEx','');
+    const detRaw=this.EX.find(e=>e.id===openId);
+    const det=detRaw?{...exView(detRaw),steps:detRaw.steps.map((t,i)=>({n:i+1,t}))}:{tag:{},steps:[],dot:{}};
+    const sheetId=this.state.sheet??this.P('sheet','');
+    const sheetOn=s==='home'&&sheetId==='adjust', detailOn=s==='library'&&!!detRaw;
+
+    // progress
+    const done={3:'B',5:'C',8:'A',10:'B',12:'C',14:'A',19:'B',21:'C',23:'A',25:'B',27:'C'};
+    const cal=[];for(let i=0;i<6;i++)cal.push({n:'',l:'',style:{height:46}});
+    for(let d=1;d<=30;d++){const l=done[d],td=d===28,fut=d>28;cal.push({n:d,l:l||(td?'A':''),style:{height:46,borderRadius:12,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:1,fontSize:14,fontWeight:600,background:l?'var(--green-soft)':'transparent',color:l?'var(--green-text)':fut?'var(--muted)':'var(--text)',border:td?'2px solid var(--red)':'2px solid transparent',opacity:fut?.6:1}})}
+    const belts=this.BELTS.map((b,i)=>({name:b.n,bar:{width:'100%',height:20,borderRadius:5,background:b.c,border:'1px solid rgba(128,128,128,.4)',opacity:i===0?1:.5,boxShadow:i===0?'0 0 0 3px var(--surface),0 0 0 5px var(--red)':'none'},label:{fontSize:mob?11.5:14,fontWeight:i===0?800:600,color:i===0?'var(--red-text)':'var(--muted)'}}));
+    const beltStrip=this.BELTS.map((b,i)=>({style:{height:14,borderRadius:4,background:b.c,opacity:i===0?1:.5,border:'1px solid rgba(128,128,128,.4)'}}));
+    const wk=[2,3,3,2,3,3,2,3];
+    const weeks=wk.map((v,i)=>({kw:'KW'+(41+i),bar:{height:v/3*100+'%',borderRadius:8,background:i===7?'var(--red)':'var(--green)',opacity:i===7?1:.75}}));
+    const statNum=c=>({fontSize:36,fontWeight:800,letterSpacing:'-.02em',lineHeight:1.1,color:c});
+    const stats=[{v:'3',l:'Trainings diese Woche',num:statNum('var(--green-text)')},{v:'80',l:'Aktive Minuten',num:statNum('var(--text)')},{v:'12',l:'Längste Serie (Tage)',num:statNum('var(--amber-text)')}];
+    const lb=(c)=>({width:40,height:40,borderRadius:'50%',background:c,color:'var(--text)',fontWeight:800,display:'flex',alignItems:'center',justifyContent:'center',flex:'none'});
+    const recent=[{l:'C',t:'Fr., 27. Nov. · Mobilität & Dehnen',s:'22 Min. · Vibrationsboard',j:'Gelenke 4/5'},{l:'B',t:'Mi., 25. Nov. · Kraft & Core',s:'30 Min. · Hanteln, Klimmzugstange',j:'Gelenke 3/5'},{l:'A',t:'Mo., 23. Nov. · Karate & Boxsack',s:'28 Min. · Boxsack',j:'Gelenke 4/5'}].map(r=>({...r,badge:{width:40,height:40,borderRadius:12,background:'var(--green-soft)',color:'var(--green-text)',fontWeight:800,display:'flex',alignItems:'center',justifyContent:'center',flex:'none'}}));
+
+    // profile
+    const eq=this.state.equip;
+    const gearRows=this.GEAR.map(g=>({...g,name:g.full,go:()=>this.setState({equip:{...eq,[g.id]:!eq[g.id]}}),...(()=>{const x=sw(eq[g.id]);return {track:x.track,knob:x.knob}})()}));
+    const equipTiles=this.GEAR.map(g=>({...g,name:g.full,on:eq[g.id],go:()=>this.setState({equip:{...eq,[g.id]:!eq[g.id]}}),style:{position:'relative',minHeight:128,padding:14,borderRadius:20,display:'flex',flexDirection:'column',alignItems:'flex-start',justifyContent:'space-between',gap:12,textAlign:'left',cursor:'pointer',color:'var(--text)',background:eq[g.id]?'var(--green-soft)':'var(--surface)',border:eq[g.id]?'1.5px solid var(--green)':'1px solid var(--line)'},iconBox:{width:48,height:48,borderRadius:15,background:eq[g.id]?'var(--surface)':'var(--raised)',color:eq[g.id]?'var(--green-text)':'var(--muted)',display:'flex',alignItems:'center',justifyContent:'center'}}));
+    const tgl=(name,sub,key)=>{const x=sw(this.state[key]);return {name,sub,go:()=>this.setState({[key]:!this.state[key]}),track:x.track,knob:x.knob}};
+    const toggles=[tgl('Gong bei Start & Ende','Klarer Ton pro Übung','sound'),tgl('Countdown-Töne','Piepton in den letzten 3 Sekunden','count'),tgl('Trainingserinnerung','Heute, 18:00 · nur an Trainingstagen','remind')];
+    const vol=Number(this.state.vol??2);
+    const vols=['Leise','Mittel','Laut'].map((n,i)=>({name:n,go:set({vol:i+1}),style:{...seg(vol===i+1),height:48,fontSize:15}}));
+    const rotation=[['A','Karate & Boxsack','Technik + Cardio'],['B','Kraft & Core','Hanteln, Bänder, Klimmzugstange, Bauchrad'],['C','Mobilität & Dehnen','Vibrationsboard + Karate-Stretch']].map(r=>({l:r[0],t:r[1],s:r[2],badge:{width:44,height:44,borderRadius:'50%',background:'var(--red)',color:'#fff',fontWeight:800,display:'flex',alignItems:'center',justifyContent:'center',flex:'none'}}));
+
+    const step=Number(this.state.step??this.P('step',1)), sent=this.state.sent??this.B(this.props.sent);
+    const overlayOn=sheetOn||detailOn;
+    const panelStyle=mob?{position:'absolute',left:0,right:0,bottom:0,maxHeight:'90%',overflowY:'auto',overflowX:'hidden',scrollbarWidth:'none',background:'var(--surface)',borderRadius:'28px 28px 0 0',borderTop:'1px solid var(--line)',boxShadow:'var(--shadow)',padding:'22px 20px 28px'}:{position:'absolute',top:0,right:0,bottom:0,width:480,maxWidth:'100%',overflowY:'auto',overflowX:'hidden',scrollbarWidth:'none',background:'var(--surface)',borderLeft:'1px solid var(--line)',boxShadow:'var(--shadow)',padding:'28px 28px 32px'};
+
+    return {
+      rootStyle, ic, nav, isAuth,
+      showSide:desk&&hasNav, showRail:tab&&hasNav, topMobile:mob&&hasNav, topWide:!mob&&hasNav, bottomNav:mob&&hasNav,
+      topWideStyle:{flex:'none',display:'flex',alignItems:'center',gap:14,padding:tab?'24px 32px 0':'28px 40px 0'},
+      title:(titles[s]||['',''])[1], subtitle:(titles[s]||['',''])[0],
+      tgDark:tg(th==='dark'), tgLight:tg(th==='light'), segDark:seg(th==='dark'), segLight:seg(th==='light'),
+      setDark:set({theme:'dark'}), setLight:set({theme:'light'}),
+      mainStyle:{flex:1,minHeight:0,overflowY:'auto',overflowX:'hidden',scrollbarWidth:'none',padding:pad}, tagLabel:'Tag '+plan.letter,
+      authToggle:isAuth, authTogglePos:{position:'absolute',top:mob?14:24,right:mob?16:32,zIndex:5},
+      goProfile:set({screen:'profile'}),
+      // auth
+      isDesktop:desk, notDesktop:!desk, notMobile:!mob,
+      authWrap:{display:'grid',gridTemplateColumns:desk?'minmax(0,1.05fr) minmax(0,1fr)':'minmax(0,1fr)',minHeight:'100%'},
+      authCol:{display:'flex',alignItems:mob?'flex-start':'center',justifyContent:'center',padding:mob?'68px 20px 32px':tab?'72px 40px':'64px 48px'},
+      authMax:desk?'440px':tab?'500px':'100%',
+      isLogin:s==='login', isRegister:s==='register', isForgot:s==='forgot',
+      remember:this.state.remember, toggleRemember:set({remember:!this.state.remember}),
+      rememberBox:{width:28,height:28,borderRadius:8,display:'flex',alignItems:'center',justifyContent:'center',flex:'none',background:this.state.remember?'var(--red)':'var(--surface)',border:this.state.remember?'1px solid var(--red)':'1.5px solid var(--muted)'},
+      goForgot:nav_(0,set({screen:'forgot',sent:false})), goRegister:nav_(0,set({screen:'register',step:1})), goLogin:nav_(0,set({screen:'login'})),
+      doLogin:set({screen:'home'}),
+      step, step1:step===1, step2:step===2, step2Bar:{flex:1,height:6,borderRadius:99,background:step===2?'var(--red)':'var(--raised)'},
+      toStep2:set({step:2}), equipTiles,
+      sent, notSent:!sent, doSend:set({sent:true}), doResend:set({sent:true}),
+      rotation, beltStrip,
+      // home
+      isHome:s==='home', plan, planSub:ten?'Mini-Einheit: kurz, aber die Serie lebt weiter':plan.sub, minutes, phases, planGear, homeGear,
+      startWorkout:set({screen:'player',ex:0,left:this.EX.find(e=>e.id===this.SEQ[0]).dur,running:true}),
+      tenStyle, tenTitle:tenOn?'10-Minuten-Modus aktiv':'Heute nur 10 Minuten', tenSub:tenOn?'Tippen zum Zurücksetzen':'Hält deine Serie am Leben', toggleTen:set({ten:!tenOn}),
+      openSheet:set({sheet:'adjust'}), focusCards, sheetGear,
+      overlayOn, sheetOn, detailOn, panelStyle, closeOverlay:set({sheet:'',open:''}), det,
+      // player
+      isPlayer:s==='player', cur, exNo:exi+1, exN:this.SEQ.length, segs,
+      pgap:mob?14:18, headFs:mob?14:18, titleFs:mob?30:44, ringMax:mob?270:tab?340:380, timerFs:mob?76:108, tipFs:mob?17:20, nextFs:mob?15:18,
+      endLabel:mob?'Ende':'Training beenden',
+      curTag:{...tagBase,...catSt(cur.cat),height:32,fontSize:14}, curGearName:curG?curG.full:'Ohne Gerät', curGearD:curG?curG.d:ic.person,
+      clock:fmt(left), totalClock:fmt(cur.dur),
+      ringProg:{fill:'none',stroke:'var(--red)',strokeWidth:12,strokeLinecap:'round',strokeDasharray:C,strokeDashoffset:C*(1-left/cur.dur),transition:'stroke-dashoffset 1s linear'},
+      playIcon:running?ic.pause:ic.play, playLabel:running?'Pause':'Fortsetzen', togglePlay:set({running:!running}),
+      addTime:set({left:left+15}), skipEx:()=>this.nextEx(),
+      soundIcon:snd?ic.vol:ic.mute, toggleSound:set({sound:!snd}), soundBtn:{width:52,height:52,borderRadius:16,border:'1px solid var(--line)',background:'var(--surface)',color:snd?'var(--text)':'var(--muted)',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',flex:'none'},
+      closePlayer:set({screen:'home',running:true}),
+      mediaStyle:{height:mob?150:230,background:'repeating-linear-gradient(135deg,var(--stripe) 0 12px,transparent 12px 24px),var(--raised)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:10},
+      tips:cur.tips.map((t,i)=>({n:i+1,t})),
+      nextText:nxt?'20 Sek. Pause → '+nxt.name:'Letzte Übung – gleich geschafft',
+      // done
+      isDone:s==='done', donePad:mob?8:desk?24:16, xpGain, xpNow, xpLeft:500-xpNow, xpBar:{width:(xpNow/500*100)+'%',height:'100%',borderRadius:99,background:'var(--amber)'},
+      jointMoods:moods('joint',joint), energyMoods:moods('energy',energy), moodNote, moodText:low?'Verstanden. Wir planen die nächste Einheit etwas sanfter.':'Super. Die nächste Einheit läuft wie geplant.',
+      finishDone:set({screen:'home',joint:null,energy:null}),
+      // library
+      isLibrary:s==='library', q:this.state.q, setQ:e=>this.setState({q:e.target.value}), cats, gearChips, exList, count:exList.length,
+      chipRow:{display:'flex',gap:8,flexWrap:mob?'nowrap':'wrap',overflowX:mob?'auto':'visible',scrollbarWidth:'none',paddingBottom:mob?2:0},
+      // progress
+      isProgress:s==='progress', belts, beltGap:mob?6:14, stats, weeks, cal, dow:['Mo','Di','Mi','Do','Fr','Sa','So'], recent,
+      // profile
+      isProfile:s==='profile', gearRows, toggles, vols, logout:set({screen:'login'})
+    };
+  }
+}
+</script>
+</body>
+</html>

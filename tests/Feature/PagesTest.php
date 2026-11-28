@@ -1,0 +1,63 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Workout;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class PagesTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_library_lists_all_exercises_with_filters(): void
+    {
+        $user = $this->userWithEquipment();
+
+        $this->actingAs($user)->get('/dojo')
+            ->assertOk()
+            ->assertSee('Übung suchen, z. B. Mae-Geri')
+            ->assertSee('Karate-Technik')
+            ->assertSee('Alle Geräte')
+            ->assertSee('Mae-Geri', false)
+            ->assertSee('Kiba-Dachi', false);
+    }
+
+    public function test_progress_page_shows_belt_path_and_history(): void
+    {
+        $user = $this->userWithEquipment();
+        Workout::factory()->for($user)->completed(joint: 4, energy: 4)->create(['day_type' => 'B']);
+
+        $this->actingAs($user)->get('/fortschritt')
+            ->assertOk()
+            ->assertSee('Dein Gürtel-Pfad')
+            ->assertSee('Schwarz')
+            ->assertSee('Trainings pro Woche')
+            ->assertSee('Kraft &amp; Core', false)
+            ->assertSee('Gelenke 4/5');
+    }
+
+    public function test_legal_pages_are_public_and_use_legal_config(): void
+    {
+        config(['legal.company' => 'KataFit Test GmbH', 'legal.vat_id' => 'DE123456789']);
+
+        $this->get('/impressum')->assertOk()->assertSee('KataFit Test GmbH')->assertSee('DE123456789');
+        $this->get('/datenschutz')->assertOk()->assertSee('Datenschutzerklärung')->assertSee('Google Fonts');
+    }
+
+    public function test_offline_page_and_pwa_assets_exist(): void
+    {
+        $this->get('/offline')->assertOk()->assertSee('Du bist offline');
+
+        $this->assertFileExists(public_path('manifest.webmanifest'));
+        $this->assertFileExists(public_path('sw.js'));
+        $this->assertFileExists(public_path('app-icons/katafit-192.png'));
+        $this->assertDirectoryDoesNotExist(public_path('icons'));
+        $this->assertDirectoryDoesNotExist(public_path('icon'));
+    }
+
+    public function test_no_external_font_requests(): void
+    {
+        $this->get('/anmelden')->assertOk()->assertDontSee('fonts.googleapis.com')->assertDontSee('fonts.gstatic.com');
+    }
+}

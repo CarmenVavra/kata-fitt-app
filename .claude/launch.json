@@ -1,0 +1,11 @@
+{
+    "version": "0.0.1",
+    "configurations": [
+        {
+            "name": "katafit",
+            "runtimeExecutable": "php",
+            "runtimeArgs": ["artisan", "serve", "--host=127.0.0.1", "--port=8709"],
+            "port": 8709
+        }
+    ]
+}

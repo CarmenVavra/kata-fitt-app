@@ -1,0 +1,55 @@
+<?php
+
+return [
+    'accepted' => ':Attribute muss akzeptiert werden.',
+    'array' => ':Attribute muss eine Liste sein.',
+    'between' => [
+        'numeric' => ':Attribute muss zwischen :min und :max liegen.',
+        'string' => ':Attribute muss zwischen :min und :max Zeichen lang sein.',
+        'array' => ':Attribute muss zwischen :min und :max Einträge haben.',
+    ],
+    'boolean' => ':Attribute muss wahr oder falsch sein.',
+    'confirmed' => 'Die Passwörter stimmen nicht überein.',
+    'current_password' => 'Das Passwort ist nicht korrekt.',
+    'email' => 'Bitte gib eine gültige E-Mail-Adresse ein.',
+    'exists' => 'Die Auswahl für :attribute ist ungültig.',
+    'in' => 'Die Auswahl für :attribute ist ungültig.',
+    'integer' => ':Attribute muss eine ganze Zahl sein.',
+    'lowercase' => ':Attribute muss kleingeschrieben sein.',
+    'max' => [
+        'numeric' => ':Attribute darf nicht größer als :max sein.',
+        'string' => ':Attribute darf maximal :max Zeichen lang sein.',
+        'array' => ':Attribute darf maximal :max Einträge haben.',
+    ],
+    'min' => [
+        'numeric' => ':Attribute muss mindestens :min sein.',
+        'string' => ':Attribute muss mindestens :min Zeichen lang sein.',
+        'array' => ':Attribute muss mindestens :min Einträge haben.',
+    ],
+    'numeric' => ':Attribute muss eine Zahl sein.',
+    'password' => [
+        'letters' => ':Attribute muss mindestens einen Buchstaben enthalten.',
+        'mixed' => ':Attribute muss Groß- und Kleinbuchstaben enthalten.',
+        'numbers' => ':Attribute muss mindestens eine Zahl enthalten.',
+        'symbols' => ':Attribute muss mindestens ein Sonderzeichen enthalten.',
+        'uncompromised' => ':Attribute ist in einem Datenleck aufgetaucht. Bitte wähle ein anderes.',
+    ],
+    'required' => 'Bitte fülle :attribute aus.',
+    'string' => ':Attribute muss ein Text sein.',
+    'unique' => 'Diese :attribute wird bereits verwendet.',
+
+    'attributes' => [
+        'first_name' => 'Vorname',
+        'last_name' => 'Name',
+        'email' => 'E-Mail-Adresse',
+        'password' => 'Passwort',
+        'current_password' => 'aktuelles Passwort',
+        'password_confirmation' => 'Passwortbestätigung',
+        'equipment' => 'Equipment',
+        'day_type' => 'Fokus',
+        'joint_rating' => 'Gelenke',
+        'energy_rating' => 'Energie',
+        'volume' => 'Lautstärke',
+        'theme' => 'Darstellung',
+    ],
+];

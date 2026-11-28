@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#EAE8E3;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1a1a1a}a{color:#BE123C;text-decoration:none}a:hover{text-decoration:underline}.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08)}.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}.dv-tname{font:700 15px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;color:#1a1a1a}.dv-grp{display:flex;align-items:baseline;gap:12px;margin:40px 0 16px;font:800 20px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.01em}.dv-grp span{font:500 13px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:rgba(0,0,0,.55);letter-spacing:0}.dv-opts{display:flex;flex-wrap:nowrap;gap:28px;align-items:flex-start;width:max-content}.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}.dv-olabel{display:flex;align-items:baseline;gap:8px;font:500 12px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:rgba(0,0,0,.65)}.dv-sz{font:500 10.5px ui-monospace,Menlo,monospace;color:rgba(0,0,0,.4)}.dv-card{max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}.dv-opt:target .dv-oid{background:#BE123C;color:#fff}.dv-next{margin:36px 0 0;font:13px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:rgba(0,0,0,.55)}</style>
+</helmet>
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">KataFit · Design-System &amp; alle Kernscreens (Mobile · Tablet · Desktop)</span></div>
+
+<div style="display:grid;grid-template-columns:repeat(3,400px);gap:28px;width:max-content">
+<div style="background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:14px;padding:22px 24px;font-size:14px;line-height:1.55"><div style="font-weight:800;font-size:15px;margin-bottom:8px">Annahmen</div>UI komplett auf Deutsch. Nutzerin „Petra“, 50, trainiert alle 1–2 Tage. XP, Serie, Kalender und Namen sind fiktive Beispieldaten. Videos und GIFs sind gestreifte Platzhalter, bis echte Clips vorliegen.</div>
+<div style="background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:14px;padding:22px 24px;font-size:14px;line-height:1.55"><div style="font-weight:800;font-size:15px;margin-bottom:8px">Entscheidungen</div>Ein Hero pro Tag: die A/B/C-Rotation nimmt die Wahl ab, ein roter Button. Rot nur für Handlung &amp; Karate, Jade für Fortschritt, Gold für Gürtel &amp; XP. Ein Inhalts-Layout, drei Navigationsformen: Bottom-Bar, Rail, Sidebar.</div>
+<div style="background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:14px;padding:22px 24px;font-size:14px;line-height:1.55"><div style="font-weight:800;font-size:15px;margin-bottom:8px">Live testen</div><a href="KataFit.dc.html" style="font-weight:700">KataFit.dc.html</a> öffnen: responsiver Prototyp mit funktionierendem Theme-Toggle, Navigation, Workout-Timer, Filter und Check-in. Das Layout folgt der Fensterbreite.</div>
+</div>
+
+<div class="dv-grp">Design-System<span>Farben, Typografie, Komponenten, Responsive-Regeln</span></div>
+<div class="dv-opts">
+<div class="dv-opt" id="1a"><div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Design-System · Dark &amp; Light</div>
+<div class="dv-card" style="width:1280px;padding:28px;display:flex;flex-direction:column;gap:28px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+<sc-for list="{{ themes }}" as="t" hint-placeholder-count="2">
+<div style="{{ t.style }}">
+<div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:20px;font-weight:800">{{ t.name }}</div><div style="font-size:13px;color:var(--muted);font-weight:600">Farb-Tokens</div></div>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px"><sc-for list="{{ t.tokens }}" as="k" hint-placeholder-count="5"><div style="display:flex;flex-direction:column;gap:6px"><div style="height:52px;border-radius:14px;border:1px solid var(--line);background:{{ k.c }}"></div><div style="font-size:12px;font-weight:700">{{ k.l }}</div><div style="font-size:11px;color:var(--muted);font-family:ui-monospace,Menlo,monospace">{{ k.h }}</div></div></sc-for></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"><sc-for list="{{ t.accents }}" as="k" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:var(--raised)"><div style="height:36px;border-radius:10px;background:{{ k.c }}"></div><div style="font-size:13px;font-weight:800">{{ k.l }}</div><div style="font-size:11px;color:var(--muted);font-family:ui-monospace,Menlo,monospace">{{ k.h }}</div><div style="font-size:12px;color:var(--muted);line-height:1.35">{{ k.u }}</div></div></sc-for></div>
+<div style="font-size:13px;font-weight:700;color:var(--muted);margin-top:4px">Komponenten</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:10px;flex-wrap:wrap"><div style="height:56px;padding:0 24px;border-radius:16px;background:var(--red);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center">Primär · CTA</div><div style="height:56px;padding:0 24px;border-radius:16px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:16px;display:flex;align-items:center">Sekundär</div><div style="height:56px;padding:0 16px;border-radius:16px;color:var(--red-text);font-weight:700;font-size:16px;display:flex;align-items:center">Text-Button</div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="height:28px;padding:0 12px;border-radius:999px;background:var(--red-soft);color:var(--red-text);font-size:13px;font-weight:700;display:inline-flex;align-items:center">Karate-Technik</span><span style="height:28px;padding:0 12px;border-radius:999px;background:var(--green-soft);color:var(--green-text);font-size:13px;font-weight:700;display:inline-flex;align-items:center">5 Tage Serie</span><span style="height:28px;padding:0 12px;border-radius:999px;background:var(--amber-soft);color:var(--amber-text);font-size:13px;font-weight:700;display:inline-flex;align-items:center">Weißer Gürtel</span><span style="height:28px;padding:0 12px;border-radius:999px;background:var(--raised);font-size:13px;font-weight:700;display:inline-flex;align-items:center">Kraft</span>
+<span style="width:56px;height:32px;border-radius:999px;background:var(--green);padding:3px;display:flex;justify-content:flex-end"><span style="width:26px;height:26px;border-radius:50%;background:#fff"></span></span><span style="width:56px;height:32px;border-radius:999px;background:var(--raised);box-shadow:inset 0 0 0 1px var(--line);padding:3px;display:flex"><span style="width:26px;height:26px;border-radius:50%;background:var(--muted)"></span></span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center"><div style="height:56px;border-radius:14px;border:1px solid var(--red);box-shadow:0 0 0 3px var(--red-soft);background:var(--surface);padding:0 16px;font-size:16px;display:flex;align-items:center">Eingabefeld · Fokus</div><div style="display:flex;flex-direction:column;gap:6px"><div style="height:14px;border-radius:99px;background:var(--raised);overflow:hidden"><div style="width:68%;height:100%;background:var(--amber);border-radius:99px"></div></div><div style="font-size:12px;font-weight:700;color:var(--amber-text)">340 / 500 XP</div></div></div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1.3fr;gap:20px">
+<div style="background:#F6F5F2;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;color:#0F172A"><div style="font-size:13px;font-weight:700;color:#475569">Typografie · Plus Jakarta Sans</div>
+<div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:48px;font-weight:800;letter-spacing:-.03em;line-height:1.05">Display</span><span style="font-size:12px;color:#475569;font-family:ui-monospace,Menlo,monospace">52 / 800 · Timer 108</span></div>
+<div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:34px;font-weight:800;letter-spacing:-.025em">Seitentitel</span><span style="font-size:12px;color:#475569;font-family:ui-monospace,Menlo,monospace">H1 34 / 800</span></div>
+<div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:24px;font-weight:800;letter-spacing:-.02em">Kartenüberschrift</span><span style="font-size:12px;color:#475569;font-family:ui-monospace,Menlo,monospace">H2 20–24 / 800</span></div>
+<div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:17px;font-weight:500">Fließtext und Eingaben, gut lesbar auch aus der Distanz.</span><span style="font-size:12px;color:#475569;font-family:ui-monospace,Menlo,monospace">Body 16–17 / 500</span></div>
+<div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#475569">Eyebrow-Label</span><span style="font-size:12px;color:#475569;font-family:ui-monospace,Menlo,monospace">12 / 700 · +0.08em</span></div>
+<div style="font-size:14px;color:#475569;line-height:1.5;margin-top:4px">Touch-Targets mind. 48 px. Texte min. 13 px, Kontrast mind. 4.5:1 in beiden Themes. Radius: 14–16 Buttons, 22–26 Karten.</div></div>
+<div style="background:#F6F5F2;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;color:#0F172A"><div style="font-size:13px;font-weight:700;color:#475569">Responsive-Regeln</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+<div style="display:flex;flex-direction:column;gap:10px"><div style="height:112px;border-radius:12px;background:#fff;border:1px solid rgba(15,23,42,.12);display:flex;flex-direction:column;padding:8px;gap:6px"><div style="flex:1;border-radius:6px;background:#E3E7EE"></div><div style="height:12px;border-radius:6px;background:#E11D48"></div></div><div style="font-size:14px;font-weight:800">Mobil · bis 699</div><div style="font-size:12.5px;color:#475569;line-height:1.4">Eine Spalte, Bottom-Navigation, Hero zuerst, Daumenzone unten.</div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="height:112px;border-radius:12px;background:#fff;border:1px solid rgba(15,23,42,.12);display:flex;padding:8px;gap:6px"><div style="width:12px;border-radius:6px;background:#E11D48"></div><div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px"><div style="border-radius:6px;background:#E3E7EE"></div><div style="border-radius:6px;background:#E3E7EE"></div></div></div><div style="font-size:14px;font-weight:800">Tablet · 700–1099</div><div style="font-size:12.5px;color:#475569;line-height:1.4">Icon-Rail 96 px, 2-Spalten-Grid, Player mit großem Timer fürs Regal.</div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="height:112px;border-radius:12px;background:#fff;border:1px solid rgba(15,23,42,.12);display:flex;padding:8px;gap:6px"><div style="width:26px;border-radius:6px;background:#E11D48"></div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="height:12px;border-radius:6px;background:#E3E7EE"></div><div style="flex:1;display:grid;grid-template-columns:1.2fr 1fr;gap:6px"><div style="border-radius:6px;background:#E3E7EE"></div><div style="border-radius:6px;background:#E3E7EE"></div></div></div></div><div style="font-size:14px;font-weight:800">Desktop · ab 1100</div><div style="font-size:12.5px;color:#475569;line-height:1.4">Sidebar 264 px, Topbar, Inhalt max. 1120 px, Phasen &amp; Equipment nebeneinander.</div></div>
+</div></div>
+</div>
+</div></div>
+</div>
+
+<div class="dv-grp">Login · Registrierung · Passwort vergessen<span>Theme-Toggle immer oben rechts</span></div>
+<div class="dv-opts">
+<div class="dv-opt" id="1b"><div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Login · Mobil · Dark<span class="dv-sz">390×844</span></div><div class="dv-card" style="width:390px;height:844px"><dc-import name="KataFit" screen="login" theme="dark" device="mobile" height="844" frozen="true" hint-size="390px,844px" style="width:390px;height:844px"></dc-import></div></div>
+<div class="dv-opt" id="1c"><div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Registrierung 1/2 · Mobil · Dark<span class="dv-sz">390×960</span></div><div class="dv-card" style="width:390px;height:960px"><dc-import name="KataFit" screen="register" step="1" theme="dark" device="mobile" height="960" frozen="true" hint-size="390px,960px" style="width:390px;height:960px"></dc-import></div></div>
+<div class="dv-opt" id="1d"><div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Registrierung 2/2 · Equipment · Mobil · Dark<span class="dv-sz">390×960</span></div><div class="dv-card" style="width:390px;height:960px"><dc-import name="KataFit" screen="register" step="2" theme="dark" device="mobile" height="960" frozen="true" hint-size="390px,960px" style="width:390px;height:960px"></dc-import></div></div>
+<div class="dv-opt" id="1e"><div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Passwort vergessen · Mobil · Light<span class="dv-sz">390×844</span></div><div class="dv-card" style="width:390px;height:844px"><dc-import name="KataFit" screen="forgot" theme="light" device="mobile" height="844" frozen="true" hint-size="390px,844px" style="width:390px;height:844px"></dc-import></div></div>
+<div class="dv-opt" id="1f"><div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a>Link gesendet · Mobil · Light<span class="dv-sz">390×844</span></div><div class="dv-card" style="width:390px;height:844px"><dc-import name="KataFit" screen="forgot" sent="true" theme="light" device="mobile" height="844" frozen="true" hint-size="390px,844px" style="width:390px;height:844px"></dc-import></div></div>
+<div class="dv-opt" id="1g"><div class="dv-olabel"><a class="dv-oid" href="#1g">1g</a>Login · Tablet · Light<span class="dv-sz">820×900</span></div><div class="dv-card" style="width:820px;height:900px"><dc-import name="KataFit" screen="login" theme="light" device="tablet" height="900" frozen="true" hint-size="820px,900px" style="width:820px;height:900px"></dc-import></div></div>
+<div class="dv-opt" id="1h"><div class="dv-olabel"><a class="dv-oid" href="#1h">1h</a>Login · Desktop · Dark<span class="dv-sz">1360×820</span></div><div class="dv-card" style="width:1360px;height:820px"><dc-import name="KataFit" screen="login" theme="dark" device="desktop" height="820" frozen="true" hint-size="1360px,820px" style="width:1360px;height:820px"></dc-import></div></div>
+</div>
+
+<div class="dv-grp">Heute-Dashboard<span>Hero, Schnellaktionen, Phasen · Mobil als Scroll-Ansicht</span></div>
+<div class="dv-opts">
+<div class="dv-opt" id="1i"><div class="dv-olabel"><a class="dv-oid" href="#1i">1i</a>Heute · Mobil · Dark<span class="dv-sz">390×1100</span></div><div class="dv-card" style="width:390px;height:1100px"><dc-import name="KataFit" screen="home" theme="dark" device="mobile" height="1100" frozen="true" hint-size="390px,1100px" style="width:390px;height:1100px"></dc-import></div></div>
+<div class="dv-opt" id="1j"><div class="dv-olabel"><a class="dv-oid" href="#1j">1j</a>Heute · Mobil · Light · Tag B<span class="dv-sz">390×1100</span></div><div class="dv-card" style="width:390px;height:1100px"><dc-import name="KataFit" screen="home" focus="B" theme="light" device="mobile" height="1100" frozen="true" hint-size="390px,1100px" style="width:390px;height:1100px"></dc-import></div></div>
+<div class="dv-opt" id="1k"><div class="dv-olabel"><a class="dv-oid" href="#1k">1k</a>Geräte &amp; Fokus anpassen · Mobil · Dark<span class="dv-sz">390×844</span></div><div class="dv-card" style="width:390px;height:844px"><dc-import name="KataFit" screen="home" sheet="adjust" theme="dark" device="mobile" height="844" frozen="true" hint-size="390px,844px" style="width:390px;height:844px"></dc-import></div></div>
+<div class="dv-opt" id="1l"><div class="dv-olabel"><a class="dv-oid" href="#1l">1l</a>Heute · Tablet · Dark · Tag C<span class="dv-sz">820×1100</span></div><div class="dv-card" style="width:820px;height:1100px"><dc-import name="KataFit" screen="home" focus="C" theme="dark" device="tablet" height="1100" frozen="true" hint-size="820px,1100px" style="width:820px;height:1100px"></dc-import></div></div>
+</div>
+<div class="dv-opts" style="margin-top:28px">
+<div class="dv-opt" id="1m"><div class="dv-olabel"><a class="dv-oid" href="#1m">1m</a>Heute · Desktop · Dark<span class="dv-sz">1360×860</span></div><div class="dv-card" style="width:1360px;height:860px"><dc-import name="KataFit" screen="home" theme="dark" device="desktop" height="860" frozen="true" hint-size="1360px,860px" style="width:1360px;height:860px"></dc-import></div></div>
+<div class="dv-opt" id="1n"><div class="dv-olabel"><a class="dv-oid" href="#1n">1n</a>Heute · Desktop · Light<span class="dv-sz">1360×860</span></div><div class="dv-card" style="width:1360px;height:860px"><dc-import name="KataFit" screen="home" theme="light" device="desktop" height="860" frozen="true" hint-size="1360px,860px" style="width:1360px;height:860px"></dc-import></div></div>
+</div>
+
+<div class="dv-grp">Workout-Player &amp; Abschluss<span>Ablenkungsfrei, lesbar aus 2 m · Check-in für Gelenke &amp; Energie</span></div>
+<div class="dv-opts">
+<div class="dv-opt" id="1o"><div class="dv-olabel"><a class="dv-oid" href="#1o">1o</a>Player · Mobil · Dark<span class="dv-sz">390×980</span></div><div class="dv-card" style="width:390px;height:980px"><dc-import name="KataFit" screen="player" ex="2" left="28" theme="dark" device="mobile" height="980" frozen="true" hint-size="390px,980px" style="width:390px;height:980px"></dc-import></div></div>
+<div class="dv-opt" id="1p"><div class="dv-olabel"><a class="dv-oid" href="#1p">1p</a>Player · Tablet quer (Ständer) · Dark<span class="dv-sz">1024×768</span></div><div class="dv-card" style="width:1024px;height:768px"><dc-import name="KataFit" screen="player" ex="2" left="28" theme="dark" device="tablet" height="768" frozen="true" hint-size="1024px,768px" style="width:1024px;height:768px"></dc-import></div></div>
+<div class="dv-opt" id="1q"><div class="dv-olabel"><a class="dv-oid" href="#1q">1q</a>Player · Desktop · Light · Schulterdrücken-Phase<span class="dv-sz">1360×820</span></div><div class="dv-card" style="width:1360px;height:820px"><dc-import name="KataFit" screen="player" ex="5" left="41" theme="light" device="desktop" height="820" frozen="true" hint-size="1360px,820px" style="width:1360px;height:820px"></dc-import></div></div>
+</div>
+<div class="dv-opts" style="margin-top:28px">
+<div class="dv-opt" id="1r"><div class="dv-olabel"><a class="dv-oid" href="#1r">1r</a>Abschluss &amp; Check-in · Mobil · Dark<span class="dv-sz">390×1180</span></div><div class="dv-card" style="width:390px;height:1180px"><dc-import name="KataFit" screen="done" joint="4" energy="3" theme="dark" device="mobile" height="1180" frozen="true" hint-size="390px,1180px" style="width:390px;height:1180px"></dc-import></div></div>
+<div class="dv-opt" id="1s"><div class="dv-olabel"><a class="dv-oid" href="#1s">1s</a>Abschluss &amp; Check-in · Desktop · Light · sanfte Anpassung<span class="dv-sz">1360×820</span></div><div class="dv-card" style="width:1360px;height:820px"><dc-import name="KataFit" screen="done" joint="2" energy="3" theme="light" device="desktop" height="820" frozen="true" hint-size="1360px,820px" style="width:1360px;height:820px"></dc-import></div></div>
+</div>
+
+<div class="dv-grp">Übungs-Bibliothek &amp; Fortschritt<span>Filter nach Kategorie und Gerät · Detail als Sheet bzw. Drawer · Gürtel-Pfad</span></div>
+<div class="dv-opts">
+<div class="dv-opt" id="1t"><div class="dv-olabel"><a class="dv-oid" href="#1t">1t</a>Dojo · Mobil · Dark<span class="dv-sz">390×844</span></div><div class="dv-card" style="width:390px;height:844px"><dc-import name="KataFit" screen="library" theme="dark" device="mobile" height="844" frozen="true" hint-size="390px,844px" style="width:390px;height:844px"></dc-import></div></div>
+<div class="dv-opt" id="1u"><div class="dv-olabel"><a class="dv-oid" href="#1u">1u</a>Übungs-Detail · Mobil · Light<span class="dv-sz">390×844</span></div><div class="dv-card" style="width:390px;height:844px"><dc-import name="KataFit" screen="library" cat="Karate-Technik" openEx="mae" theme="light" device="mobile" height="844" frozen="true" hint-size="390px,844px" style="width:390px;height:844px"></dc-import></div></div>
+<div class="dv-opt" id="1v"><div class="dv-olabel"><a class="dv-oid" href="#1v">1v</a>Dojo + Detail-Drawer · Desktop · Dark<span class="dv-sz">1360×860</span></div><div class="dv-card" style="width:1360px;height:860px"><dc-import name="KataFit" screen="library" openEx="press" theme="dark" device="desktop" height="860" frozen="true" hint-size="1360px,860px" style="width:1360px;height:860px"></dc-import></div></div>
+</div>
+<div class="dv-opts" style="margin-top:28px">
+<div class="dv-opt" id="1w"><div class="dv-olabel"><a class="dv-oid" href="#1w">1w</a>Fortschritt · Mobil · Dark<span class="dv-sz">390×1380</span></div><div class="dv-card" style="width:390px;height:1380px"><dc-import name="KataFit" screen="progress" theme="dark" device="mobile" height="1380" frozen="true" hint-size="390px,1380px" style="width:390px;height:1380px"></dc-import></div></div>
+<div class="dv-opt" id="1x"><div class="dv-olabel"><a class="dv-oid" href="#1x">1x</a>Fortschritt · Desktop · Light<span class="dv-sz">1360×900</span></div><div class="dv-card" style="width:1360px;height:900px"><dc-import name="KataFit" screen="progress" theme="light" device="desktop" height="900" frozen="true" hint-size="1360px,900px" style="width:1360px;height:900px"></dc-import></div></div>
+</div>
+
+<div class="dv-grp">Profil &amp; Geräteverwaltung<span>Equipment-Toggles, Theme, Sound, Erinnerungen, Logout</span></div>
+<div class="dv-opts">
+<div class="dv-opt" id="1y"><div class="dv-olabel"><a class="dv-oid" href="#1y">1y</a>Profil · Mobil · Light<span class="dv-sz">390×1380</span></div><div class="dv-card" style="width:390px;height:1380px"><dc-import name="KataFit" screen="profile" theme="light" device="mobile" height="1380" frozen="true" hint-size="390px,1380px" style="width:390px;height:1380px"></dc-import></div></div>
+<div class="dv-opt" id="1z"><div class="dv-olabel"><a class="dv-oid" href="#1z">1z</a>Profil · Desktop · Dark<span class="dv-sz">1360×860</span></div><div class="dv-card" style="width:1360px;height:860px"><dc-import name="KataFit" screen="profile" theme="dark" device="desktop" height="860" frozen="true" hint-size="1360px,860px" style="width:1360px;height:860px"></dc-import></div></div>
+</div>
+
+<p class="dv-next">Nächste Schritte, z. B.: „Tablet-Varianten für Dojo &amp; Profil ergänzen“ · „Player in Light-Mode nur für Tageslicht-Räume prüfen“ · „<a class="dv-oid" href="#1m">1m</a> mit anderem Hero-Layout (Foto statt Kreis-Motiv)“ · „Echte Übungsvideos als Slots einbauen“</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals(){
+    const D={'--bg':'#0F1117','--surface':'#181B24','--raised':'#232734','--text':'#F3F4F6','--muted':'#9CA3AF','--line':'rgba(255,255,255,.09)','--red':'#E11D48','--red-hi':'#F43F5E','--red-soft':'rgba(244,63,94,.14)','--red-text':'#FB7185','--green':'#10B981','--green-soft':'rgba(16,185,129,.14)','--green-text':'#34D399','--amber':'#F59E0B','--amber-soft':'rgba(245,158,11,.14)','--amber-text':'#FBBF24'};
+    const L={'--bg':'#F8FAFC','--surface':'#FFFFFF','--raised':'#EEF2F7','--text':'#0F172A','--muted':'#475569','--line':'rgba(15,23,42,.10)','--red':'#E11D48','--red-hi':'#F43F5E','--red-soft':'rgba(225,29,72,.09)','--red-text':'#BE123C','--green':'#10B981','--green-soft':'rgba(16,185,129,.13)','--green-text':'#047857','--amber':'#F59E0B','--amber-soft':'rgba(245,158,11,.17)','--amber-text':'#92400E'};
+    const mk=(name,V,dark)=>({name,
+      style:{...V,background:'var(--bg)',color:'var(--text)',borderRadius:24,padding:24,display:'flex',flexDirection:'column',gap:16,border:'1px solid rgba(128,128,128,.25)'},
+      tokens:[['Hintergrund',V['--bg']],['Karte',V['--surface']],['Erhöht',V['--raised']],['Text',V['--text']],['Sekundär',V['--muted']]].map(([l,h])=>({l,h,c:h})),
+      accents:[['Karate-Rot','#E11D48','CTA, Karate-Tags'],['Jade','#10B981','Fortschritt, Serie'],['Gold','#F59E0B','Gürtel, XP']].map(([l,h,u])=>({l,h,u,c:h}))});
+    return {themes:[mk('Dark Mode · Standard',D),mk('Light Mode',L)]};
+  }
+}
+</script>
+</body>
+</html>

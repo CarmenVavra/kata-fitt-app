@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+/* Lokal gehostete Schrift (DSGVO: keine Requests an Google) */
+@import '@fontsource-variable/plus-jakarta-sans';
+
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../app/**/*.php';
+@source '../../config/katafit.php';
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* ── Design-Tokens: Dark (Standard) ── */
+:root,
+[data-theme='dark'] {
+    --bg: #0f1117;
+    --surface: #181b24;
+    --raised: #232734;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --line: rgba(255, 255, 255, 0.09);
+    --red: #e11d48;
+    --red-hi: #f43f5e;
+    --red-soft: rgba(244, 63, 94, 0.14);
+    --red-text: #fb7185;
+    --green: #10b981;
+    --green-soft: rgba(16, 185, 129, 0.14);
+    --green-text: #34d399;
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --amber-text: #fbbf24;
+    --stripe: rgba(255, 255, 255, 0.045);
+    --scrim: rgba(5, 6, 10, 0.66);
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    --seg-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    color-scheme: dark;
+}
+
+/* ── Design-Tokens: Light ── */
+[data-theme='light'] {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --raised: #eef2f7;
+    --text: #0f172a;
+    --muted: #475569;
+    --line: rgba(15, 23, 42, 0.1);
+    --red-soft: rgba(225, 29, 72, 0.09);
+    --red-text: #be123c;
+    --green-soft: rgba(16, 185, 129, 0.13);
+    --green-text: #047857;
+    --amber-soft: rgba(245, 158, 11, 0.17);
+    --amber-text: #92400e;
+    --stripe: rgba(15, 23, 42, 0.045);
+    --scrim: rgba(15, 23, 42, 0.42);
+    --shadow: 0 8px 28px rgba(15, 23, 42, 0.1);
+    --seg-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    color-scheme: light;
+}
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+    --font-mono: ui-monospace, Menlo, monospace;
+
+    /* Breakpoints laut Design: Tablet ab 700, Desktop ab 1100 */
+    --breakpoint-tab: 700px;
+    --breakpoint-desk: 1100px;
+
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-raised: var(--raised);
+    --color-ink: var(--text);
+    --color-muted: var(--muted);
+    --color-line: var(--line);
+    --color-brand: var(--red);
+    --color-brand-hi: var(--red-hi);
+    --color-brand-soft: var(--red-soft);
+    --color-brand-ink: var(--red-text);
+    --color-jade: var(--green);
+    --color-jade-soft: var(--green-soft);
+    --color-jade-ink: var(--green-text);
+    --color-gold: var(--amber);
+    --color-gold-soft: var(--amber-soft);
+    --color-gold-ink: var(--amber-text);
+    --color-scrim: var(--scrim);
+    --color-on-jade: #04130d;
+
+    --shadow-panel: var(--shadow);
+    --shadow-seg: var(--seg-shadow);
+    --shadow-cta: 0 10px 28px rgba(225, 29, 72, 0.32);
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-bg font-sans text-base leading-[1.4] text-ink antialiased;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        font-family: inherit;
+    }
+
+    a {
+        @apply text-brand-ink no-underline;
+    }
+
+    a:hover {
+        @apply text-brand-hi underline;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--red-hi);
+        outline-offset: 2px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .card {
+        @apply rounded-[26px] border border-line bg-surface;
+    }
+
+    .eyebrow {
+        @apply text-xs font-bold uppercase tracking-[0.08em] text-muted;
+    }
+
+    .stripes {
+        background:
+            repeating-linear-gradient(135deg, var(--stripe) 0 12px, transparent 12px 24px),
+            var(--raised);
+    }
+
+    .no-scrollbar {
+        scrollbar-width: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .field-input {
+        @apply h-14 w-full rounded-[14px] border border-line bg-surface px-4 text-[17px] text-ink outline-none transition-shadow;
+    }
+
+    .field-input:focus {
+        border-color: var(--red);
+        box-shadow: 0 0 0 3px var(--red-soft);
+    }
+
+    .field-input[aria-invalid='true'] {
+        border-color: var(--red);
+    }
+
+    .btn-primary {
+        @apply flex h-[60px] w-full cursor-pointer items-center justify-center gap-3 rounded-2xl border-0 bg-brand text-lg font-bold text-white transition-colors hover:bg-brand-hi disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-ghost {
+        @apply h-12 w-full cursor-pointer rounded-[14px] border-0 bg-transparent text-base font-semibold text-muted hover:text-ink;
+    }
+
+    .btn-outline {
+        @apply flex cursor-pointer items-center justify-center gap-2 rounded-[18px] border border-line bg-surface font-bold text-ink transition-colors hover:bg-raised;
+    }
+
+    .chip {
+        @apply inline-flex h-11 flex-none cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface px-4 text-[15px] font-bold text-ink;
+    }
+
+    .chip[aria-pressed='true'],
+    .chip.is-active {
+        @apply border-brand bg-brand-soft text-brand-ink;
+    }
+}
+
+/* Timer-Ring: entleert sich linear pro Sekunde */
+.timer-ring {
+    transition: stroke-dashoffset 1s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
