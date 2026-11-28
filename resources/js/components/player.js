@@ -26,6 +26,7 @@ export default (config) => ({
         this.restore();
         this.timer = setInterval(() => this.tick(), 1000);
         this.requestWakeLock();
+        this.preloadMedia();
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'visible' && this.running) this.requestWakeLock();
         });
@@ -161,6 +162,21 @@ export default (config) => ({
                 Object.assign(this, { index: s.index, left: s.left, total: s.total, resting: s.resting, elapsed: s.elapsed });
             }
         } catch {}
+    },
+
+    /** Alle Clips dieser Einheit vorab cachen, damit das Training auch ohne Netz läuft. */
+    async preloadMedia() {
+        if (!('caches' in window)) return;
+        const urls = this.items.flatMap((i) => [...(i.media?.sources ?? []).map((s) => s.src), i.media?.poster].filter(Boolean));
+        if (urls.length === 0) return;
+        try {
+            const cache = await caches.open('katafit-media');
+            for (const url of [...new Set(urls)]) {
+                if (!(await cache.match(url))) await cache.add(url);
+            }
+        } catch {
+            // Offline oder Speicher voll – Videos laden dann direkt vom Server
+        }
     },
 
     async requestWakeLock() {

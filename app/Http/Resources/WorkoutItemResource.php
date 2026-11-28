@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Models\WorkoutItem;
+use App\Support\ExerciseMedia;
 use App\Support\Glyphs;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -33,6 +34,7 @@ class WorkoutItemResource extends JsonResource
             'tips' => $exercise->tips,
             'duration' => $this->duration_seconds,
             'rest' => $this->rest_seconds,
+            'media' => ExerciseMedia::for($exercise->slug),
         ];
     }
 }

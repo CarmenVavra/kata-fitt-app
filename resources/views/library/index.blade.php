@@ -33,11 +33,18 @@
                 <li>
                     <button type="button" @click="open(e.slug)" aria-haspopup="dialog"
                         class="flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[22px] border border-line bg-surface p-0 text-left text-ink hover:border-brand">
-                        <span class="stripes relative flex h-24 w-full items-end px-3 py-2.5">
-                            <span class="inline-flex h-7 items-center rounded-full px-3 text-[13px] font-bold"
+                        <span class="stripes relative flex h-24 w-full items-end overflow-hidden px-3 py-2.5">
+                            {{-- Vorschaubild statt 58 laufender Videos im Raster --}}
+                            <template x-if="e.media && e.media.poster">
+                                <img :src="e.media.poster" alt="" loading="lazy" class="absolute inset-0 size-full object-cover">
+                            </template>
+                            <span class="relative inline-flex h-7 items-center rounded-full px-3 text-[13px] font-bold"
                                 :class="{ 'bg-brand-soft text-brand-ink': e.tone === 'brand', 'bg-jade-soft text-jade-ink': e.tone === 'jade', 'bg-surface text-ink': e.tone === 'neutral' }"
                                 x-text="e.category_label"></span>
-                            <span class="absolute bottom-2.5 right-3 font-mono text-xs text-muted" aria-hidden="true">VIDEO</span>
+                            <span x-show="e.media" class="absolute bottom-2.5 right-3 inline-flex h-7 items-center gap-1 rounded-full bg-surface px-2.5 text-xs font-bold text-ink">
+                                <x-glyph name="play" :size="14" filled />Video
+                            </span>
+                            <span x-show="!e.media" class="absolute bottom-2.5 right-3 font-mono text-xs text-muted" aria-hidden="true">VIDEO</span>
                         </span>
                         <span class="flex flex-col gap-2.5 px-4 pb-4 pt-3.5">
                             <span class="text-[17px] font-extrabold leading-[1.25] tracking-[-0.01em]" x-text="e.name"></span>
@@ -78,10 +85,7 @@
                                     <x-glyph name="x" :size="22" :stroke="2.2" />
                                 </button>
                             </div>
-                            <div class="stripes flex h-[170px] flex-col items-center justify-center gap-2.5 rounded-[20px]">
-                                <span class="flex size-14 items-center justify-center rounded-full border border-line bg-surface" aria-hidden="true"><x-glyph name="play" filled /></span>
-                                <span class="font-mono text-xs text-muted">VIDEO / GIF · <span x-text="detail.name"></span></span>
-                            </div>
+                            <x-exercise-media item="detail" class="h-[170px] rounded-[20px]" />
                             <div class="flex flex-wrap gap-2">
                                 <span class="inline-flex h-[34px] items-center gap-2 rounded-full bg-raised pl-2.5 pr-3.5 text-sm font-bold">
                                     <svg viewBox="0 0 24 24" width="20" height="20" class="fill-none stroke-brand-ink" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="detail.gear_glyph"></path></svg>

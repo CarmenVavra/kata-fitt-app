@@ -89,12 +89,7 @@
 
             {{-- Übungskarte --}}
             <section class="card overflow-hidden" aria-label="Hinweise zur Übung">
-                <div class="stripes flex h-[150px] flex-col items-center justify-center gap-2.5 tab:h-[230px]">
-                    <span class="flex size-16 items-center justify-center rounded-full border border-line bg-surface text-ink" aria-hidden="true">
-                        <x-glyph name="play" :size="26" filled />
-                    </span>
-                    <span class="font-mono text-xs tracking-[0.04em] text-muted">VIDEO / GIF · <span x-text="current.name"></span></span>
-                </div>
+                <x-exercise-media item="current" size="lg" class="h-[150px] tab:h-[230px]" />
                 <div class="flex flex-col gap-3 px-5 pb-5 pt-[18px]">
                     <h2 class="eyebrow m-0">Auf diese 3 Dinge achten</h2>
                     <ol class="m-0 flex list-none flex-col gap-3 p-0">

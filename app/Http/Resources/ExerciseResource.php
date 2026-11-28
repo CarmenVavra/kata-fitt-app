@@ -5,6 +5,7 @@ namespace App\Http\Resources;
 use App\Models\Equipment;
 use App\Models\Exercise;
 use App\Support\Belts;
+use App\Support\ExerciseMedia;
 use App\Support\Glyphs;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -38,6 +39,7 @@ class ExerciseResource extends JsonResource
             'focus' => $this->focus,
             'steps' => $this->steps,
             'tips' => $this->tips,
+            'media' => ExerciseMedia::for($this->slug),
         ];
     }
 }
