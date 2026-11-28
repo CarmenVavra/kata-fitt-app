@@ -32,6 +32,7 @@ final class Glyphs
         'person' => 'M12 4a2 2 0 1 0 0 4a2 2 0 1 0 0-4M12 10v6M8 12h8M10 21l2-5 2 5',
         'shield' => 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
         'key' => 'M15 7a4 4 0 1 0 0 8a4 4 0 1 0 0-8M11.5 12.5L4 20M7 17l2 2',
+        'expand' => 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
         'trash' => 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
     ];
 

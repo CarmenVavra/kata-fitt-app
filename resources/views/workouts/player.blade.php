@@ -89,7 +89,7 @@
 
             {{-- Übungskarte --}}
             <section class="card overflow-hidden" aria-label="Hinweise zur Übung">
-                <x-exercise-media item="current" size="lg" class="h-[150px] tab:h-[230px]" />
+                <x-exercise-media item="current" size="lg" placeholder="h-[150px] tab:h-[230px]" />
                 <div class="flex flex-col gap-3 px-5 pb-5 pt-[18px]">
                     <h2 class="eyebrow m-0">Auf diese 3 Dinge achten</h2>
                     <ol class="m-0 flex list-none flex-col gap-3 p-0">

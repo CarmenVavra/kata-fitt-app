@@ -85,7 +85,7 @@
                                     <x-glyph name="x" :size="22" :stroke="2.2" />
                                 </button>
                             </div>
-                            <x-exercise-media item="detail" class="h-[170px] rounded-[20px]" />
+                            <x-exercise-media item="detail" class="rounded-[20px]" />
                             <div class="flex flex-wrap gap-2">
                                 <span class="inline-flex h-[34px] items-center gap-2 rounded-full bg-raised pl-2.5 pr-3.5 text-sm font-bold">
                                     <svg viewBox="0 0 24 24" width="20" height="20" class="fill-none stroke-brand-ink" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="detail.gear_glyph"></path></svg>
