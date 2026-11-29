@@ -2,7 +2,7 @@
 REM ============================================================
 REM  KataFit - lokale Entwicklungsumgebung starten
 REM  Backend:  http://localhost:8709  (php artisan serve)
-REM  Frontend: Vite Dev-Server (Hot Reload)
+REM  Frontend: Vite Dev-Server auf Port 6700 (Hot Reload)
 REM  Queue:    Worker fuer E-Mails (Passwort-Reset)
 REM ============================================================
 setlocal
