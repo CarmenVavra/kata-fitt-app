@@ -68,13 +68,16 @@
             </header>
 
             {{-- Tablet/Desktop: einzeilige Kopfzeile --}}
-            <header class="hidden flex-none items-center gap-3.5 px-8 pt-6 tab:flex desk:px-10 desk:pt-7">
-                <div class="min-w-0 flex-1">
+            {{-- Titel behält mind. 300 px; reicht der Platz nicht, rutschen Gürtel/Serie/Theme in die nächste Zeile --}}
+            <header class="hidden flex-none flex-wrap items-center gap-x-3.5 gap-y-3 px-8 pt-6 tab:flex desk:px-10 desk:pt-7">
+                <div class="min-w-[min(100%,300px)] flex-1">
                     @if ($subtitle)<p class="m-0 text-[15px] font-medium text-muted">{{ $subtitle }}</p>@endif
                     <h1 class="m-0 text-[32px] font-extrabold leading-[1.15] tracking-[-0.02em]">{{ $title }}</h1>
                 </div>
-                <x-status-badges :belt="$layoutUser['belt']" :streak="$layoutUser['streak']" />
-                <x-theme-toggle />
+                <div class="flex flex-none flex-wrap items-center gap-3.5">
+                    <x-status-badges :belt="$layoutUser['belt']" :streak="$layoutUser['streak']" />
+                    <x-theme-toggle />
+                </div>
             </header>
 
             <main id="inhalt" tabindex="-1" class="no-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 pb-6 pt-4 tab:px-8 tab:pb-8 tab:pt-6 desk:px-10 desk:pb-10 desk:pt-7">
