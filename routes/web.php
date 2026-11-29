@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\InvitationController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
@@ -28,7 +31,8 @@ Route::middleware('guest')->group(function () {
     Route::post('/anmelden', [LoginController::class, 'store'])->name('login.store');
 
     Route::get('/registrieren', [RegisterController::class, 'create'])->name('register');
-    Route::post('/registrieren', [RegisterController::class, 'store'])->name('register.store');
+    Route::post('/registrieren', [RegisterController::class, 'store'])
+        ->middleware('throttle:10,1')->name('register.store');
 
     Route::get('/passwort-vergessen', [PasswordResetLinkController::class, 'create'])->name('password.request');
     Route::post('/passwort-vergessen', [PasswordResetLinkController::class, 'store'])
@@ -73,4 +77,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/profil/geraete/{equipment}/uebungen', [ProfileEquipmentController::class, 'generate'])
         ->middleware('throttle:20,1')->name('profile.equipment.generate');
     Route::patch('/profil/einstellungen', [ProfileSettingsController::class, 'update'])->name('profile.settings');
+
+    // Nur Admins: Einladungen & Nutzerverwaltung
+    Route::middleware('can:admin')->prefix('verwaltung')->name('admin.')->group(function () {
+        Route::get('/', [AdminController::class, 'index'])->name('index');
+        Route::post('/einladungen', [InvitationController::class, 'store'])->name('invitations.store');
+        Route::patch('/einladungen/{invitation}/widerrufen', [InvitationController::class, 'revoke'])->name('invitations.revoke');
+        Route::delete('/einladungen/{invitation}', [InvitationController::class, 'destroy'])->name('invitations.destroy');
+        Route::patch('/nutzer/{user}/rolle', [UserController::class, 'updateRole'])->name('users.role');
+        Route::delete('/nutzer/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+    });
 });

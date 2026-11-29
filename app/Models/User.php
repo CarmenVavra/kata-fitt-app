@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\Enums\UserRole;
 use App\Enums\WorkoutStatus;
 use App\Notifications\ResetPasswordNotification;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -17,6 +19,7 @@ use Illuminate\Support\Carbon;
  * @property string $first_name
  * @property string $last_name
  * @property string $email
+ * @property UserRole $role
  * @property string $theme
  * @property bool $sound_gong
  * @property bool $sound_countdown
@@ -55,6 +58,7 @@ class User extends Authenticatable
      * @var array<string, mixed>
      */
     protected $attributes = [
+        'role' => 'user',
         'theme' => 'dark',
         'sound_gong' => true,
         'sound_countdown' => true,
@@ -81,6 +85,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => UserRole::class,
             'sound_gong' => 'boolean',
             'sound_countdown' => 'boolean',
             'reminder_enabled' => 'boolean',
@@ -90,6 +95,29 @@ class User extends Authenticatable
             'longest_streak' => 'integer',
             'last_workout_on' => 'date',
         ];
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === UserRole::Admin;
+    }
+
+    /**
+     * Einzige Admin-Person? Dann darf sie weder herabgestuft noch gelöscht werden.
+     */
+    public function isLastAdmin(): bool
+    {
+        return $this->isAdmin() && self::query()->where('role', UserRole::Admin->value)->count() <= 1;
+    }
+
+    /**
+     * Einladung, mit der sich die Person registriert hat.
+     *
+     * @return HasOne<Invitation, $this>
+     */
+    public function invitation(): HasOne
+    {
+        return $this->hasOne(Invitation::class, 'used_by');
     }
 
     /**

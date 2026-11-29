@@ -16,7 +16,7 @@ export default (config) => ({
 
     toStep2() {
         const form = this.$root.querySelector('form');
-        const fields = ['first_name', 'last_name', 'email', 'password', 'password_confirmation'];
+        const fields = ['code', 'first_name', 'last_name', 'email', 'password', 'password_confirmation'];
         this.errors = {};
 
         fields.forEach((name) => {

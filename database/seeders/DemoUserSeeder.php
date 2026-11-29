@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Actions\ProvisionEquipment;
 use App\Data\WorkoutOptions;
+use App\Enums\UserRole;
 use App\Models\User;
 use App\Services\WorkoutCompletionService;
 use App\Services\WorkoutGeneratorService;
@@ -29,6 +30,7 @@ class DemoUserSeeder extends Seeder
             'password' => 'katafit123',
         ]);
         $user->email_verified_at = now();
+        $user->role = UserRole::Admin;
         $user->save();
 
         app(ProvisionEquipment::class)->handle($user);

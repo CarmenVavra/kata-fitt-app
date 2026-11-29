@@ -2,7 +2,9 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Enums\UserRole;
 use App\Models\User;
+use App\Services\InvitationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -10,10 +12,16 @@ class RegistrationTest extends TestCase
 {
     use RefreshDatabase;
 
+    private function code(UserRole $role = UserRole::User): string
+    {
+        return app(InvitationService::class)->create(null, $role)->code;
+    }
+
     public function test_registration_screen_shows_both_steps(): void
     {
         $this->get('/registrieren')
             ->assertOk()
+            ->assertSee('Einladungscode')
             ->assertSee('Konto erstellen')
             ->assertSee('Was hast du zu Hause?')
             ->assertSee('Bauchmuskeltrainingsrad');
@@ -22,6 +30,7 @@ class RegistrationTest extends TestCase
     public function test_new_users_can_register_with_equipment(): void
     {
         $response = $this->post('/registrieren', [
+            'code' => $this->code(),
             'first_name' => 'Petra',
             'last_name' => 'Winter',
             'email' => 'Petra.Winter@Example.de',
@@ -39,11 +48,13 @@ class RegistrationTest extends TestCase
         // Standard-Equipment wird als eigene, bearbeitbare Geräte angelegt (inaktive inklusive)
         $this->assertSame(7, $user->devices()->count());
         $this->assertSame('dark', $user->theme);
+        $this->assertSame(UserRole::User, $user->role);
     }
 
     public function test_equipment_can_be_skipped(): void
     {
         $this->post('/registrieren', [
+            'code' => $this->code(),
             'first_name' => 'Petra',
             'last_name' => 'Winter',
             'email' => 'petra@example.de',
@@ -61,6 +72,7 @@ class RegistrationTest extends TestCase
         User::factory()->create(['email' => 'vergeben@example.de']);
 
         $this->post('/registrieren', [
+            'code' => $this->code(),
             'first_name' => '',
             'last_name' => 'Winter',
             'email' => 'vergeben@example.de',

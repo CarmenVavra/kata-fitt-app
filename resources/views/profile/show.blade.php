@@ -215,6 +215,18 @@
                 </div>
             </section>
 
+            @can('admin')
+                {{-- Verwaltung (nur Admins) --}}
+                <a href="{{ route('admin.index') }}" class="card flex min-h-[76px] items-center gap-3.5 p-5 text-ink hover:bg-raised hover:text-ink hover:no-underline">
+                    <span class="flex size-11 flex-none items-center justify-center rounded-[14px] bg-brand-soft text-brand-ink"><x-glyph name="shield" /></span>
+                    <span class="flex flex-1 flex-col gap-px">
+                        <span class="text-lg font-extrabold">Verwaltung</span>
+                        <span class="text-[13px] text-muted">Einladungen &amp; Nutzer:innen</span>
+                    </span>
+                    <x-glyph name="arrow" :size="20" class="text-muted" />
+                </a>
+            @endcan
+
             {{-- Rechtliches --}}
             <section class="card flex flex-col p-5" aria-labelledby="legal-title">
                 <h2 id="legal-title" class="m-0 mb-2 text-xl font-extrabold">Rechtliches</h2>

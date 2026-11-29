@@ -1,5 +1,5 @@
 @php
-    $accountFields = ['first_name', 'last_name', 'email', 'password', 'password_confirmation'];
+    $accountFields = ['code', 'first_name', 'last_name', 'email', 'password', 'password_confirmation'];
     $startStep = $errors->hasAny($accountFields) || ! $errors->any() ? 1 : 2;
     $selected = old('equipment', $equipment->pluck('slug')->all());
 @endphp
@@ -20,6 +20,9 @@
                     <h1 class="m-0 mb-2 text-[34px] font-extrabold leading-[1.1] tracking-[-0.025em]" tabindex="-1">Konto erstellen</h1>
                     <p class="m-0 text-[17px] text-muted">In einer Minute startklar.</p>
                 </div>
+                <x-field label="Einladungscode" name="code" :value="$code" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="30"
+                    placeholder="KATA-XXXX-XXXX" class="[&_input]:font-mono [&_input]:uppercase [&_input]:tracking-[0.08em]"
+                    hint="KataFit ist nur auf Einladung nutzbar. Den Code bekommst du von der Admin-Person." x-bind:aria-invalid="errors.code ? 'true' : null" />
                 <div class="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3.5">
                     <x-field label="Vorname" name="first_name" autocomplete="given-name" required maxlength="80" x-bind:aria-invalid="errors.first_name ? 'true' : null" />
                     <x-field label="Name" name="last_name" autocomplete="family-name" required maxlength="80" x-bind:aria-invalid="errors.last_name ? 'true' : null" />

@@ -68,6 +68,7 @@ npm run build
 | Design-Tokens (Dark/Light) | `resources/css/app.css` |
 | PWA | `public/manifest.webmanifest`, `public/sw.js`, `public/app-icons/` |
 | Rechtstexte (LEGAL-Platzhalter) | `config/legal.php`, `.env` → `LEGAL_*` |
+| Einladungen & Nutzerverwaltung | `app/Services/InvitationService.php`, `app/Services/UserManagementService.php`, `app/Http/Controllers/Admin`, `/verwaltung` |
 
 ### Fachlogik in Kürze
 
@@ -78,6 +79,7 @@ npm run build
 - **Keine Duplikate:** normalisierter `canonical_key` (Kleinschreibung, Umlaute, Füllwörter, Endungen, Wortreihenfolge) plus Abgleich Gerät + primärer Körperbereich + Namensähnlichkeit. Innerhalb einer Einheit kommt jede Übung höchstens einmal vor; Übungen der letzten 3 Einheiten werden nachrangig gewählt.
 - **Sanfte Anpassung:** Liegt beim letzten Check-in *Gelenke* oder *Energie* bei ≤ 2, enthält die nächste Einheit nur Übungen mit Intensität ≤ 2, keine Sprünge und 30 statt 20 Sek. Pause.
 - **Gürtel & XP:** +85 XP pro Einheit, +40 XP im 10-Minuten-Modus. Gürtel: Weiß 0 · Gelb 500 · Orange 1200 · Grün 2200 · Blau 3500 · Braun 5000 · Schwarz 7000 XP. Übungen höherer Gürtelstufen werden erst freigeschaltet.
+- **Nur auf Einladung:** Registrieren geht ausschließlich mit einem Einladungscode (`KATA-XXXX-XXXX`, einmal einlösbar, 7/14/30 Tage gültig). Die Rolle (Nutzer:in oder Admin) legt die Admin-Person beim Erstellen fest. Admins verwalten Codes und Konten unter `/verwaltung`; die letzte Admin-Person kann weder herabgestuft noch gelöscht werden.
 - **Serie:** zählt Trainingstage, solange zwischen zwei Einheiten höchstens 2 Tage liegen (Training alle 1–2 Tage).
 
 ## Deployment (netcup)
@@ -87,6 +89,9 @@ npm run build
 3. Document Root auf `…/public` zeigen lassen.
 4. `./deploy.sh` ausführen (Tests → Build → Upload → Migrationen → Caches).
 5. Cronjob für Scheduler/Queue: `* * * * * cd /pfad/zu/katafit && php artisan schedule:run`
+6. **Erste Admin-Person** einrichten (einmalig, auf dem Server):
+   - `php artisan katafit:admin` → gibt einen Admin-Einladungscode samt Link aus; damit registrieren.
+   - oder `php artisan katafit:admin name@example.de` → macht ein bestehendes Konto zur Admin.
 
 > Vor dem Go-Live **Impressum und Datenschutzerklärung** über die `LEGAL_*`-Variablen vervollständigen.
 

@@ -24,6 +24,6 @@
             <x-glyph name="arrow" :size="22" :stroke="2.2" />
             Bei KataFit anmelden
         </button>
-        <p class="m-0 text-center text-base text-muted">Noch kein Konto? <a href="{{ route('register') }}" class="font-bold">Jetzt registrieren</a></p>
+        <p class="m-0 text-center text-base text-muted">Einladungscode erhalten? <a href="{{ route('register') }}" class="font-bold">Jetzt registrieren</a></p>
     </form>
 </x-layouts.auth>

@@ -6,6 +6,10 @@
         ['id' => 'progress', 'route' => 'progress', 'label' => 'Fortschritt', 'long' => 'Fortschritt', 'glyph' => 'chart'],
         ['id' => 'profile', 'route' => 'profile', 'label' => 'Profil', 'long' => 'Profil & Geräte', 'glyph' => 'user'],
     ];
+    // Verwaltung nur in Sidebar/Rail – mobil über das Profil erreichbar (Bottom-Bar bleibt bei vier Einträgen)
+    $sideNav = ($layoutUser['is_admin'] ?? false)
+        ? [...$nav, ['id' => 'admin', 'route' => 'admin.index', 'label' => 'Verwaltung', 'long' => 'Verwaltung', 'glyph' => 'shield']]
+        : $nav;
 @endphp
 <x-layouts.base :title="$pageTitle ?? $title">
     <div class="flex h-dvh w-full overflow-hidden">
@@ -14,7 +18,7 @@
         <aside class="hidden w-[264px] flex-none flex-col gap-1.5 border-r border-line bg-surface px-4 py-6 desk:flex" aria-label="Hauptnavigation">
             <x-logo size="sm" class="px-2 pb-6" />
             <nav class="flex flex-col gap-1.5">
-                @foreach ($nav as $item)
+                @foreach ($sideNav as $item)
                     @php($on = $active === $item['id'])
                     <a href="{{ route($item['route']) }}" @if ($on) aria-current="page" @endif
                         class="flex h-[54px] items-center gap-3.5 rounded-2xl px-4 text-base hover:no-underline {{ $on ? 'bg-brand-soft font-extrabold text-brand-ink hover:text-brand-ink' : 'font-semibold text-ink hover:bg-raised hover:text-ink' }}">
@@ -37,7 +41,7 @@
         <aside class="hidden w-24 flex-none flex-col items-center gap-2 border-r border-line bg-surface px-3 py-5 tab:flex desk:hidden" aria-label="Hauptnavigation">
             <x-logo :wordmark="false" class="mb-4" />
             <nav class="flex flex-col items-center gap-2">
-                @foreach ($nav as $item)
+                @foreach ($sideNav as $item)
                     @php($on = $active === $item['id'])
                     <a href="{{ route($item['route']) }}" @if ($on) aria-current="page" @endif
                         class="flex h-[72px] w-[76px] flex-col items-center justify-center gap-[5px] rounded-[18px] text-xs hover:no-underline {{ $on ? 'bg-brand-soft font-extrabold text-brand-ink hover:text-brand-ink' : 'font-semibold text-muted hover:bg-raised hover:text-ink' }}">

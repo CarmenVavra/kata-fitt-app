@@ -2,11 +2,13 @@
 
 namespace App\Providers;
 
+use App\Models\User;
 use App\Services\ExerciseGeneration\ExerciseIdeaProvider;
 use App\Services\ExerciseGeneration\TemplateIdeaProvider;
 use App\View\Composers\AppLayoutComposer;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -35,5 +37,7 @@ class AppServiceProvider extends ServiceProvider
         Password::defaults(fn () => Password::min(8));
 
         View::composer('components.layouts.app', AppLayoutComposer::class);
+
+        Gate::define('admin', fn (User $user): bool => $user->isAdmin());
     }
 }

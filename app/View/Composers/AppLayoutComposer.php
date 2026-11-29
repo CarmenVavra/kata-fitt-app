@@ -25,6 +25,7 @@ class AppLayoutComposer
             'initials' => $user->initials,
             'belt' => Belts::get(Belts::levelForXp($user->xp)),
             'streak' => $user->activeStreak(),
+            'is_admin' => $user->isAdmin(),
         ]);
     }
 }

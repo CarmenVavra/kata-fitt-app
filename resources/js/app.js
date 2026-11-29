@@ -5,6 +5,7 @@ import workoutPlayer from './components/player';
 import exerciseLibrary from './components/library';
 import profileSettings from './components/profile';
 import registerForm from './components/register';
+import adminPanel from './components/admin';
 
 Alpine.plugin(focus);
 
@@ -13,6 +14,7 @@ Alpine.data('workoutPlayer', workoutPlayer);
 Alpine.data('exerciseLibrary', exerciseLibrary);
 Alpine.data('profileSettings', profileSettings);
 Alpine.data('registerForm', registerForm);
+Alpine.data('adminPanel', adminPanel);
 
 window.Alpine = Alpine;
 Alpine.start();
