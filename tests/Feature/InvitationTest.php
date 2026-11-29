@@ -136,4 +136,22 @@ class InvitationTest extends TestCase
         $this->artisan('katafit:admin')->expectsOutputToContain('Code: KATA-')->assertSuccessful();
         $this->assertSame(UserRole::Admin, Invitation::query()->latest('id')->firstOrFail()->role);
     }
+
+    public function test_artisan_command_creates_admin_account_with_password(): void
+    {
+        $this->artisan('katafit:admin', ['email' => 'neu@example.de', '--password' => 'kurz'])->assertFailed();
+        $this->assertDatabaseMissing('users', ['email' => 'neu@example.de']);
+
+        $this->artisan('katafit:admin', ['email' => 'Neu@Example.de', '--name' => 'Erika Muster', '--password' => 'password'])
+            ->assertSuccessful();
+
+        $user = User::where('email', 'neu@example.de')->firstOrFail();
+        $this->assertSame(UserRole::Admin, $user->role);
+        $this->assertSame('Erika', $user->first_name);
+        $this->assertSame('Muster', $user->last_name);
+        $this->assertTrue($user->devices()->exists());
+
+        $this->post('/anmelden', ['email' => 'neu@example.de', 'password' => 'password'])->assertRedirect(route('home'));
+        $this->assertAuthenticatedAs($user);
+    }
 }

@@ -84,14 +84,15 @@ npm run build
 
 ## Deployment (netcup)
 
-1. `.deploy.env` anlegen (siehe Kopf von `deploy.sh`) – wird nicht eingecheckt.
-2. Auf dem Server eine `.env` mit `APP_ENV=production`, `APP_DEBUG=false`, Datenbank-, Mail- und **`LEGAL_*`-Angaben** anlegen.
-3. Document Root auf `…/public` zeigen lassen.
-4. `./deploy.sh` ausführen (Tests → Build → Upload → Migrationen → Caches).
-5. Cronjob für Scheduler/Queue: `* * * * * cd /pfad/zu/katafit && php artisan schedule:run`
-6. **Erste Admin-Person** einrichten (einmalig, auf dem Server):
+Live unter **https://katafit.caryssa.at** (Dokumentstamm `katafit.caryssa.at/app/public`). Ausführlich: [DEPLOYMENT.md](DEPLOYMENT.md).
+
+1. `.deploy.env` aus `.deploy.env.example` anlegen – wird nicht eingecheckt.
+2. Einmalig `./deploy.sh --setup` (Ordner, SQLite, `shared/.env` mit `APP_KEY`).
+3. `./deploy.sh` – Tests → Build → Upload → Videos abgleichen → Migrationen + Stammdaten → Symlink-Wechsel.
+4. **Erste Admin-Person** einrichten (einmalig, auf dem Server):
    - `php artisan katafit:admin` → gibt einen Admin-Einladungscode samt Link aus; damit registrieren.
-   - oder `php artisan katafit:admin name@example.de` → macht ein bestehendes Konto zur Admin.
+   - `php artisan katafit:admin name@example.de --name="Vorname Nachname" --password='…'` → legt ein Admin-Konto direkt an.
+   - `php artisan katafit:admin name@example.de` → macht ein bestehendes Konto zur Admin.
 
 > Vor dem Go-Live **Impressum und Datenschutzerklärung** über die `LEGAL_*`-Variablen vervollständigen.
 
