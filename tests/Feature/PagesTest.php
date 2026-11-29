@@ -39,10 +39,19 @@ class PagesTest extends TestCase
 
     public function test_legal_pages_are_public_and_use_legal_config(): void
     {
-        config(['legal.company' => 'KataFit Test GmbH', 'legal.vat_id' => 'DE123456789']);
+        config(['legal.name' => 'Erika Musterfrau', 'legal.zip_city' => '12345 Musterstadt', 'legal.address' => null, 'legal.email' => 'kontakt@example.org']);
 
-        $this->get('/impressum')->assertOk()->assertSee('KataFit Test GmbH')->assertSee('DE123456789');
-        $this->get('/datenschutz')->assertOk()->assertSee('Datenschutzerklärung')->assertSee('Google Fonts');
+        $this->get('/impressum')->assertOk()
+            ->assertSee('Erika Musterfrau')
+            ->assertSee('12345 Musterstadt')
+            ->assertDontSee('Telefon')
+            ->assertDontSee('Umsatzsteuer')
+            ->assertDontSee('[LEGAL:', false);
+
+        config(['legal.address' => 'c/o Impressum-Service, Postfach 1']);
+        $this->get('/impressum')->assertOk()->assertSee('c/o Impressum-Service, Postfach 1');
+
+        $this->get('/datenschutz')->assertOk()->assertSee('Datenschutzerklärung')->assertSee('Erika Musterfrau')->assertSee('Google Fonts');
     }
 
     public function test_offline_page_and_pwa_assets_exist(): void

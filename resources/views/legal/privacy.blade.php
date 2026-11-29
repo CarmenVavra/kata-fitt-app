@@ -1,12 +1,16 @@
 <x-layouts.page title="Datenschutzerklärung">
-    <h2>1. Verantwortliche Stelle</h2>
+    <h2>1. Verantwortliche Person</h2>
     <p>
-        {{ $legal['company'] }}, {{ $legal['owner'] }}<br>
-        {{ $legal['street'] }}, {{ $legal['zip_city'] }}, {{ $legal['country'] }}<br>
+        {{ $legal['name'] }}<br>
+        @if (filled($legal['address']))
+            {{ $legal['address'] }}<br>
+        @endif
+        {{ $legal['zip_city'] }}, {{ $legal['country'] }}<br>
         E-Mail: <a href="mailto:{{ $legal['email'] }}">{{ $legal['email'] }}</a>
     </p>
+    <p>KataFit wird als privates, nicht kommerzielles Projekt betrieben.</p>
 
-    <h2>2. Welche Daten wir verarbeiten</h2>
+    <h2>2. Welche Daten verarbeitet werden</h2>
     <ul>
         <li><strong>Kontodaten:</strong> Vorname, Name, E-Mail-Adresse und ein verschlüsselt (gehasht) gespeichertes Passwort.</li>
         <li><strong>Trainingsdaten:</strong> vorhandenes Equipment, absolvierte Einheiten, Dauer, Dojo-XP, Serie sowie deine freiwilligen Angaben zu Gelenken und Energie (Skala 1–5).</li>
@@ -16,13 +20,13 @@
     <p>Angaben zu Gelenken und Energie können Rückschlüsse auf deinen Gesundheitszustand zulassen. Sie sind freiwillig, werden ausschließlich zur Anpassung deiner nächsten Einheit genutzt und nicht an Dritte weitergegeben (Art. 9 Abs. 2 lit. a DSGVO – Einwilligung durch freiwillige Angabe).</p>
 
     <h2>3. Zweck und Rechtsgrundlage</h2>
-    <p>Wir verarbeiten deine Daten, um dir das Konto und die Trainingsfunktionen bereitzustellen (Art. 6 Abs. 1 lit. b DSGVO) sowie zur Sicherheit des Betriebs, z. B. Schutz vor Missbrauch beim Login (Art. 6 Abs. 1 lit. f DSGVO).</p>
+    <p>Ich verarbeite deine Daten, um dir das Konto und die Trainingsfunktionen bereitzustellen (Art. 6 Abs. 1 lit. b DSGVO) sowie zur Sicherheit des Betriebs, z. B. Schutz vor Missbrauch beim Login (Art. 6 Abs. 1 lit. f DSGVO).</p>
 
     <h2>4. Cookies & lokaler Speicher</h2>
-    <p>KataFit setzt nur technisch notwendige Cookies (Sitzung, CSRF-Schutz, optional „Angemeldet bleiben“). Deine Theme-Wahl und den Stand eines laufenden Trainings speichern wir lokal in deinem Browser (localStorage / sessionStorage). Es gibt kein Tracking und keine Werbung.</p>
+    <p>KataFit setzt nur technisch notwendige Cookies (Sitzung, CSRF-Schutz, optional „Angemeldet bleiben“). Deine Theme-Wahl und der Stand eines laufenden Trainings werden lokal in deinem Browser (localStorage / sessionStorage) gespeichert. Es gibt kein Tracking und keine Werbung.</p>
 
     <h2>5. Schriftarten & externe Dienste</h2>
-    <p>Alle Schriftarten werden lokal von unserem Server geladen. Es werden keine Daten an Google Fonts, Analyse- oder Werbedienste übertragen.</p>
+    <p>Alle Schriftarten werden lokal vom eigenen Server geladen. Es werden keine Daten an Google Fonts, Analyse- oder Werbedienste übertragen.</p>
 
     <h2>6. Hosting</h2>
     <p>Die App wird gehostet bei: {{ $legal['hoster'] }}. Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).</p>
