@@ -67,7 +67,7 @@
                                 <img :src="e.media.poster" alt="" loading="lazy" class="absolute inset-0 size-full object-cover">
                             </template>
                             <span class="relative inline-flex h-7 items-center rounded-full px-3 text-[13px] font-bold"
-                                :class="{ 'bg-brand-soft text-brand-ink': e.tone === 'brand', 'bg-jade-soft text-jade-ink': e.tone === 'jade', 'bg-surface text-ink': e.tone === 'neutral' }"
+                                :class="e.tone_class"
                                 x-text="e.category_label"></span>
                             <span x-show="e.is_own" class="absolute left-3 top-2.5 inline-flex h-6 items-center rounded-full bg-gold-soft px-2.5 text-xs font-bold text-gold-ink">Eigene</span>
                             <span x-show="e.media" class="absolute bottom-2.5 right-3 inline-flex h-7 items-center gap-1 rounded-full bg-surface px-2.5 text-xs font-bold text-ink">
@@ -103,7 +103,7 @@
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex flex-col gap-2.5">
                             <span class="inline-flex h-7 items-center self-start rounded-full px-3 text-[13px] font-bold"
-                                :class="{ 'bg-brand-soft text-brand-ink': detail.tone === 'brand', 'bg-jade-soft text-jade-ink': detail.tone === 'jade', 'bg-raised text-ink': detail.tone === 'neutral' }"
+                                :class="detail.tone_class"
                                 x-text="detail.category_label"></span>
                             <h2 id="detail-title" class="m-0 text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em]" x-text="detail.name"></h2>
                         </div>

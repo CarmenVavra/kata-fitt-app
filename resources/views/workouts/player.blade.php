@@ -46,7 +46,7 @@
             <h1 class="m-0 text-[30px] font-extrabold leading-[1.1] tracking-[-0.025em] tab:text-[44px]" x-text="current.name"></h1>
             <div class="flex flex-wrap gap-2">
                 <span class="inline-flex h-8 items-center rounded-full px-3 text-sm font-bold"
-                    :class="{ 'bg-brand-soft text-brand-ink': current.tone === 'brand', 'bg-jade-soft text-jade-ink': current.tone === 'jade', 'bg-raised text-ink': current.tone === 'neutral' }"
+                    :class="current.tone_class"
                     x-text="current.category"></span>
                 <span class="inline-flex h-8 items-center gap-2 rounded-full bg-raised pl-2.5 pr-3.5 text-sm font-bold">
                     <svg viewBox="0 0 24 24" width="20" height="20" class="fill-none stroke-brand-ink" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="current.gear_glyph"></path></svg>

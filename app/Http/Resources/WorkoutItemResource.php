@@ -30,6 +30,7 @@ class WorkoutItemResource extends JsonResource
             'phase' => $this->phase_name,
             'category' => $exercise->category->label(),
             'tone' => $exercise->category->tone(),
+            'tone_class' => $exercise->category->toneClasses(),
             'gear_name' => $gear !== null ? $gear->name : 'Ohne Gerät',
             'gear_glyph' => $gear !== null ? $gear->glyph : Glyphs::path('person'),
             'tips' => $exercise->tips,

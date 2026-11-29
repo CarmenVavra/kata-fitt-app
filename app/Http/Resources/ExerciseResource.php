@@ -35,6 +35,7 @@ class ExerciseResource extends JsonResource
             'category' => $this->category->value,
             'category_label' => $this->category->label(),
             'tone' => $this->category->tone(),
+            'tone_class' => $this->category->toneClasses(),
             'equipment_slugs' => $this->equipment->pluck('slug')->all(),
             'gear_slug' => $this->gearSlug(),
             'regions' => $this->bodyRegions->pluck('slug')->all(),

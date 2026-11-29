@@ -29,6 +29,10 @@
     --amber: #f59e0b;
     --amber-soft: rgba(245, 158, 11, 0.14);
     --amber-text: #fbbf24;
+    --sky-soft: rgba(56, 189, 248, 0.15);
+    --sky-text: #7dd3fc;
+    --violet-soft: rgba(167, 139, 250, 0.16);
+    --violet-text: #c4b5fd;
     --stripe: rgba(255, 255, 255, 0.045);
     --scrim: rgba(5, 6, 10, 0.66);
     --shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
@@ -50,6 +54,10 @@
     --green-text: #047857;
     --amber-soft: rgba(245, 158, 11, 0.17);
     --amber-text: #92400e;
+    --sky-soft: rgba(14, 165, 233, 0.13);
+    --sky-text: #075985;
+    --violet-soft: rgba(139, 92, 246, 0.12);
+    --violet-text: #5b21b6;
     --stripe: rgba(15, 23, 42, 0.045);
     --scrim: rgba(15, 23, 42, 0.42);
     --shadow: 0 8px 28px rgba(15, 23, 42, 0.1);
@@ -81,6 +89,10 @@
     --color-gold: var(--amber);
     --color-gold-soft: var(--amber-soft);
     --color-gold-ink: var(--amber-text);
+    --color-sky-soft: var(--sky-soft);
+    --color-sky-ink: var(--sky-text);
+    --color-violet-soft: var(--violet-soft);
+    --color-violet-ink: var(--violet-text);
     --color-scrim: var(--scrim);
     --color-on-jade: #04130d;
 

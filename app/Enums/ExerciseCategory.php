@@ -22,14 +22,30 @@ enum ExerciseCategory: string
     }
 
     /**
-     * Farbton des Kategorie-Tags: rot (Karate), jade (Dehnen), neutral (Rest).
+     * Farbton des Kategorie-Tags: jede Kategorie hat ihre eigene Farbe.
      */
     public function tone(): string
     {
         return match ($this) {
             self::KarateTech => 'brand',
             self::Stretching => 'jade',
-            default => 'neutral',
+            self::Strength => 'gold',
+            self::Cardio => 'sky',
+            self::Warmup => 'violet',
+        };
+    }
+
+    /**
+     * Tailwind-Klassen des Kategorie-Tags (heller Hintergrund + kräftige Schrift).
+     */
+    public function toneClasses(): string
+    {
+        return match ($this->tone()) {
+            'brand' => 'bg-brand-soft text-brand-ink',
+            'jade' => 'bg-jade-soft text-jade-ink',
+            'gold' => 'bg-gold-soft text-gold-ink',
+            'sky' => 'bg-sky-soft text-sky-ink',
+            default => 'bg-violet-soft text-violet-ink',
         };
     }
 
