@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Enums\ExerciseCategory;
 use App\Models\Exercise;
+use App\Support\CanonicalKey;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,6 +19,7 @@ class ExerciseFactory extends Factory
         return [
             'slug' => str($name)->slug()->toString(),
             'name' => ucfirst($name),
+            'canonical_key' => CanonicalKey::make($name),
             'category' => fake()->randomElement(ExerciseCategory::cases()),
             'muscle_group' => 'full',
             'duration_seconds' => 45,

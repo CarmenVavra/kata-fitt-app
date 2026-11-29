@@ -1,5 +1,5 @@
 <x-layouts.app title="Bereit für deine Einheit?" :subtitle="$greeting" active="home" page-title="Heute">
-    <div x-data="{ sheet: false, focus: @js($plan->dayType), gear: @js($planSlugs), defaults: @js($planDefaults) }"
+    <div x-data="{ sheet: false, focus: @js($plan->dayType), gear: @js($planSlugs), defaults: @js($planDefaults), regions: @js($options->regions) }"
         @keydown.escape.window="sheet = false"
         class="mx-auto grid max-w-[1120px] grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] items-start gap-5">
 
@@ -37,6 +37,14 @@
                         </li>
                     @endforeach
                 </ul>
+                @if ($plan->regions !== [])
+                    <p class="relative -mt-3 mb-5 flex flex-wrap items-center gap-2 text-sm font-semibold text-muted">
+                        <span>Körperfokus:</span>
+                        @foreach ($regions->whereIn('slug', $plan->regions) as $region)
+                            <span class="inline-flex h-8 items-center rounded-full bg-jade-soft px-3 font-bold text-jade-ink">{{ $region->short_name }}</span>
+                        @endforeach
+                    </p>
+                @endif
                 <form method="POST" action="{{ route('workouts.store') }}" class="relative">
                     @csrf
                     <button type="submit" class="flex h-[68px] w-full cursor-pointer items-center justify-center gap-3 rounded-[20px] border-0 bg-brand text-xl font-extrabold text-white shadow-cta hover:bg-brand-hi">
@@ -161,8 +169,21 @@
                             </div>
                         </fieldset>
 
+                        <fieldset class="m-0 flex flex-col gap-2.5 border-0 p-0">
+                            <legend class="eyebrow mb-1">Körperbereich-Fokus (optional)</legend>
+                            <p class="m-0 mb-1 text-[13px] text-muted">Passende Übungen werden bevorzugt – die 4 Phasen bleiben.</p>
+                            <div class="flex flex-wrap gap-2">
+                                @foreach ($regions as $region)
+                                    <label class="chip h-12 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-brand-hi" :class="regions.includes('{{ $region->slug }}') && 'is-active'">
+                                        <input type="checkbox" name="regions[]" value="{{ $region->slug }}" class="sr-only" x-model="regions">
+                                        {{ $region->short_name }}
+                                    </label>
+                                @endforeach
+                            </div>
+                        </fieldset>
+
                         <button type="submit" class="btn-primary">Übernehmen</button>
-                        @if ($options->dayType !== null || $options->equipment !== null)
+                        @if ($options->dayType !== null || $options->equipment !== null || $options->regions !== [])
                             <button type="submit" name="reset" value="1" class="btn-ghost">Zurück zum Tagesvorschlag</button>
                         @endif
                     </form>

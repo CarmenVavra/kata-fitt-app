@@ -9,6 +9,7 @@ use App\Models\Equipment;
 use App\Models\Exercise;
 use App\Models\User;
 use App\Models\Workout;
+use App\Models\WorkoutItem;
 use App\Support\Belts;
 use App\Support\Plans;
 use Illuminate\Support\Collection;
@@ -72,9 +73,8 @@ class WorkoutGeneratorService
 
         $available = array_values(array_unique([...$selected, Equipment::BODYWEIGHT]));
 
-        $equipment = Equipment::query()
+        $equipment = $user->devices()
             ->whereIn('slug', $selected === [] ? [Equipment::BODYWEIGHT] : $selected)
-            ->orderBy('sort_order')
             ->get();
 
         $shortMinutes = (array) config('katafit.short_mode.minutes');
@@ -98,6 +98,7 @@ class WorkoutGeneratorService
             isShort: $options->short,
             isGentle: $this->shouldBeGentle($user),
             isRotationDay: $day === $rotationDay,
+            regions: $options->regions,
         );
     }
 
@@ -113,11 +114,8 @@ class WorkoutGeneratorService
         $rest = (int) config($plan->isGentle ? 'katafit.rest_seconds_gentle' : 'katafit.rest_seconds');
         $maxBelt = Belts::levelForXp($user->xp) + 1;
 
-        /** @var Collection<int, Exercise> $pool */
-        $pool = Exercise::query()->with('equipment')->get()
-            ->filter(fn (Exercise $e): bool => $e->isPossibleWith($plan->availableSlugs)
-                && ($e->belt_level === null || $e->belt_level <= $maxBelt))
-            ->values();
+        $pool = $this->pool($user, $plan->availableSlugs, $maxBelt);
+        $recentIds = $this->recentExerciseIds($user);
 
         $items = [];
         $usedIds = [];
@@ -125,9 +123,14 @@ class WorkoutGeneratorService
         foreach ($config['phases'] as $phaseIndex => $phaseConfig) {
             $seconds = $plan->phases[$phaseIndex]['minutes'] * 60;
             $count = max(1, (int) round($seconds / (int) config('katafit.target_block_seconds')));
-            $duration = max(20, (int) (round(($seconds / $count - $rest) / 5) * 5));
 
-            $chosen = $this->pickForPhase($pool, $phaseConfig, $plan, $config['equipment'], $count, $usedIds, $rng);
+            $chosen = $this->pickForPhase($pool, $phaseConfig, $plan, $config['equipment'], $count, $usedIds, $recentIds, $rng);
+            if ($chosen === []) {
+                continue;
+            }
+
+            // Zeit der Phase auf die tatsächlich gewählten (einzigartigen) Übungen verteilen
+            $duration = max(20, (int) (round(($seconds / count($chosen) - $rest) / 5) * 5));
 
             foreach ($chosen as $exercise) {
                 $usedIds[] = $exercise->id;
@@ -176,7 +179,8 @@ class WorkoutGeneratorService
      * @param  Collection<int, Exercise>  $pool
      * @param  array<string, mixed>  $phase
      * @param  list<string>  $dayEquipment
-     * @param  list<int>  $usedIds
+     * @param  list<int>  $usedIds  bereits in dieser Einheit gewählt (niemals doppelt)
+     * @param  list<int>  $recentIds  in den letzten Einheiten genutzt (nachrangig)
      * @return list<Exercise>
      */
     private function pickForPhase(
@@ -186,8 +190,11 @@ class WorkoutGeneratorService
         array $dayEquipment,
         int $count,
         array $usedIds,
+        array $recentIds,
         Randomizer $rng,
     ): array {
+        $pool = $pool->reject(fn (Exercise $e): bool => in_array($e->id, $usedIds, true));
+
         $categories = $plan->isGentle && isset($phase['gentle_categories'])
             ? $phase['gentle_categories']
             : $phase['categories'];
@@ -232,29 +239,34 @@ class WorkoutGeneratorService
             return [];
         }
 
-        // Mischen, dann Tagesgeräte (z. B. Boxsack an Tag A) und Unbenutztes bevorzugen
+        // Mischen, dann Körperbereich-Fokus, Tagesgeräte und Abwechslung bevorzugen
         $shuffled = $rng->shuffleArray($candidates->all());
-        usort($shuffled, function (Exercise $a, Exercise $b) use ($dayEquipment, $plan, $usedIds): int {
-            return $this->score($a, $dayEquipment, $plan, $usedIds) <=> $this->score($b, $dayEquipment, $plan, $usedIds);
+        usort($shuffled, function (Exercise $a, Exercise $b) use ($dayEquipment, $plan, $recentIds): int {
+            return $this->score($a, $dayEquipment, $plan, $recentIds) <=> $this->score($b, $dayEquipment, $plan, $recentIds);
         });
 
-        $picked = [];
-        for ($i = 0; $i < $count; $i++) {
-            $picked[] = $shuffled[$i % count($shuffled)];
-        }
-
-        return $picked;
+        // Keine Übung doppelt: lieber weniger, dafür längere Blöcke
+        return array_slice($shuffled, 0, $count);
     }
 
     /**
      * Niedriger = bevorzugt.
      *
      * @param  list<string>  $dayEquipment
-     * @param  list<int>  $usedIds
+     * @param  list<int>  $recentIds
      */
-    private function score(Exercise $exercise, array $dayEquipment, WorkoutPlan $plan, array $usedIds): int
+    private function score(Exercise $exercise, array $dayEquipment, WorkoutPlan $plan, array $recentIds): int
     {
-        $score = in_array($exercise->id, $usedIds, true) ? 10 : 0;
+        $score = in_array($exercise->id, $recentIds, true) ? 2 : 0;
+
+        if ($plan->regions !== []) {
+            $regions = $exercise->regionSlugs();
+            $score += match (true) {
+                in_array($regions[0] ?? null, $plan->regions, true) => -4,
+                array_intersect($regions, $plan->regions) !== [] => -2,
+                default => 0,
+            };
+        }
 
         $usesDayGear = $exercise->equipment->contains(
             fn (Equipment $e): bool => in_array($e->slug, $plan->availableSlugs, true)
@@ -262,6 +274,84 @@ class WorkoutGeneratorService
         );
 
         return $score + ($usesDayGear ? 0 : 1);
+    }
+
+    /**
+     * Sucht eine nicht doppelte Alternative für denselben Körperbereich
+     * (mit dem Equipment der Einheit) und tauscht sie ein.
+     */
+    public function swapForAlternative(WorkoutItem $item, User $user): ?WorkoutItem
+    {
+        $alternative = $this->alternativeFor($item, $user);
+        if ($alternative === null) {
+            return null;
+        }
+
+        $item->update([
+            'exercise_id' => $alternative->id,
+            'swapped_exercise_ids' => array_values(array_unique([...($item->swapped_exercise_ids ?? []), $item->exercise_id])),
+        ]);
+        $item->setRelation('exercise', $alternative);
+
+        return $item;
+    }
+
+    public function alternativeFor(WorkoutItem $item, User $user): ?Exercise
+    {
+        $item->loadMissing(['workout.items', 'exercise.bodyRegions']);
+        $workout = $item->workout;
+        $current = $item->exercise;
+
+        $available = array_values(array_unique([...$workout->equipment, Equipment::BODYWEIGHT]));
+        // Weder doppelt in der Einheit noch eine bereits weggetauschte Übung
+        $inWorkout = [...$workout->items->pluck('exercise_id')->all(), ...($item->swapped_exercise_ids ?? [])];
+        $region = $current->primaryRegion()?->slug;
+        $regions = $current->regionSlugs();
+
+        $candidates = $this->pool($user, $available, Belts::levelForXp($user->xp) + 1)
+            ->reject(fn (Exercise $e): bool => in_array($e->id, $inWorkout, true))
+            ->reject(fn (Exercise $e): bool => $workout->is_gentle && ($e->is_impact || $e->intensity > 2))
+            ->filter(fn (Exercise $e): bool => $regions === [] || array_intersect($e->regionSlugs(), $regions) !== []);
+
+        // Bevorzugt: gleiche Kategorie & gleicher primärer Bereich, dann ähnliche Belastung
+        return $candidates
+            ->sortBy(fn (Exercise $e): array => [
+                $e->category === $current->category ? 0 : 1,
+                ($e->primaryRegion()?->slug === $region) ? 0 : 1,
+                abs($e->intensity - $current->intensity),
+                $e->name,
+            ])
+            ->first();
+    }
+
+    /**
+     * Alle für die Nutzerin sichtbaren, mit dem Equipment möglichen Übungen.
+     *
+     * @param  list<string>  $availableSlugs
+     * @return Collection<int, Exercise>
+     */
+    private function pool(User $user, array $availableSlugs, int $maxBelt): Collection
+    {
+        return Exercise::query()->visibleTo($user)->with(['equipment', 'bodyRegions'])->orderBy('id')->get()
+            ->filter(fn (Exercise $e): bool => $e->isPossibleWith($availableSlugs)
+                && ($e->belt_level === null || $e->belt_level <= $maxBelt))
+            ->values();
+    }
+
+    /**
+     * Übungen der letzten Einheiten – werden für mehr Abwechslung nachrangig gewählt.
+     *
+     * @return list<int>
+     */
+    private function recentExerciseIds(User $user): array
+    {
+        $ids = $user->completedWorkouts()
+            ->latest('completed_at')
+            ->limit((int) config('katafit.rotation_lookback', 3))
+            ->pluck('id');
+
+        return WorkoutItem::query()->whereIn('workout_id', $ids)->distinct()->pluck('exercise_id')
+            ->map(fn ($id): int => (int) $id)->values()->all();
     }
 
     /**

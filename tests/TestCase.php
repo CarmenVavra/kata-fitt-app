@@ -2,7 +2,7 @@
 
 namespace Tests;
 
-use App\Models\Equipment;
+use App\Actions\ProvisionEquipment;
 use App\Models\User;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
@@ -30,11 +30,7 @@ abstract class TestCase extends BaseTestCase
     {
         $user = User::factory()->create($attributes);
 
-        $query = Equipment::query()->where('is_bodyweight', false);
-        if ($slugs !== null) {
-            $query->whereIn('slug', $slugs);
-        }
-        $user->equipment()->sync($query->pluck('id'));
+        app(ProvisionEquipment::class)->handle($user, $slugs);
 
         return $user;
     }

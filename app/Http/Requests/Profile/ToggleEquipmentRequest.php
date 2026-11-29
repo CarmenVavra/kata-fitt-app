@@ -4,7 +4,7 @@ namespace App\Http\Requests\Profile;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class UpdateEquipmentRequest extends FormRequest
+class ToggleEquipmentRequest extends FormRequest
 {
     public function authorize(): bool
     {

@@ -1,4 +1,5 @@
 import { Gong } from './sound';
+import { sendJson } from './http';
 
 const RING = 565.49; // 2πr bei r = 90
 
@@ -17,6 +18,8 @@ export default (config) => ({
     countdownOn: config.countdown,
     elapsed: 0,
     finishing: false,
+    swapping: false,
+    swapMessage: '',
     timer: null,
     wakeLock: null,
     gong: new Gong(config.volume),
@@ -125,6 +128,31 @@ export default (config) => ({
     skip() {
         this.startNext(this.resting ? this.index : this.index + 1);
         this.persist();
+    },
+
+    /**
+     * „Alternative für diesen Bereich“: aktuelle (bzw. in der Pause die kommende)
+     * Übung gegen eine andere für denselben Körperbereich tauschen.
+     */
+    async alternative() {
+        if (this.swapping || !this.current) return;
+        this.swapping = true;
+        this.swapMessage = '';
+        const index = this.index;
+        try {
+            const response = await sendJson(`${config.alternativeUrl}/${this.current.id}/alternative`, 'POST', {});
+            this.items[index] = response.data;
+            if (!this.resting && index === this.index) {
+                this.left = this.current.duration;
+                this.total = this.left;
+            }
+            this.swapMessage = `Getauscht: ${this.current.name}`;
+            this.persist();
+        } catch (error) {
+            this.swapMessage = error.serverMessage ?? 'Tauschen hat nicht geklappt. Bitte versuche es erneut.';
+        } finally {
+            this.swapping = false;
+        }
     },
 
     toggleSound() {

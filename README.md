@@ -54,11 +54,14 @@ npm run build
 | Bereich | Dateien |
 |---|---|
 | Fachkonfiguration (Rotation, Phasen, XP, Gürtel) | `config/katafit.php` |
-| Workout-Erzeugung | `app/Services/WorkoutGeneratorService.php` |
+| Workout-Erzeugung, Körperbereich-Fokus, „Alternative für diesen Bereich“ | `app/Services/WorkoutGeneratorService.php` |
+| Übungs-Generator (Gerät / Körperbereich) | `app/Services/ExerciseGeneratorService.php`, `app/Services/ExerciseGeneration/*`, Vorlagen in `database/data/exercise_templates.php` |
+| Deduplizierung | `app/Support/CanonicalKey.php`, `app/Services/ExerciseGeneration/ExerciseDeduplicator.php` |
+| Geräte-Verwaltung (CRUD) | `app/Services/EquipmentService.php`, `app/Actions/ProvisionEquipment.php` |
 | Abschluss, XP, Serie, Check-in | `app/Services/WorkoutCompletionService.php` |
 | Fortschritts-Kennzahlen | `app/Services/ProgressService.php` |
 | Übungskatalog (58 Übungen, deutsch) | `database/data/exercises.php`, `database/seeders/ExerciseSeeder.php` |
-| Geräte | `database/seeders/EquipmentSeeder.php` |
+| Geräte & Körperbereiche | `database/seeders/EquipmentSeeder.php`, `database/seeders/BodyRegionSeeder.php` |
 | Controller / Form Requests / API Resources | `app/Http/Controllers`, `app/Http/Requests`, `app/Http/Resources` |
 | Views & Blade-Komponenten | `resources/views`, `resources/views/components` |
 | Alpine-Komponenten (Player, Dojo, Theme, Profil) | `resources/js/components` |
@@ -69,7 +72,10 @@ npm run build
 ### Fachlogik in Kürze
 
 - **Rotation:** Der nächste Tag folgt auf die letzte *reguläre* Einheit (A → B → C → A). 10-Minuten-Einheiten halten die Serie, verschieben die Rotation aber nicht.
-- **Equipment:** Es werden nur Übungen gewählt, deren Geräte die Nutzerin besitzt (bzw. heute ausgewählt hat). Körpergewicht geht immer.
+- **Equipment:** Jede Nutzerin bekommt bei der Registrierung eine eigene, bearbeitbare Kopie des Standard-Equipments (`equipment.user_id`), kann eigene Geräte anlegen und Geräte löschen. Eigene Übungen eines gelöschten Geräts werden archiviert. Es werden nur Übungen mit aktiven (bzw. heute gewählten) Geräten genutzt; „Ohne Gerät“ geht immer.
+- **Körperbereiche:** `body_regions` + Pivot `exercise_body_region` (`is_primary`, `focus_weight`). Auf „Heute“ lässt sich ein Fokus wählen; der Generator bevorzugt passende Übungen, die 4 Phasen bleiben.
+- **Übungs-Generator:** kombiniert Bewegungsvorlagen mit Variationen (Tempo, Stand, Griff, Intensität). Provider austauschbar (`KATAFIT_EXERCISE_PROVIDER`, Interface `ExerciseIdeaProvider`, z. B. für eine KI); bei Fehlern greifen immer die lokalen Vorlagen.
+- **Keine Duplikate:** normalisierter `canonical_key` (Kleinschreibung, Umlaute, Füllwörter, Endungen, Wortreihenfolge) plus Abgleich Gerät + primärer Körperbereich + Namensähnlichkeit. Innerhalb einer Einheit kommt jede Übung höchstens einmal vor; Übungen der letzten 3 Einheiten werden nachrangig gewählt.
 - **Sanfte Anpassung:** Liegt beim letzten Check-in *Gelenke* oder *Energie* bei ≤ 2, enthält die nächste Einheit nur Übungen mit Intensität ≤ 2, keine Sprünge und 30 statt 20 Sek. Pause.
 - **Gürtel & XP:** +85 XP pro Einheit, +40 XP im 10-Minuten-Modus. Gürtel: Weiß 0 · Gelb 500 · Orange 1200 · Grün 2200 · Blau 3500 · Braun 5000 · Schwarz 7000 XP. Übungen höherer Gürtelstufen werden erst freigeschaltet.
 - **Serie:** zählt Trainingstage, solange zwischen zwei Einheiten höchstens 2 Tage liegen (Training alle 1–2 Tage).

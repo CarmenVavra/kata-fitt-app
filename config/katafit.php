@@ -1,5 +1,7 @@
 <?php
 
+use App\Services\ExerciseGeneration\TemplateIdeaProvider;
+
 /*
 |--------------------------------------------------------------------------
 | KataFit – Fachliche Konfiguration
@@ -28,6 +30,18 @@ return [
         'regular' => 85,
         'short' => 40,
     ],
+
+    // Übungs-Generator: 'local' = Vorlagen ohne KI. Eigene Provider (z. B. KI) hier
+    // registrieren – bei Fehlern wird automatisch auf die lokalen Vorlagen zurückgegriffen.
+    'generator' => [
+        'provider' => env('KATAFIT_EXERCISE_PROVIDER', 'local'),
+        'providers' => [
+            'local' => TemplateIdeaProvider::class,
+        ],
+    ],
+
+    // Abwechslung: Übungen der letzten n Einheiten werden nachrangig gewählt
+    'rotation_lookback' => 3,
 
     // Wochenziel (Trainings pro Woche)
     'weekly_goal' => 3,

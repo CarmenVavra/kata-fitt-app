@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Services\ExerciseGeneration\ExerciseIdeaProvider;
+use App\Services\ExerciseGeneration\TemplateIdeaProvider;
 use App\View\Composers\AppLayoutComposer;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -13,7 +15,13 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        $this->app->bind(ExerciseIdeaProvider::class, function ($app): ExerciseIdeaProvider {
+            $name = (string) config('katafit.generator.provider', 'local');
+            /** @var class-string<ExerciseIdeaProvider> $class */
+            $class = config('katafit.generator.providers.'.$name, TemplateIdeaProvider::class);
+
+            return $app->make($class);
+        });
     }
 
     public function boot(): void

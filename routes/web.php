@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExerciseController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\LibraryController;
 use App\Http\Controllers\ProfileController;
@@ -50,14 +51,26 @@ Route::middleware('auth')->group(function () {
     Route::get('/training/{workout}/geschafft', [WorkoutController::class, 'done'])->name('workouts.done');
     Route::post('/training/{workout}/check-in', [WorkoutController::class, 'checkIn'])->name('workouts.check-in');
     Route::post('/training/{workout}/abbrechen', [WorkoutController::class, 'abort'])->name('workouts.abort');
+    Route::post('/training/{workout}/uebungen/{item}/alternative', [WorkoutController::class, 'alternative'])
+        ->scopeBindings()->name('workouts.alternative');
 
     Route::get('/dojo', [LibraryController::class, 'index'])->name('library');
+    Route::post('/dojo/uebungen', [ExerciseController::class, 'store'])->name('exercises.store');
+    Route::put('/dojo/uebungen/{exercise}', [ExerciseController::class, 'update'])->name('exercises.update');
+    Route::delete('/dojo/uebungen/{exercise}', [ExerciseController::class, 'destroy'])->name('exercises.destroy');
+    Route::post('/dojo/generieren', [ExerciseController::class, 'generate'])
+        ->middleware('throttle:20,1')->name('exercises.generate');
     Route::get('/fortschritt', [ProgressController::class, 'index'])->name('progress');
 
     Route::get('/profil', [ProfileController::class, 'show'])->name('profile');
     Route::put('/profil/konto', [ProfileController::class, 'updateAccount'])->name('profile.account');
     Route::put('/profil/passwort', [ProfileController::class, 'updatePassword'])->name('profile.password');
     Route::delete('/profil', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    Route::put('/profil/geraete/{equipment}', [ProfileEquipmentController::class, 'update'])->name('profile.equipment');
+    Route::post('/profil/geraete', [ProfileEquipmentController::class, 'store'])->name('profile.equipment.store');
+    Route::put('/profil/geraete/{equipment}', [ProfileEquipmentController::class, 'update'])->name('profile.equipment.update');
+    Route::patch('/profil/geraete/{equipment}/aktiv', [ProfileEquipmentController::class, 'toggle'])->name('profile.equipment.toggle');
+    Route::delete('/profil/geraete/{equipment}', [ProfileEquipmentController::class, 'destroy'])->name('profile.equipment.destroy');
+    Route::post('/profil/geraete/{equipment}/uebungen', [ProfileEquipmentController::class, 'generate'])
+        ->middleware('throttle:20,1')->name('profile.equipment.generate');
     Route::patch('/profil/einstellungen', [ProfileSettingsController::class, 'update'])->name('profile.settings');
 });

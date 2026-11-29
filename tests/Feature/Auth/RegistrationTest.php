@@ -35,7 +35,9 @@ class RegistrationTest extends TestCase
 
         $user = User::where('email', 'petra.winter@example.de')->firstOrFail();
         $this->assertSame('Petra', $user->first_name);
-        $this->assertEqualsCanonicalizing(['boxsack', 'hanteln'], $user->equipment()->pluck('slug')->all());
+        $this->assertEqualsCanonicalizing(['boxsack', 'hanteln', 'koerpergewicht'], $user->equipment()->pluck('slug')->all());
+        // Standard-Equipment wird als eigene, bearbeitbare Geräte angelegt (inaktive inklusive)
+        $this->assertSame(7, $user->devices()->count());
         $this->assertSame('dark', $user->theme);
     }
 
@@ -51,7 +53,7 @@ class RegistrationTest extends TestCase
             'skip_equipment' => '1',
         ])->assertRedirect(route('home'));
 
-        $this->assertSame(0, User::firstOrFail()->equipment()->count());
+        $this->assertSame(['koerpergewicht'], User::firstOrFail()->equipment()->pluck('slug')->all());
     }
 
     public function test_registration_validates_input(): void

@@ -14,7 +14,7 @@ class RegisterController extends Controller
 {
     public function create(): View
     {
-        $equipment = Equipment::query()->toggleable()->get();
+        $equipment = Equipment::query()->system()->toggleable()->get();
 
         return view('auth.register', compact('equipment'));
     }

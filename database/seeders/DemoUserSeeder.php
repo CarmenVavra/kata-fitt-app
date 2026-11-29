@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Actions\ProvisionEquipment;
 use App\Data\WorkoutOptions;
-use App\Models\Equipment;
 use App\Models\User;
 use App\Services\WorkoutCompletionService;
 use App\Services\WorkoutGeneratorService;
@@ -31,7 +31,7 @@ class DemoUserSeeder extends Seeder
         $user->email_verified_at = now();
         $user->save();
 
-        $user->equipment()->sync(Equipment::query()->toggleable()->pluck('id'));
+        app(ProvisionEquipment::class)->handle($user);
 
         $realNow = Carbon::now();
         $day = $realNow->copy()->subDays(30)->setTime(18, 0);

@@ -4,11 +4,18 @@
         ['key' => 'sound_countdown', 'name' => 'Countdown-Töne', 'sub' => 'Piepton in den letzten 3 Sekunden'],
         ['key' => 'reminder_enabled', 'name' => 'Trainingserinnerung', 'sub' => '18:00 · nur an Trainingstagen'],
     ];
-    $equipmentState = $equipment->mapWithKeys(fn ($e) => [$e->slug => in_array($e->slug, $owned, true)]);
+    $equipmentState = $equipment->mapWithKeys(fn ($e) => [$e->id => $e->is_active]);
+    $devices = $equipment->map(fn ($e) => $e->only(['id', 'name', 'slug', 'description', 'is_active']))->values();
+    $deviceErrors = $errors->getBag('device');
+    $deviceOld = $deviceErrors->any() ? [
+        'id' => old('device_id') ? (int) old('device_id') : null,
+        'name' => old('name', ''), 'slug' => old('slug', ''), 'description' => old('description', ''),
+        'is_active' => (bool) old('is_active', true),
+    ] : null;
     $settings = $user->only(['sound_gong', 'sound_countdown', 'reminder_enabled', 'volume']);
 @endphp
 <x-layouts.app title="Profil & Geräte" subtitle="Einstellungen" active="profile" page-title="Profil">
-    <div x-data="profileSettings({ equipment: @js($equipmentState), settings: @js($settings), equipmentUrl: @js(url('/profil/geraete')), settingsUrl: @js(route('profile.settings')) })"
+    <div x-data="profileSettings({ equipment: @js($equipmentState), devices: @js($devices), systemSlugs: @js($systemSlugs), deviceOld: @js($deviceOld), settings: @js($settings), equipmentUrl: @js(url('/profil/geraete')), settingsUrl: @js(route('profile.settings')) })"
         class="mx-auto grid max-w-[1120px] grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] items-start gap-5">
 
         <p x-show="error" x-cloak x-text="error" role="alert" class="col-span-full m-0 rounded-2xl bg-brand-soft px-4 py-3.5 text-[15px] font-semibold text-brand-ink"></p>
@@ -28,15 +35,113 @@
             <section class="card px-5 pb-3 pt-5" aria-labelledby="equip-title">
                 <h2 id="equip-title" class="m-0 mb-0.5 text-xl font-extrabold">Mein Equipment</h2>
                 <p class="m-0 mb-2 text-sm text-muted">Nur aktive Geräte kommen in deine Pläne.</p>
-                @foreach ($equipment as $item)
-                    <button type="button" role="switch" :aria-checked="equipment['{{ $item->slug }}'] ? 'true' : 'false'" @click="toggleEquipment('{{ $item->slug }}')"
-                        class="flex min-h-16 w-full cursor-pointer items-center gap-3.5 border-0 border-t border-line bg-transparent px-0 py-2 text-left text-ink">
-                        <span class="flex size-11 flex-none items-center justify-center rounded-[14px] bg-raised text-brand-ink"><x-glyph :d="$item->glyph" /></span>
-                        <span class="flex-1 text-base font-semibold">{{ $item->name }}</span>
-                        <x-switch on="equipment['{{ $item->slug }}']" />
-                    </button>
-                @endforeach
+                <ul class="m-0 list-none p-0">
+                    @foreach ($equipment as $item)
+                        <li class="flex min-h-16 items-center gap-3 border-t border-line py-2">
+                            <span class="flex size-11 flex-none items-center justify-center rounded-[14px] bg-raised text-brand-ink"><x-glyph :d="$item->glyph" /></span>
+                            <span class="flex min-w-0 flex-1 flex-col gap-px">
+                                <span class="text-base font-semibold" id="device-{{ $item->id }}">{{ $item->name }}</span>
+                                @if ($item->description)
+                                    <span class="truncate text-[13px] text-muted">{{ $item->description }}</span>
+                                @endif
+                            </span>
+                            <button type="button" @click="openDevice({{ $item->id }})" aria-haspopup="dialog" aria-label="{{ $item->name }} bearbeiten"
+                                class="flex size-11 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-raised text-ink hover:text-brand-ink">
+                                <x-glyph name="sliders" :size="20" />
+                            </button>
+                            <button type="button" role="switch" :aria-checked="equipment[{{ $item->id }}] ? 'true' : 'false'" aria-labelledby="device-{{ $item->id }}"
+                                @click="toggleEquipment({{ $item->id }})" class="flex h-11 flex-none cursor-pointer items-center border-0 bg-transparent p-0">
+                                <x-switch on="equipment[{{ $item->id }}]" />
+                            </button>
+                        </li>
+                    @endforeach
+                    <li class="flex min-h-16 items-center gap-3 border-t border-line py-2">
+                        <span class="flex size-11 flex-none items-center justify-center rounded-[14px] bg-raised text-brand-ink"><x-glyph name="person" /></span>
+                        <span class="flex flex-1 flex-col gap-px">
+                            <span class="text-base font-semibold">Ohne Gerät / Körpergewicht</span>
+                            <span class="text-[13px] text-muted">Systembasis · immer verfügbar</span>
+                        </span>
+                        <span class="inline-flex h-7 flex-none items-center rounded-full bg-jade-soft px-3 text-[13px] font-bold text-jade-ink">Immer dabei</span>
+                    </li>
+                </ul>
+                <button type="button" @click="openDevice(null)" aria-haspopup="dialog" class="btn-outline mb-2 mt-2 h-[52px] w-full text-base">
+                    <x-glyph name="plus" :size="20" :stroke="2.4" />Gerät hinzufügen
+                </button>
             </section>
+
+            {{-- Gerät anlegen / bearbeiten --}}
+            <x-sheet show="device !== null" close="closeDevice()" labelledby="device-title" z="z-[55]">
+                <template x-if="device">
+                    <div class="flex flex-col gap-5">
+                        <div class="flex items-center justify-between gap-3">
+                            <h2 id="device-title" class="m-0 text-2xl font-extrabold tracking-[-0.02em]" x-text="confirmDelete ? 'Gerät löschen?' : (device.id ? 'Gerät bearbeiten' : 'Neues Gerät')"></h2>
+                            <button type="button" @click="closeDevice()" aria-label="Schließen" class="flex size-12 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-raised text-ink">
+                                <x-glyph name="x" :size="22" :stroke="2.2" />
+                            </button>
+                        </div>
+
+                        {{-- Löschbestätigung (eigener Dialog statt window.confirm) --}}
+                        <form x-show="confirmDelete" method="POST" :action="deviceUrl(device)" class="flex flex-col gap-4">
+                            @csrf
+                            @method('DELETE')
+                            <p class="m-0 text-base leading-[1.5] text-muted">
+                                <span x-text="device.name" class="font-bold text-ink"></span> wird gelöscht. Eigene Übungen, die dieses Gerät brauchen, werden archiviert. Standard-Übungen und deine Trainingshistorie bleiben erhalten.
+                            </p>
+                            <button type="submit" class="btn-primary">Ja, Gerät löschen</button>
+                            <button type="button" class="btn-ghost" @click="confirmDelete = false">Abbrechen</button>
+                        </form>
+
+                        <form x-show="!confirmDelete" method="POST" :action="deviceUrl(device)" class="flex flex-col gap-4" novalidate>
+                            @csrf
+                            <input type="hidden" name="_method" :value="device.id ? 'PUT' : 'POST'">
+                            <input type="hidden" name="device_id" :value="device.id ?? ''">
+                            <div class="flex flex-col gap-2">
+                                <label for="device-name" class="field-label">Name</label>
+                                <input id="device-name" name="name" type="text" x-model="device.name" required maxlength="60" class="field-input"
+                                    @if ($deviceErrors->has('name')) aria-invalid="true" aria-describedby="device-name-error" @endif>
+                                @if ($deviceErrors->has('name'))<p id="device-name-error" class="field-error" role="alert">{{ $deviceErrors->first('name') }}</p>@endif
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label for="device-slug" class="field-label">Kurzname (Slug)</label>
+                                <input id="device-slug" name="slug" type="text" x-model="device.slug" maxlength="60" class="field-input font-mono"
+                                    :readonly="isSystem(device)" :placeholder="slugify(device.name)" aria-describedby="device-slug-hint"
+                                    @if ($deviceErrors->has('slug')) aria-invalid="true" @endif>
+                                <span id="device-slug-hint" class="text-[13px] text-muted" x-text="isSystem(device) ? 'Standard-Gerät: Der Kurzname bleibt fest, damit alle passenden Übungen verknüpft bleiben.' : 'Optional – wird sonst aus dem Namen erzeugt.'"></span>
+                                @if ($deviceErrors->has('slug'))<p class="field-error" role="alert">{{ $deviceErrors->first('slug') }}</p>@endif
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label for="device-description" class="field-label">Hinweis zur Nutzung (50+)</label>
+                                <textarea id="device-description" name="description" x-model="device.description" maxlength="500" rows="3" class="field-input"
+                                    placeholder="z. B. Niedrige Stufe wählen, Knie leicht gebeugt"></textarea>
+                                @if ($deviceErrors->has('description'))<p class="field-error" role="alert">{{ $deviceErrors->first('description') }}</p>@endif
+                            </div>
+                            <input type="hidden" name="is_active" :value="device.is_active ? 1 : 0">
+                            <button type="button" role="switch" :aria-checked="device.is_active ? 'true' : 'false'" @click="device.is_active = !device.is_active"
+                                class="flex min-h-14 w-full cursor-pointer items-center gap-3.5 rounded-[18px] border border-line bg-surface px-4 text-left text-ink">
+                                <span class="flex-1 text-base font-semibold">Aktiv – in Pläne aufnehmen</span>
+                                <x-switch on="device.is_active" />
+                            </button>
+                            <button type="submit" class="btn-primary" x-text="device.id ? 'Speichern' : 'Gerät hinzufügen'"></button>
+                        </form>
+
+                        <template x-if="device.id && !confirmDelete">
+                            <div class="flex flex-col gap-2 border-t border-line pt-4">
+                                <form method="POST" :action="deviceUrl(device) + '/uebungen'">
+                                    @csrf
+                                    <input type="hidden" name="count" value="5">
+                                    <button type="submit" class="btn-outline h-[52px] w-full text-base">
+                                        <x-glyph name="plus" :size="20" :stroke="2.4" />5 neue Übungen generieren
+                                    </button>
+                                </form>
+                                <p class="m-0 text-center text-[13px] text-muted">Übungen, die es schon gibt, werden übersprungen.</p>
+                                <button type="button" @click="confirmDelete = true" class="btn-ghost text-brand-ink">
+                                    <span class="inline-flex items-center gap-2"><x-glyph name="trash" :size="20" />Gerät löschen</span>
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </x-sheet>
 
             {{-- Konto --}}
             <section class="card flex flex-col gap-4 p-5" aria-labelledby="account-title">

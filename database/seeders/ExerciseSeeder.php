@@ -2,32 +2,90 @@
 
 namespace Database\Seeders;
 
+use App\Enums\LoadLevel;
+use App\Models\BodyRegion;
 use App\Models\Equipment;
 use App\Models\Exercise;
+use App\Support\CanonicalKey;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 class ExerciseSeeder extends Seeder
 {
+    /**
+     * Körperbereiche je Muskelgruppe: primär zuerst, dann sekundär.
+     *
+     * @var array<string, list<string>>
+     */
+    public const REGIONS_BY_MUSCLE = [
+        'core' => ['bauch-core'],
+        'upper' => ['brust-arme', 'ruecken-schultern'],
+        'pull' => ['ruecken-schultern', 'brust-arme'],
+        'lower' => ['beine-huefte', 'bauch-core'],
+        'full' => ['ganzkoerper', 'beine-huefte'],
+        'mobility' => ['ganzkoerper', 'ruecken-schultern'],
+    ];
+
+    /**
+     * Genauere Zuordnung für Mobilitäts- und Dehnübungen.
+     *
+     * @var array<string, list<string>>
+     */
+    private const REGION_OVERRIDES = [
+        'hueftkreisen' => ['beine-huefte', 'ruecken-schultern'],
+        'katzenbuckel-pferderuecken' => ['ruecken-schultern', 'bauch-core'],
+        'ausfallschritt-rotation' => ['beine-huefte', 'bauch-core'],
+        'tsuru-ashi-dachi' => ['beine-huefte', 'bauch-core'],
+        'hueftoeffner-reiterstand' => ['beine-huefte'],
+        'schulter-nackendehnung' => ['ruecken-schultern'],
+        'hueftbeuger-dehnung' => ['beine-huefte'],
+        'adduktoren-dehnung' => ['beine-huefte'],
+        'beinrueckseite-band' => ['beine-huefte'],
+        'vorbeuge-sitzend' => ['beine-huefte', 'ruecken-schultern'],
+        'brustdehnung-tuerrahmen' => ['brust-arme', 'ruecken-schultern'],
+        'kindhaltung' => ['ruecken-schultern'],
+        'bauchatmung' => ['bauch-core'],
+        'hiza-geri-boxsack' => ['bauch-core', 'beine-huefte'],
+        'rudern-fitnessband' => ['ruecken-schultern', 'brust-arme'],
+        'schulterdruecken-hanteln' => ['ruecken-schultern', 'brust-arme'],
+    ];
+
     public function run(): void
     {
         /** @var list<array<string, mixed>> $items */
         $items = require database_path('data/exercises.php');
 
-        $equipmentIds = Equipment::query()->pluck('id', 'slug');
+        $equipmentIds = Equipment::query()->system()->pluck('id', 'slug');
         $bodyweightId = $equipmentIds[Equipment::BODYWEIGHT] ?? null;
+        /** @var array<string, int> $regionIds */
+        $regionIds = BodyRegion::query()->pluck('id', 'slug')->all();
 
-        DB::transaction(function () use ($items, $equipmentIds, $bodyweightId): void {
+        DB::transaction(function () use ($items, $equipmentIds, $bodyweightId, $regionIds): void {
             foreach ($items as $item) {
+                /** @var list<string> $slugs */
+                $slugs = $item['equipment'];
+                $ids = collect($slugs)->map(fn (string $slug) => $equipmentIds[$slug])->all();
+                if ($ids === [] && $bodyweightId !== null) {
+                    $ids = [$bodyweightId];
+                }
+
+                $intensity = (int) $item['intensity'];
+                $belt = $item['belt'] === null ? 0 : (int) $item['belt'];
+
                 $exercise = Exercise::updateOrCreate(
                     ['slug' => $item['slug']],
                     [
+                        'user_id' => null,
                         'name' => $item['name'],
+                        'canonical_key' => CanonicalKey::make((string) $item['name']),
                         'category' => $item['category'],
+                        'equipment_id' => $ids[0] ?? null,
                         'muscle_group' => $item['muscle'],
                         'duration_seconds' => $item['dur'],
                         'belt_level' => $item['belt'],
-                        'intensity' => $item['intensity'],
+                        'difficulty_level' => max(1, min(5, $intensity + intdiv($belt + 1, 2))),
+                        'intensity' => $intensity,
+                        'load_level' => LoadLevel::fromIntensity($intensity),
                         'is_impact' => $item['impact'],
                         'focus' => $item['focus'],
                         'steps' => $item['steps'],
@@ -35,14 +93,32 @@ class ExerciseSeeder extends Seeder
                     ],
                 );
 
-                /** @var list<string> $slugs */
-                $slugs = $item['equipment'];
-                $ids = collect($slugs)->map(fn (string $slug) => $equipmentIds[$slug])->all();
-                if ($ids === [] && $bodyweightId !== null) {
-                    $ids = [$bodyweightId];
-                }
                 $exercise->equipment()->sync($ids);
+                $exercise->bodyRegions()->sync($this->regions($item, $regionIds));
             }
         });
+    }
+
+    /**
+     * @param  array<string, mixed>  $item
+     * @param  array<string, int>  $regionIds
+     * @return array<int, array{is_primary: bool, focus_weight: int}>
+     */
+    private function regions(array $item, array $regionIds): array
+    {
+        $slugs = self::REGION_OVERRIDES[$item['slug']] ?? self::REGIONS_BY_MUSCLE[$item['muscle']] ?? ['ganzkoerper'];
+
+        // Karate-Techniken trainieren immer auch die Ganzkörper-Kette
+        if ($item['category'] === 'karate_tech' && ! in_array('ganzkoerper', $slugs, true)) {
+            $slugs[] = 'ganzkoerper';
+        }
+
+        $weights = [70, 40, 25];
+        $sync = [];
+        foreach ($slugs as $i => $slug) {
+            $sync[$regionIds[$slug]] = ['is_primary' => $i === 0, 'focus_weight' => $weights[$i]];
+        }
+
+        return $sync;
     }
 }

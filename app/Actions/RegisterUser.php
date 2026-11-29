@@ -2,13 +2,14 @@
 
 namespace App\Actions;
 
-use App\Models\Equipment;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\DB;
 
 class RegisterUser
 {
+    public function __construct(private readonly ProvisionEquipment $equipment) {}
+
     /**
      * Legt Konto + Equipment in einer Transaktion an.
      *
@@ -25,12 +26,7 @@ class RegisterUser
                 'password' => $data['password'],
             ]);
 
-            $ids = Equipment::query()
-                ->where('is_bodyweight', false)
-                ->whereIn('slug', $equipmentSlugs)
-                ->pluck('id');
-
-            $user->equipment()->sync($ids);
+            $this->equipment->handle($user, $equipmentSlugs);
 
             return $user;
         });

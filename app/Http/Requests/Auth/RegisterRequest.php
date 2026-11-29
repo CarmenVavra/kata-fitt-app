@@ -25,7 +25,7 @@ class RegisterRequest extends FormRequest
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)],
             'password' => ['required', 'confirmed', Password::defaults()],
             'equipment' => ['nullable', 'array'],
-            'equipment.*' => ['string', Rule::exists('equipment', 'slug')->where('is_bodyweight', 0)],
+            'equipment.*' => ['string', Rule::exists('equipment', 'slug')->where('is_bodyweight', 0)->whereNull('user_id')],
             'skip_equipment' => ['nullable', 'boolean'],
         ];
     }

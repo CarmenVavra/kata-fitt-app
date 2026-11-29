@@ -1,6 +1,6 @@
 <x-layouts.base title="Training">
     <main id="inhalt"
-        x-data="workoutPlayer({ workoutId: {{ $workout->id }}, items: @js($items), sound: @js($user->sound_gong), countdown: @js($user->sound_countdown), volume: {{ $user->volume }} })"
+        x-data="workoutPlayer({ workoutId: {{ $workout->id }}, items: @js($items), sound: @js($user->sound_gong), countdown: @js($user->sound_countdown), volume: {{ $user->volume }}, alternativeUrl: @js(url('/training/'.$workout->id.'/uebungen')) })"
         class="mx-auto flex min-h-dvh max-w-[1200px] flex-col gap-3.5 px-4 pb-4 pt-3 tab:gap-[18px] tab:px-8 tab:pb-6 tab:pt-5 desk:px-10 desk:pb-7 desk:pt-6">
 
         <form x-ref="completeForm" method="POST" action="{{ route('workouts.complete', $workout) }}" class="hidden">
@@ -52,6 +52,9 @@
                     <svg viewBox="0 0 24 24" width="20" height="20" class="fill-none stroke-brand-ink" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="current.gear_glyph"></path></svg>
                     <span x-text="current.gear_name"></span>
                 </span>
+                <template x-for="region in current.regions" :key="region">
+                    <span class="inline-flex h-8 items-center rounded-full bg-jade-soft px-3 text-sm font-bold text-jade-ink" x-text="region"></span>
+                </template>
             </div>
         </div>
 
@@ -84,6 +87,11 @@
                     <button type="button" @click="skip()" class="btn-outline h-[60px] text-[17px]">
                         <x-glyph name="skip" :size="20" solid />Überspringen
                     </button>
+                    <button type="button" @click="alternative()" :disabled="swapping" :aria-busy="swapping"
+                        class="btn-outline col-span-2 h-[56px] text-base disabled:cursor-wait disabled:opacity-60">
+                        <x-glyph name="sliders" :size="20" /><span x-text="resting ? 'Nächste Übung tauschen' : 'Alternative für diesen Bereich'">Alternative für diesen Bereich</span>
+                    </button>
+                    <p x-show="swapMessage" x-cloak x-text="swapMessage" role="status" class="col-span-2 m-0 text-center text-sm font-semibold text-muted"></p>
                 </div>
             </div>
 

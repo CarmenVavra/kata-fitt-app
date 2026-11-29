@@ -7,7 +7,6 @@ use App\Notifications\ResetPasswordNotification;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -94,11 +93,33 @@ class User extends Authenticatable
     }
 
     /**
-     * @return BelongsToMany<Equipment, $this>
+     * Alle eigenen Geräte (inkl. inaktiver und „Ohne Gerät“).
+     *
+     * @return HasMany<Equipment, $this>
      */
-    public function equipment(): BelongsToMany
+    public function devices(): HasMany
     {
-        return $this->belongsToMany(Equipment::class);
+        return $this->hasMany(Equipment::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    /**
+     * Aktive Geräte – nur diese kommen in die Pläne.
+     *
+     * @return HasMany<Equipment, $this>
+     */
+    public function equipment(): HasMany
+    {
+        return $this->devices()->where('is_active', true);
+    }
+
+    /**
+     * Eigene bzw. generierte Übungen der Nutzerin.
+     *
+     * @return HasMany<Exercise, $this>
+     */
+    public function exercises(): HasMany
+    {
+        return $this->hasMany(Exercise::class);
     }
 
     /**

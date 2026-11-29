@@ -28,24 +28,27 @@ class ProfileTest extends TestCase
     public function test_equipment_can_be_toggled_via_json(): void
     {
         $user = $this->userWithEquipment(['boxsack']);
+        $hanteln = $user->devices()->where('slug', 'hanteln')->firstOrFail();
+        $boxsack = $user->devices()->where('slug', 'boxsack')->firstOrFail();
 
-        $this->actingAs($user)->putJson('/profil/geraete/hanteln', ['active' => true])
+        $this->actingAs($user)->patchJson("/profil/geraete/{$hanteln->id}/aktiv", ['active' => true])
             ->assertOk()
             ->assertJsonPath('data.slug', 'hanteln')
             ->assertJsonPath('data.active', true);
 
-        $this->actingAs($user)->putJson('/profil/geraete/boxsack', ['active' => false])
+        $this->actingAs($user)->patchJson("/profil/geraete/{$boxsack->id}/aktiv", ['active' => false])
             ->assertOk()
             ->assertJsonPath('data.active', false);
 
-        $this->assertSame(['hanteln'], $user->equipment()->pluck('slug')->all());
+        $this->assertSame(['hanteln', 'koerpergewicht'], $user->equipment()->pluck('slug')->all());
     }
 
     public function test_bodyweight_cannot_be_toggled(): void
     {
         $user = $this->userWithEquipment();
+        $bodyweight = $user->devices()->where('is_bodyweight', true)->firstOrFail();
 
-        $this->actingAs($user)->putJson('/profil/geraete/koerpergewicht', ['active' => false])->assertNotFound();
+        $this->actingAs($user)->patchJson("/profil/geraete/{$bodyweight->id}/aktiv", ['active' => false])->assertForbidden();
     }
 
     public function test_settings_are_saved_via_json(): void
@@ -118,6 +121,6 @@ class ProfileTest extends TestCase
 
         $this->assertGuest();
         $this->assertNull(User::find($user->id));
-        $this->assertDatabaseMissing('equipment_user', ['user_id' => $user->id]);
+        $this->assertDatabaseMissing('equipment', ['user_id' => $user->id]);
     }
 }

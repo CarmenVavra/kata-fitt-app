@@ -98,7 +98,7 @@ class ProgressService
      */
     private function recent(User $user): array
     {
-        $names = Equipment::query()->pluck('short_name', 'slug');
+        $names = Equipment::query()->system()->pluck('short_name', 'slug')->merge($user->devices()->pluck('short_name', 'slug'));
 
         return $user->completedWorkouts()
             ->latest('completed_at')

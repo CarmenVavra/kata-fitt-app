@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\UpdateTodayOptionsRequest;
-use App\Models\Equipment;
+use App\Models\BodyRegion;
 use App\Models\User;
 use App\Services\WorkoutGeneratorService;
 use App\Support\Plans;
@@ -23,7 +23,8 @@ class DashboardController extends Controller
         $plan = $generator->plan($user, $options);
 
         $owned = $user->equipment()->pluck('slug')->all();
-        $equipment = Equipment::query()->toggleable()->get();
+        $equipment = $user->devices()->toggleable()->get();
+        $regions = BodyRegion::query()->orderBy('sort_order')->get();
         $planSlugs = $plan->equipment->pluck('slug')->all();
         $planDefaults = Plans::defaultEquipment($owned);
         $plans = Plans::all();
@@ -31,7 +32,7 @@ class DashboardController extends Controller
         $greeting = 'Hallo '.$user->first_name.' · '.now()->translatedFormat('D, j. F');
 
         return view('dashboard', compact(
-            'plan', 'options', 'equipment', 'owned', 'planSlugs', 'planDefaults', 'plans', 'trainedToday', 'greeting'
+            'plan', 'options', 'equipment', 'regions', 'owned', 'planSlugs', 'planDefaults', 'plans', 'trainedToday', 'greeting'
         ));
     }
 

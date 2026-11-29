@@ -24,13 +24,25 @@ class ExerciseResource extends JsonResource
     {
         $gear = $this->primaryEquipment();
 
+        $user = $request->user();
+
         return [
+            'id' => $this->id,
             'slug' => $this->slug,
+            'is_own' => $user !== null && $this->user_id === $user->id,
+            'is_generated' => $this->is_generated,
             'name' => $this->name,
             'category' => $this->category->value,
             'category_label' => $this->category->label(),
             'tone' => $this->category->tone(),
             'equipment_slugs' => $this->equipment->pluck('slug')->all(),
+            'gear_slug' => $this->gearSlug(),
+            'regions' => $this->bodyRegions->pluck('slug')->all(),
+            'region_names' => $this->bodyRegions->pluck('short_name')->all(),
+            'difficulty' => $this->difficulty_level,
+            'load_level' => $this->load_level->value,
+            'load' => $this->load_level->label(),
+            'reps' => $this->reps,
             'gear_name' => $gear instanceof Equipment ? $gear->name : 'Ohne Gerät',
             'gear_glyph' => $gear instanceof Equipment ? $gear->glyph : Glyphs::path('person'),
             'belt' => $this->beltLabel(),

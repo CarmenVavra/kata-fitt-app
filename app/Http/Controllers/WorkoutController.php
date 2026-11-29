@@ -8,10 +8,12 @@ use App\Http\Requests\CompleteWorkoutRequest;
 use App\Http\Resources\WorkoutItemResource;
 use App\Models\User;
 use App\Models\Workout;
+use App\Models\WorkoutItem;
 use App\Services\WorkoutCompletionService;
 use App\Services\WorkoutGeneratorService;
 use App\Support\Belts;
 use App\Support\TodayOptions;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -40,7 +42,7 @@ class WorkoutController extends Controller
             return redirect()->route('home');
         }
 
-        $workout->load('items.exercise.equipment');
+        $workout->load(['items.exercise.equipment', 'items.exercise.bodyRegions']);
         $items = WorkoutItemResource::collection($workout->items)->resolve($request);
         /** @var User $user */
         $user = $request->user();
@@ -91,6 +93,28 @@ class WorkoutController extends Controller
             : 'Gespeichert. Bis zur nächsten Einheit!';
 
         return redirect()->route('home')->with('status', $message);
+    }
+
+    /**
+     * „Alternative für diesen Bereich“: tauscht die Übung gegen eine nicht doppelte
+     * Übung für denselben Körperbereich mit dem Equipment dieser Einheit.
+     */
+    public function alternative(Request $request, Workout $workout, WorkoutItem $item, WorkoutGeneratorService $generator): WorkoutItemResource|JsonResponse
+    {
+        Gate::authorize('update', $workout);
+        abort_unless($workout->status === WorkoutStatus::InProgress, 409);
+
+        /** @var User $user */
+        $user = $request->user();
+        $swapped = $generator->swapForAlternative($item, $user);
+
+        if ($swapped === null) {
+            return response()->json(['message' => 'Für diesen Bereich gibt es gerade keine weitere passende Übung.'], 422);
+        }
+
+        $swapped->load(['exercise.equipment', 'exercise.bodyRegions']);
+
+        return new WorkoutItemResource($swapped);
     }
 
     public function abort(Workout $workout, WorkoutCompletionService $completion): RedirectResponse

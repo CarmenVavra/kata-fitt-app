@@ -10,6 +10,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             EquipmentSeeder::class,
+            BodyRegionSeeder::class,
             ExerciseSeeder::class,
         ]);
 

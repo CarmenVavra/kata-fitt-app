@@ -23,7 +23,9 @@ class UpdateTodayOptionsRequest extends FormRequest
             'adjust' => ['sometimes', 'boolean'],
             'day_type' => ['nullable', Rule::in(['A', 'B', 'C'])],
             'equipment' => ['nullable', 'array'],
-            'equipment.*' => ['string', Rule::exists('equipment', 'slug')->where('is_bodyweight', 0)],
+            'equipment.*' => ['string', Rule::exists('equipment', 'slug')->where('is_bodyweight', 0)->where('user_id', $this->user()?->id)],
+            'regions' => ['nullable', 'array'],
+            'regions.*' => ['string', Rule::exists('body_regions', 'slug')],
             'reset' => ['sometimes', 'boolean'],
         ];
     }
@@ -39,17 +41,21 @@ class UpdateTodayOptionsRequest extends FormRequest
 
         $dayType = $current->dayType;
         $equipment = $current->equipment;
+        $regions = $current->regions;
 
         if ($this->boolean('adjust')) {
             $dayType = $this->validated('day_type');
             /** @var list<string> $equipment */
             $equipment = array_values((array) $this->validated('equipment', []));
+            /** @var list<string> $regions */
+            $regions = array_values((array) $this->validated('regions', []));
         }
 
         return new WorkoutOptions(
             dayType: $dayType,
             short: $this->has('short') ? $this->boolean('short') : $current->short,
             equipment: $equipment,
+            regions: $regions,
         );
     }
 }

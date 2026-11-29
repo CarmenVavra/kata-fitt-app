@@ -21,11 +21,12 @@ class ProfileController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        $equipment = Equipment::query()->toggleable()->get();
+        $equipment = $user->devices()->toggleable()->get();
+        $systemSlugs = Equipment::query()->system()->pluck('slug');
         $owned = $user->equipment()->pluck('slug')->all();
         $belt = Belts::get(Belts::levelForXp($user->xp));
 
-        return view('profile.show', compact('user', 'equipment', 'owned', 'belt'));
+        return view('profile.show', compact('user', 'equipment', 'owned', 'belt', 'systemSlugs'));
     }
 
     public function updateAccount(UpdateAccountRequest $request): RedirectResponse

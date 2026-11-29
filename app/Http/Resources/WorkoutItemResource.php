@@ -24,6 +24,7 @@ class WorkoutItemResource extends JsonResource
         $gear = $exercise->primaryEquipment();
 
         return [
+            'id' => $this->id,
             'name' => $exercise->name,
             'slug' => $exercise->slug,
             'phase' => $this->phase_name,
@@ -34,6 +35,9 @@ class WorkoutItemResource extends JsonResource
             'tips' => $exercise->tips,
             'duration' => $this->duration_seconds,
             'rest' => $this->rest_seconds,
+            'regions' => $exercise->bodyRegions->pluck('short_name')->all(),
+            'load' => $exercise->load_level->label(),
+            'reps' => $exercise->reps,
             'media' => ExerciseMedia::for($exercise->slug),
         ];
     }
