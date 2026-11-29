@@ -15,6 +15,7 @@ final readonly class WorkoutPlan
      * @param  Collection<int, Equipment>  $equipment  Geräte, die heute zum Einsatz kommen
      * @param  list<string>  $availableSlugs  alle heute nutzbaren Geräte-Slugs (inkl. Körpergewicht)
      * @param  list<string>  $regions  gewählter Körperbereich-Fokus
+     * @param  string|null  $gentleReason  'mode' (sanfter Modus) oder 'checkin' (letzter Check-in niedrig)
      */
     public function __construct(
         public string $dayType,
@@ -28,5 +29,7 @@ final readonly class WorkoutPlan
         public bool $isGentle,
         public bool $isRotationDay,
         public array $regions = [],
+        public ?string $gentleReason = null,
+        public int $maxDifficulty = 5,
     ) {}
 }

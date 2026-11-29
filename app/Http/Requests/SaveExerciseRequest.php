@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Enums\ExerciseCategory;
+use App\Enums\JointArea;
 use App\Enums\LoadLevel;
 use App\Models\Exercise;
 use App\Services\ExerciseGeneration\ExerciseDraft;
@@ -51,6 +52,8 @@ class SaveExerciseRequest extends FormRequest
             'region' => ['required', 'string', Rule::exists('body_regions', 'slug')],
             'regions' => ['array', 'max:3'],
             'regions.*' => ['string', Rule::exists('body_regions', 'slug')],
+            'joints' => ['array'],
+            'joints.*' => ['string', Rule::in(JointArea::values())],
             'difficulty_level' => ['required', 'integer', 'between:1,5'],
             'load_level' => ['required', Rule::enum(LoadLevel::class)],
             'duration_seconds' => ['required', 'integer', 'between:10,600'],
@@ -84,6 +87,8 @@ class SaveExerciseRequest extends FormRequest
         $tips = $this->validated('tips');
         /** @var list<string> $secondary */
         $secondary = $this->validated('regions', []);
+        /** @var list<string> $joints */
+        $joints = array_values(array_unique($this->validated('joints', [])));
 
         return new ExerciseDraft(
             name: (string) $this->validated('name'),
@@ -97,6 +102,7 @@ class SaveExerciseRequest extends FormRequest
             reps: $this->validated('reps'),
             difficulty: (int) $this->validated('difficulty_level'),
             load: $load,
+            joints: $joints,
         );
     }
 }

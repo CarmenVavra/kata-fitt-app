@@ -48,6 +48,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/heute', [DashboardController::class, 'index'])->name('home');
     Route::patch('/heute/optionen', [DashboardController::class, 'updateOptions'])->name('today.options');
+    Route::post('/heute/vorschlag', [DashboardController::class, 'suggestion'])->name('today.suggestion');
 
     Route::post('/training', [WorkoutController::class, 'store'])->name('workouts.store');
     Route::get('/training/{workout}', [WorkoutController::class, 'show'])->name('workouts.show');
@@ -69,6 +70,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfileController::class, 'show'])->name('profile');
     Route::put('/profil/konto', [ProfileController::class, 'updateAccount'])->name('profile.account');
     Route::put('/profil/passwort', [ProfileController::class, 'updatePassword'])->name('profile.password');
+    Route::put('/profil/training', [ProfileController::class, 'updateTraining'])->name('profile.training');
     Route::delete('/profil', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::post('/profil/geraete', [ProfileEquipmentController::class, 'store'])->name('profile.equipment.store');
     Route::put('/profil/geraete/{equipment}', [ProfileEquipmentController::class, 'update'])->name('profile.equipment.update');

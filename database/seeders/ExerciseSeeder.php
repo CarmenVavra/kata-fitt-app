@@ -50,6 +50,55 @@ class ExerciseSeeder extends Seeder
         'schulterdruecken-hanteln' => ['ruecken-schultern', 'brust-arme'],
     ];
 
+    /**
+     * Gelenke, die eine Übung besonders belastet (Filter „Beschwerden“).
+     *
+     * @var array<string, list<string>>
+     */
+    public const JOINT_STRESS = [
+        'gyaku-zuki-boxsack' => ['schulter', 'handgelenk'],
+        'boxsack-kombination' => ['schulter', 'handgelenk', 'knie'],
+        'boxsack-intervall' => ['schulter', 'handgelenk'],
+        'boxsack-ausdauer-locker' => ['schulter', 'handgelenk'],
+        'hiza-geri-boxsack' => ['knie', 'huefte'],
+        'schattenkampf' => ['schulter'],
+        'skater-schritte' => ['knie', 'huefte'],
+        'mae-geri' => ['knie', 'huefte'],
+        'oi-zuki' => ['knie'],
+        'age-uke' => ['schulter'],
+        'soto-uke' => ['schulter'],
+        'uchi-uke' => ['schulter'],
+        'kizami-zuki' => ['schulter'],
+        'kihon-kombination' => ['knie'],
+        'yoko-geri-keage' => ['knie', 'huefte'],
+        'mawashi-geri-boxsack' => ['knie', 'huefte'],
+        'kiba-dachi' => ['knie', 'huefte'],
+        'zenkutsu-dachi' => ['knie'],
+        'schulterdruecken-hanteln' => ['schulter'],
+        'seitheben-hanteln' => ['schulter'],
+        'kniebeuge-hanteln' => ['knie'],
+        'band-monster-walk' => ['knie', 'huefte'],
+        'wand-liegestuetz' => ['schulter', 'handgelenk'],
+        'klimmzug-negativ' => ['schulter'],
+        'haengen-klimmzugstange' => ['schulter'],
+        'knieheben-haengend' => ['schulter', 'ruecken'],
+        'bauchrad-kniend' => ['ruecken', 'schulter', 'knie'],
+        'unterarmstuetz' => ['ruecken'],
+        'vibration-ausfallschritt' => ['knie'],
+        'vibration-unterarmstuetz' => ['ruecken'],
+        'vibration-kniebeuge' => ['knie'],
+        'hueftoeffner-reiterstand' => ['knie', 'huefte'],
+        'hueftbeuger-dehnung' => ['knie'],
+        'adduktoren-dehnung' => ['knie', 'huefte'],
+        'vorbeuge-sitzend' => ['ruecken'],
+        'brustdehnung-tuerrahmen' => ['schulter'],
+        'kindhaltung' => ['knie'],
+        'hampelmann-sanft' => ['knie'],
+        'katzenbuckel-pferderuecken' => ['handgelenk', 'knie'],
+        'band-schulterpass' => ['schulter'],
+        'ausfallschritt-rotation' => ['knie'],
+    ];
+
     public function run(): void
     {
         /** @var list<array<string, mixed>> $items */
@@ -87,6 +136,7 @@ class ExerciseSeeder extends Seeder
                         'intensity' => $intensity,
                         'load_level' => LoadLevel::fromIntensity($intensity),
                         'is_impact' => $item['impact'],
+                        'joint_stress' => self::JOINT_STRESS[$item['slug']] ?? [],
                         'focus' => $item['focus'],
                         'steps' => $item['steps'],
                         'tips' => $item['tips'],

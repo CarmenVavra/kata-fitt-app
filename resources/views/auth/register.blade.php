@@ -1,6 +1,11 @@
 @php
     $accountFields = ['code', 'first_name', 'last_name', 'email', 'password', 'password_confirmation'];
-    $startStep = $errors->hasAny($accountFields) || ! $errors->any() ? 1 : 2;
+    $trainingFields = ['fitness_level', 'gentle_mode', 'joint_limits', 'joint_limits.*', 'health_ack'];
+    $startStep = match (true) {
+        ! $errors->any(), $errors->hasAny($accountFields) => 1,
+        $errors->hasAny($trainingFields) => 2,
+        default => 3,
+    };
     $selected = old('equipment', $equipment->pluck('slug')->all());
 @endphp
 <x-layouts.auth title="Registrieren">
@@ -9,10 +14,11 @@
             @csrf
             <div class="flex items-center gap-2" aria-hidden="true">
                 <span class="h-1.5 flex-1 rounded-full bg-brand"></span>
-                <span class="h-1.5 flex-1 rounded-full" :class="step === 2 ? 'bg-brand' : 'bg-raised'"></span>
-                <span class="ml-1.5 text-[13px] font-bold text-muted">Schritt <span x-text="step">{{ $startStep }}</span> von 2</span>
+                <span class="h-1.5 flex-1 rounded-full" :class="step >= 2 ? 'bg-brand' : 'bg-raised'"></span>
+                <span class="h-1.5 flex-1 rounded-full" :class="step === 3 ? 'bg-brand' : 'bg-raised'"></span>
+                <span class="ml-1.5 text-[13px] font-bold text-muted">Schritt <span x-text="step">{{ $startStep }}</span> von 3</span>
             </div>
-            <p class="sr-only" aria-live="polite" x-text="'Schritt ' + step + ' von 2'"></p>
+            <p class="sr-only" aria-live="polite" x-text="'Schritt ' + step + ' von 3'"></p>
 
             {{-- Schritt 1: Konto --}}
             <div class="flex flex-col gap-[18px]" x-show="step === 1" @if ($startStep !== 1) x-cloak @endif>
@@ -42,8 +48,31 @@
                 <p class="m-0 text-center text-base text-muted">Schon ein Konto? <a href="{{ route('login') }}" class="font-bold">Anmelden</a></p>
             </div>
 
-            {{-- Schritt 2: Equipment (optional) --}}
+            {{-- Schritt 2: Training (Stufe, sanfter Modus, Beschwerden, Gesundheitshinweis) --}}
             <div class="flex flex-col gap-[18px]" x-show="step === 2" @if ($startStep !== 2) x-cloak @endif>
+                <div>
+                    <h1 class="m-0 mb-2 text-[34px] font-extrabold leading-[1.1] tracking-[-0.025em]" tabindex="-1">Dein Training</h1>
+                    <p class="m-0 text-[17px] text-muted">So passen wir die Übungen an dich an. Alles später im Profil änderbar.</p>
+                </div>
+                <x-fitness-fields :level="(int) old('fitness_level', \App\Support\FitnessLevels::DEFAULT)" :gentle="(bool) old('gentle_mode', false)"
+                    :joints="(array) old('joint_limits', [])" prefix="reg-fit" />
+                <label class="flex cursor-pointer items-start gap-3 rounded-[18px] border border-line bg-surface p-4 text-[15px] leading-[1.45]"
+                    :class="errors.health_ack && 'border-brand'">
+                    <input type="checkbox" name="health_ack" value="1" class="mt-0.5 size-6 flex-none cursor-pointer accent-[var(--red)]" @checked(old('health_ack'))
+                        @change="delete errors.health_ack" @if ($errors->has('health_ack')) aria-invalid="true" @endif aria-describedby="health-ack-error">
+                    <span>Ich trainiere eigenverantwortlich. Bei Vorerkrankungen, Gelenkbeschwerden oder Unsicherheit kläre ich vorher ärztlich ab, ob die Übungen für mich geeignet sind, und breche bei Schmerzen sofort ab.</span>
+                </label>
+                <p id="health-ack-error" class="m-0 text-[13px] font-semibold text-brand-ink" role="alert" x-show="errors.health_ack" x-cloak>Bitte bestätige den Gesundheitshinweis.</p>
+                @error('health_ack')<p class="m-0 text-[13px] font-semibold text-brand-ink" role="alert" x-show="!errors.health_ack">{{ $message }}</p>@enderror
+                <button type="button" class="btn-primary" @click="toStep3()">
+                    Weiter
+                    <x-glyph name="arrow" :size="22" :stroke="2.2" />
+                </button>
+                <button type="button" class="btn-ghost h-10 text-sm" @click="step = 1">← Zurück zu Schritt 1</button>
+            </div>
+
+            {{-- Schritt 3: Equipment (optional) --}}
+            <div class="flex flex-col gap-[18px]" x-show="step === 3" @if ($startStep !== 3) x-cloak @endif>
                 <div>
                     <h1 class="m-0 mb-2 text-[34px] font-extrabold leading-[1.1] tracking-[-0.025em]" tabindex="-1">Was hast du zu Hause?</h1>
                     <p class="m-0 text-[17px] text-muted">So planen wir nur Übungen, die du wirklich machen kannst. Später im Profil änderbar.</p>
@@ -70,7 +99,7 @@
                 @error('equipment')<p class="m-0 text-[13px] font-semibold text-brand-ink" role="alert">{{ $message }}</p>@enderror
                 <button type="submit" class="btn-primary">Konto erstellen &amp; starten</button>
                 <button type="submit" name="skip_equipment" value="1" class="btn-ghost">Später auswählen</button>
-                <button type="button" class="btn-ghost h-10 text-sm" @click="step = 1">← Zurück zu Schritt 1</button>
+                <button type="button" class="btn-ghost h-10 text-sm" @click="step = 2">← Zurück zu Schritt 2</button>
             </div>
         </form>
     </div>

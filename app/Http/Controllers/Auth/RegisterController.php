@@ -27,7 +27,11 @@ class RegisterController extends Controller
         /** @var array{first_name: string, last_name: string, email: string, password: string, code: string} $data */
         $data = $request->safe()->only(['first_name', 'last_name', 'email', 'password', 'code']);
 
-        $user = $registerUser->handle($data, $request->equipmentSlugs());
+        $user = $registerUser->handle($data, $request->equipmentSlugs(), [
+            'level' => $request->fitnessLevel(),
+            'gentle' => $request->gentleMode(),
+            'joints' => $request->jointLimits(),
+        ]);
 
         Auth::login($user);
         $request->session()->regenerate();

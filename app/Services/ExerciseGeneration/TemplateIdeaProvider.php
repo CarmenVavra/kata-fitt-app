@@ -184,6 +184,7 @@ class TemplateIdeaProvider implements ExerciseIdeaProvider
             reps: $movement['reps'],
             difficulty: max(1, min(5, $intensity + (int) ($variation['difficulty'] ?? 0))),
             load: $load,
+            joints: array_values(array_unique([...($movement['joints'] ?? []), ...($variation['joints'] ?? [])])),
         );
     }
 

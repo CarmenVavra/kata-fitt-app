@@ -31,6 +31,8 @@ class RegistrationTest extends TestCase
     {
         $response = $this->post('/registrieren', [
             'code' => $this->code(),
+            'fitness_level' => 5,
+            'health_ack' => '1',
             'first_name' => 'Petra',
             'last_name' => 'Winter',
             'email' => 'Petra.Winter@Example.de',
@@ -55,6 +57,8 @@ class RegistrationTest extends TestCase
     {
         $this->post('/registrieren', [
             'code' => $this->code(),
+            'fitness_level' => 5,
+            'health_ack' => '1',
             'first_name' => 'Petra',
             'last_name' => 'Winter',
             'email' => 'petra@example.de',
@@ -73,6 +77,8 @@ class RegistrationTest extends TestCase
 
         $this->post('/registrieren', [
             'code' => $this->code(),
+            'fitness_level' => 5,
+            'health_ack' => '1',
             'first_name' => '',
             'last_name' => 'Winter',
             'email' => 'vergeben@example.de',

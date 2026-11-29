@@ -197,6 +197,7 @@ class ExerciseGeneratorService
             'intensity' => $draft->load->intensity(),
             'load_level' => $draft->load,
             'is_impact' => $draft->isImpact,
+            'joint_stress' => $draft->joints,
             'focus' => $draft->focus,
             'steps' => $draft->steps,
             'tips' => $draft->tips,

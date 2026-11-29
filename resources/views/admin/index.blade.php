@@ -41,7 +41,7 @@
                         <legend class="field-label mb-2 p-0">Gültig für</legend>
                         <div class="grid grid-cols-3 gap-1.5 rounded-[18px] bg-raised p-[5px]">
                             @foreach ($dayOptions as $days)
-                                <label class="flex h-12 cursor-pointer items-center justify-center rounded-[14px] text-[15px] font-bold text-muted has-[:checked]:bg-surface has-[:checked]:text-ink has-[:checked]:shadow-seg has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand">
+                                <label class="relative flex h-12 cursor-pointer items-center justify-center rounded-[14px] text-[15px] font-bold text-muted has-[:checked]:bg-surface has-[:checked]:text-ink has-[:checked]:shadow-seg has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand">
                                     <input type="radio" name="days" value="{{ $days }}" class="sr-only" @checked((int) old('days', 14) === $days)>
                                     {{ $days }} Tage
                                 </label>

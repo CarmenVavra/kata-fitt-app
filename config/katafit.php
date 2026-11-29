@@ -17,6 +17,9 @@ return [
     'rest_seconds' => 20,
     'rest_seconds_gentle' => 30,
 
+    // Sanft (Modus oder niedriger Check-in): so viele Minuten längeres Aufwärmen
+    'gentle_extra_warmup_minutes' => 2,
+
     // Angestrebte Länge eines Übungsblocks inkl. Pause (Sekunden)
     'target_block_seconds' => 90,
 

@@ -134,19 +134,19 @@ export default (config) => ({
      * „Alternative für diesen Bereich“: aktuelle (bzw. in der Pause die kommende)
      * Übung gegen eine andere für denselben Körperbereich tauschen.
      */
-    async alternative() {
+    async alternative(easier = false) {
         if (this.swapping || !this.current) return;
         this.swapping = true;
         this.swapMessage = '';
         const index = this.index;
         try {
-            const response = await sendJson(`${config.alternativeUrl}/${this.current.id}/alternative`, 'POST', {});
+            const response = await sendJson(`${config.alternativeUrl}/${this.current.id}/alternative`, 'POST', { easier });
             this.items[index] = response.data;
             if (!this.resting && index === this.index) {
                 this.left = this.current.duration;
                 this.total = this.left;
             }
-            this.swapMessage = `Getauscht: ${this.current.name}`;
+            this.swapMessage = easier ? `Leichter: ${this.current.name}` : `Getauscht: ${this.current.name}`;
             this.persist();
         } catch (error) {
             this.swapMessage = error.serverMessage ?? 'Tauschen hat nicht geklappt. Bitte versuche es erneut.';

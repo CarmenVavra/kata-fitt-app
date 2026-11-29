@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Http\Requests\Concerns\ValidatesFitnessProfile;
 use App\Models\User;
 use App\Services\InvitationService;
 use Illuminate\Foundation\Http\FormRequest;
@@ -11,6 +12,8 @@ use Illuminate\Validation\Validator;
 
 class RegisterRequest extends FormRequest
 {
+    use ValidatesFitnessProfile;
+
     public function authorize(): bool
     {
         return true;
@@ -22,6 +25,8 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
+            ...$this->fitnessRules(),
+            'health_ack' => ['accepted'],
             'code' => ['required', 'string', 'max:30'],
             'first_name' => ['required', 'string', 'max:80'],
             'last_name' => ['required', 'string', 'max:80'],
@@ -40,6 +45,7 @@ class RegisterRequest extends FormRequest
     {
         return [
             'code.required' => 'Bitte gib deinen Einladungscode ein.',
+            'health_ack.accepted' => 'Bitte bestätige den Gesundheitshinweis.',
         ];
     }
 

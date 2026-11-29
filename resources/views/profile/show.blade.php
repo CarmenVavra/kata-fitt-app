@@ -143,6 +143,21 @@
                 </template>
             </x-sheet>
 
+            {{-- Training: Stufe, sanfter Modus, Beschwerden --}}
+            <section class="card flex flex-col gap-4 p-5" aria-labelledby="training-title">
+                <div>
+                    <h2 id="training-title" class="m-0 mb-0.5 text-xl font-extrabold">Mein Training</h2>
+                    <p class="m-0 text-sm text-muted">Freigeschaltet: Übungen bis Schwierigkeit {{ $maxDifficulty }}/5{{ $user->gentle_mode ? ' (sanfter Modus)' : '' }}.</p>
+                </div>
+                <form method="POST" action="{{ route('profile.training') }}" class="flex flex-col gap-5" novalidate>
+                    @csrf
+                    @method('PUT')
+                    <x-fitness-fields :level="old('fitness_level', $user->fitness_level)" :gentle="(bool) old('gentle_mode', $user->gentle_mode)"
+                        :joints="(array) old('joint_limits', $user->jointLimits())" bag="training" prefix="profile-fit" />
+                    <button type="submit" class="btn-outline h-[52px] text-base">Training speichern</button>
+                </form>
+            </section>
+
             {{-- Konto --}}
             <section class="card flex flex-col gap-4 p-5" aria-labelledby="account-title">
                 <h2 id="account-title" class="m-0 text-xl font-extrabold">Konto</h2>

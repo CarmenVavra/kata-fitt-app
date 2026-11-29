@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\ExerciseCategory;
+use App\Enums\JointArea;
 use App\Enums\LoadLevel;
 use App\Http\Resources\ExerciseResource;
 use App\Models\BodyRegion;
@@ -26,7 +27,8 @@ class LibraryController extends Controller
         $equipment = $user->devices()->get();
         $regions = BodyRegion::query()->orderBy('sort_order')->get();
         $loads = LoadLevel::cases();
+        $joints = JointArea::cases();
 
-        return view('library.index', compact('exercises', 'categories', 'equipment', 'regions', 'loads'));
+        return view('library.index', compact('exercises', 'categories', 'equipment', 'regions', 'loads', 'joints'));
     }
 }

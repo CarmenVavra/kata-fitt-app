@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Enums\JointArea;
 use App\Models\Equipment;
 use App\Models\Exercise;
 use App\Support\Belts;
@@ -40,6 +41,8 @@ class ExerciseResource extends JsonResource
             'gear_slug' => $this->gearSlug(),
             'regions' => $this->bodyRegions->pluck('slug')->all(),
             'region_names' => $this->bodyRegions->pluck('short_name')->all(),
+            'joints' => $this->joint_stress ?? [],
+            'joint_names' => JointArea::labelsFor($this->joint_stress ?? []),
             'difficulty' => $this->difficulty_level,
             'load_level' => $this->load_level->value,
             'load' => $this->load_level->label(),

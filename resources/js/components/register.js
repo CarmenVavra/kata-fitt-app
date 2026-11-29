@@ -1,5 +1,5 @@
 /**
- * Registrierung in zwei Schritten (Konto → optional Equipment) in einem Formular.
+ * Registrierung in drei Schritten (Konto → Training → optional Equipment) in einem Formular.
  */
 export default (config) => ({
     step: config.step,
@@ -33,8 +33,22 @@ export default (config) => ({
         }
 
         if (Object.keys(this.errors).length === 0) {
-            this.step = 2;
-            this.$nextTick(() => this.$root.querySelector('h1')?.focus());
+            this.goTo(2);
         }
+    },
+
+    toStep3() {
+        const ack = this.$root.querySelector('form').elements.health_ack;
+        if (ack && !ack.checked) {
+            this.errors = { ...this.errors, health_ack: true };
+            ack.focus();
+            return;
+        }
+        this.goTo(3);
+    },
+
+    goTo(step) {
+        this.step = step;
+        this.$nextTick(() => this.$root.querySelectorAll('h1')[step - 1]?.focus());
     },
 });

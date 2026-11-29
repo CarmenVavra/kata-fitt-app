@@ -10,8 +10,31 @@
             @if ($trainedToday && ! session('status'))
                 <x-alert>Heute schon trainiert – stark! Morgen ist Pause oder eine sanfte Einheit völlig okay.</x-alert>
             @endif
-            @if ($plan->isGentle)
+            @if ($plan->gentleReason === 'mode')
+                <x-alert tone="gold">Sanfter Modus: nur leichte Übungen, keine Sprünge, längere Pausen und Aufwärmen.</x-alert>
+            @elseif ($plan->gentleReason === 'checkin')
                 <x-alert tone="gold">Sanfter geplant nach deinem letzten Check-in: weniger Intensität, keine Sprünge, längere Pausen.</x-alert>
+            @endif
+
+            @if ($suggestion)
+                <section class="card flex flex-col gap-3 border-gold/60 p-5" aria-labelledby="suggestion-title">
+                    <h2 id="suggestion-title" class="m-0 text-lg font-extrabold">{{ $suggestion['title'] }}</h2>
+                    <p class="m-0 text-[15px] leading-[1.45] text-muted">{{ $suggestion['text'] }}</p>
+                    <div class="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-2">
+                        <form method="POST" action="{{ route('today.suggestion') }}">
+                            @csrf
+                            <input type="hidden" name="type" value="{{ $suggestion['type'] }}">
+                            <input type="hidden" name="action" value="accept">
+                            <button type="submit" class="btn-outline h-[52px] w-full border-gold text-base">{{ $suggestion['accept'] }}</button>
+                        </form>
+                        <form method="POST" action="{{ route('today.suggestion') }}">
+                            @csrf
+                            <input type="hidden" name="type" value="{{ $suggestion['type'] }}">
+                            <input type="hidden" name="action" value="dismiss">
+                            <button type="submit" class="btn-ghost h-[52px]">{{ $suggestion['dismiss'] }}</button>
+                        </form>
+                    </div>
+                </section>
             @endif
 
             {{-- Hero-Karte --}}

@@ -4,7 +4,7 @@
     $formOld = $formErrors->any() ? [
         'id' => old('exercise_id') ? (int) old('exercise_id') : null,
         'name' => old('name', ''), 'category' => old('category', 'strength'), 'equipment_slug' => old('equipment_slug'),
-        'region' => old('region'), 'regions' => (array) old('regions', []), 'difficulty_level' => (int) old('difficulty_level', 2),
+        'region' => old('region'), 'regions' => (array) old('regions', []), 'joints' => (array) old('joints', []), 'difficulty_level' => (int) old('difficulty_level', 2),
         'load_level' => old('load_level', 'moderate'), 'duration_seconds' => (int) old('duration_seconds', 40), 'reps' => old('reps', ''),
         'focus' => old('focus', ''), 'steps_text' => old('steps_text', ''), 'tips' => array_pad((array) old('tips', []), 3, ''),
     ] : null;
@@ -132,6 +132,14 @@
                             </template>
                         </ul>
                     </div>
+                    <div class="flex flex-col gap-2" x-show="detail.joint_names.length">
+                        <h3 class="eyebrow m-0">Belastet besonders</h3>
+                        <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+                            <template x-for="name in detail.joint_names" :key="name">
+                                <li class="inline-flex h-8 items-center rounded-full bg-gold-soft px-3 text-sm font-bold text-gold-ink" x-text="name"></li>
+                            </template>
+                        </ul>
+                    </div>
                     <div class="flex flex-col gap-1">
                         <h3 class="eyebrow m-0">Ziel &amp; Fokus</h3>
                         <p class="m-0 text-[17px] font-semibold" x-text="detail.focus"></p>
@@ -236,6 +244,17 @@
                                 </label>
                             @endforeach
                         </div>
+                    </fieldset>
+                    <fieldset class="m-0 flex flex-col gap-2 border-0 p-0">
+                        <legend class="field-label mb-2">Belastet besonders (optional)</legend>
+                        <div class="flex flex-wrap gap-2">
+                            @foreach ($joints as $j)
+                                <label class="chip relative has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-brand-hi" :class="form.joints.includes('{{ $j->value }}') && 'is-active'">
+                                    <input type="checkbox" name="joints[]" value="{{ $j->value }}" x-model="form.joints" class="sr-only">{{ $j->label() }}
+                                </label>
+                            @endforeach
+                        </div>
+                        <span class="text-[13px] text-muted">Wer diese Bereiche schont, bekommt die Übung nicht vorgeschlagen.</span>
                     </fieldset>
                     <div class="grid grid-cols-2 gap-3">
                         <div class="flex flex-col gap-2">

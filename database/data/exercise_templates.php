@@ -32,7 +32,7 @@ return [
     'movements' => [
         // ───────────── Kraft ─────────────
         [
-            'key' => 'kniebeuge', 'name' => 'Kniebeuge', 'category' => 'strength', 'intensity' => 2, 'dur' => 40, 'reps' => '10–12 Wdh.',
+            'key' => 'kniebeuge', 'joints' => ['knie'], 'name' => 'Kniebeuge', 'category' => 'strength', 'intensity' => 2, 'dur' => 40, 'reps' => '10–12 Wdh.',
             'gear' => ['koerpergewicht', 'hanteln', 'fitnessbaender', 'vibrationsboard', '*'],
             'regions' => ['beine-huefte', 'bauch-core'], 'tags' => ['standing', 'strength'],
             'focus' => 'Oberschenkel, Gesäß, Rumpfstabilität',
@@ -40,7 +40,7 @@ return [
             'tips' => ['Knie zeigen über die Zehen', 'Rücken lang, Brust offen', 'Fersen bleiben am Boden'],
         ],
         [
-            'key' => 'ausfallschritt', 'name' => 'Ausfallschritt rückwärts', 'category' => 'strength', 'intensity' => 2, 'dur' => 40, 'reps' => '8 Wdh. je Seite',
+            'key' => 'ausfallschritt', 'joints' => ['knie'], 'name' => 'Ausfallschritt rückwärts', 'category' => 'strength', 'intensity' => 2, 'dur' => 40, 'reps' => '8 Wdh. je Seite',
             'gear' => ['koerpergewicht', 'hanteln', 'vibrationsboard'],
             'regions' => ['beine-huefte', 'bauch-core'], 'tags' => ['standing', 'strength'],
             'focus' => 'Beine, Gesäß, Gleichgewicht',
@@ -48,7 +48,7 @@ return [
             'tips' => ['Vorderes Knie über dem Fuß', 'Oberkörper aufrecht', 'Kontrolliert absenken'],
         ],
         [
-            'key' => 'rudern', 'name' => 'Vorgebeugtes Rudern', 'category' => 'strength', 'intensity' => 2, 'dur' => 40, 'reps' => '12 Wdh.',
+            'key' => 'rudern', 'joints' => ['ruecken'], 'name' => 'Vorgebeugtes Rudern', 'category' => 'strength', 'intensity' => 2, 'dur' => 40, 'reps' => '12 Wdh.',
             'gear' => ['hanteln', 'fitnessbaender', '*'],
             'regions' => ['ruecken-schultern', 'brust-arme'], 'tags' => ['standing', 'held', 'strength'],
             'focus' => 'Oberer Rücken, Schulterblätter, Haltung',
@@ -56,7 +56,7 @@ return [
             'tips' => ['Schulterblätter zusammenziehen', 'Nacken lang lassen', 'Kein Schwung aus dem Rücken'],
         ],
         [
-            'key' => 'schulterdruecken', 'name' => 'Schulterdrücken', 'category' => 'strength', 'intensity' => 2, 'dur' => 40, 'reps' => '10 Wdh.',
+            'key' => 'schulterdruecken', 'joints' => ['schulter'], 'name' => 'Schulterdrücken', 'category' => 'strength', 'intensity' => 2, 'dur' => 40, 'reps' => '10 Wdh.',
             'gear' => ['hanteln', 'fitnessbaender', '*'],
             'regions' => ['ruecken-schultern', 'brust-arme'], 'tags' => ['standing', 'held', 'strength'],
             'focus' => 'Schultern, Trizeps, Rumpfspannung',
@@ -64,7 +64,7 @@ return [
             'tips' => ['Kein Hohlkreuz', 'Ellbogen nicht durchdrücken', 'Ausatmen beim Drücken'],
         ],
         [
-            'key' => 'brustpresse', 'name' => 'Brustpresse im Stand', 'category' => 'strength', 'intensity' => 2, 'dur' => 40, 'reps' => '12 Wdh.',
+            'key' => 'brustpresse', 'joints' => ['schulter'], 'name' => 'Brustpresse im Stand', 'category' => 'strength', 'intensity' => 2, 'dur' => 40, 'reps' => '12 Wdh.',
             'gear' => ['fitnessbaender', '*'],
             'regions' => ['brust-arme', 'ruecken-schultern'], 'tags' => ['standing', 'held', 'strength'],
             'focus' => 'Brust, Schultern, Trizeps',
@@ -72,7 +72,7 @@ return [
             'tips' => ['Schultern tief halten', 'Bauch fest', 'Langsam zurückgeben'],
         ],
         [
-            'key' => 'bizeps', 'name' => 'Bizeps-Curl', 'category' => 'strength', 'intensity' => 1, 'dur' => 40, 'reps' => '12 Wdh.',
+            'key' => 'bizeps', 'joints' => [], 'name' => 'Bizeps-Curl', 'category' => 'strength', 'intensity' => 1, 'dur' => 40, 'reps' => '12 Wdh.',
             'gear' => ['hanteln', 'fitnessbaender', '*'],
             'regions' => ['brust-arme'], 'tags' => ['standing', 'held', 'strength'],
             'focus' => 'Bizeps, Unterarme, Griffkraft',
@@ -80,7 +80,7 @@ return [
             'tips' => ['Ellbogen fixiert', 'Handgelenke gerade', 'Kein Schwung'],
         ],
         [
-            'key' => 'trizeps', 'name' => 'Trizepsstrecken über Kopf', 'category' => 'strength', 'intensity' => 2, 'dur' => 40, 'reps' => '10 Wdh.',
+            'key' => 'trizeps', 'joints' => ['schulter'], 'name' => 'Trizepsstrecken über Kopf', 'category' => 'strength', 'intensity' => 2, 'dur' => 40, 'reps' => '10 Wdh.',
             'gear' => ['hanteln', 'fitnessbaender'],
             'regions' => ['brust-arme', 'ruecken-schultern'], 'tags' => ['standing', 'held', 'strength'],
             'focus' => 'Trizeps, Schulterbeweglichkeit',
@@ -88,7 +88,7 @@ return [
             'tips' => ['Ellbogen eng am Kopf', 'Bauch anspannen', 'Nur schmerzfreier Bewegungsweg'],
         ],
         [
-            'key' => 'holzhacker', 'name' => 'Holzhacker-Rotation', 'category' => 'strength', 'intensity' => 2, 'dur' => 40, 'reps' => '10 Wdh. je Seite',
+            'key' => 'holzhacker', 'joints' => ['ruecken'], 'name' => 'Holzhacker-Rotation', 'category' => 'strength', 'intensity' => 2, 'dur' => 40, 'reps' => '10 Wdh. je Seite',
             'gear' => ['koerpergewicht', 'hanteln', 'fitnessbaender', '*'],
             'regions' => ['bauch-core', 'ganzkoerper'], 'tags' => ['standing', 'held', 'strength'],
             'focus' => 'Schräge Bauchmuskeln, Rotation wie beim Fauststoß',
@@ -96,7 +96,7 @@ return [
             'tips' => ['Bewegung aus der Körpermitte', 'Knie weich', 'Ausatmen beim Hochziehen'],
         ],
         [
-            'key' => 'hueftheben', 'name' => 'Hüftheben in Rückenlage', 'category' => 'strength', 'intensity' => 1, 'dur' => 40, 'reps' => '12 Wdh.',
+            'key' => 'hueftheben', 'joints' => [], 'name' => 'Hüftheben in Rückenlage', 'category' => 'strength', 'intensity' => 1, 'dur' => 40, 'reps' => '12 Wdh.',
             'gear' => ['koerpergewicht', 'hanteln', 'fitnessbaender'],
             'regions' => ['beine-huefte', 'bauch-core'], 'tags' => ['floor', 'strength'],
             'focus' => 'Gesäß, Beinrückseite, unterer Rücken',
@@ -104,7 +104,7 @@ return [
             'tips' => ['Gesäß bewusst anspannen', 'Kein Hohlkreuz oben', 'Kopf bleibt entspannt'],
         ],
         [
-            'key' => 'stuetz', 'name' => 'Seitstütz auf dem Unterarm', 'category' => 'strength', 'intensity' => 2, 'dur' => 30, 'reps' => '20–30 Sek. je Seite',
+            'key' => 'stuetz', 'joints' => ['schulter'], 'name' => 'Seitstütz auf dem Unterarm', 'category' => 'strength', 'intensity' => 2, 'dur' => 30, 'reps' => '20–30 Sek. je Seite',
             'gear' => ['koerpergewicht', 'vibrationsboard'],
             'regions' => ['bauch-core', 'ruecken-schultern'], 'tags' => ['floor', 'strength', 'hold'],
             'focus' => 'Seitliche Rumpfmuskulatur, Schulterstabilität',
@@ -112,7 +112,7 @@ return [
             'tips' => ['Hüfte nicht absinken lassen', 'Schulter weg vom Ohr', 'Gleichmäßig atmen'],
         ],
         [
-            'key' => 'kaefer', 'name' => 'Diagonaler Rückenlage-Käfer', 'category' => 'strength', 'intensity' => 1, 'dur' => 40, 'reps' => '8 Wdh. je Seite',
+            'key' => 'kaefer', 'joints' => [], 'name' => 'Diagonaler Rückenlage-Käfer', 'category' => 'strength', 'intensity' => 1, 'dur' => 40, 'reps' => '8 Wdh. je Seite',
             'gear' => ['koerpergewicht', 'fitnessbaender'],
             'regions' => ['bauch-core'], 'tags' => ['floor', 'strength'],
             'focus' => 'Tiefe Bauchmuskulatur, Koordination',
@@ -120,7 +120,7 @@ return [
             'tips' => ['Rücken bleibt am Boden', 'Langsam ausatmen', 'Nur so weit strecken wie kontrolliert'],
         ],
         [
-            'key' => 'bauchrad-ausrollen', 'name' => 'Ausrollen im Kniestand', 'category' => 'strength', 'intensity' => 3, 'dur' => 30, 'reps' => '6–8 Wdh.',
+            'key' => 'bauchrad-ausrollen', 'joints' => ['ruecken', 'schulter', 'knie'], 'name' => 'Ausrollen im Kniestand', 'category' => 'strength', 'intensity' => 3, 'dur' => 30, 'reps' => '6–8 Wdh.',
             'gear' => ['bauchrad'],
             'regions' => ['bauch-core', 'ruecken-schultern'], 'tags' => ['floor', 'strength'],
             'focus' => 'Gerade Bauchmuskeln, Rumpfspannung',
@@ -128,7 +128,7 @@ return [
             'tips' => ['Kurzer Rollweg reicht', 'Kein Hohlkreuz', 'Ausatmen beim Zurückrollen'],
         ],
         [
-            'key' => 'bauchrad-schraeg', 'name' => 'Schräges Ausrollen', 'category' => 'strength', 'intensity' => 3, 'dur' => 30, 'reps' => '5 Wdh. je Seite',
+            'key' => 'bauchrad-schraeg', 'joints' => ['ruecken', 'schulter', 'knie'], 'name' => 'Schräges Ausrollen', 'category' => 'strength', 'intensity' => 3, 'dur' => 30, 'reps' => '5 Wdh. je Seite',
             'gear' => ['bauchrad'],
             'regions' => ['bauch-core'], 'tags' => ['floor', 'strength'],
             'focus' => 'Schräge Bauchmuskeln, Rumpfstabilität',
@@ -136,7 +136,7 @@ return [
             'tips' => ['Hüfte zeigt nach vorn', 'Langsam und kurz', 'Knie gepolstert'],
         ],
         [
-            'key' => 'bauchrad-halten', 'name' => 'Statisches Halten', 'category' => 'strength', 'intensity' => 2, 'dur' => 30, 'reps' => '3 × 10 Sek.',
+            'key' => 'bauchrad-halten', 'joints' => ['ruecken', 'schulter', 'knie'], 'name' => 'Statisches Halten', 'category' => 'strength', 'intensity' => 2, 'dur' => 30, 'reps' => '3 × 10 Sek.',
             'gear' => ['bauchrad'],
             'regions' => ['bauch-core', 'brust-arme'], 'tags' => ['floor', 'strength', 'hold'],
             'focus' => 'Rumpfspannung ohne viel Bewegung (gelenkschonend)',
@@ -144,7 +144,7 @@ return [
             'tips' => ['Bauch fest, Rücken lang', 'Ruhig weiteratmen', 'Lieber kurz als zu weit'],
         ],
         [
-            'key' => 'schulterblatt-klimmzug', 'name' => 'Schulterblatt-Klimmzug', 'category' => 'strength', 'intensity' => 2, 'dur' => 30, 'reps' => '8 Wdh.',
+            'key' => 'schulterblatt-klimmzug', 'joints' => ['schulter'], 'name' => 'Schulterblatt-Klimmzug', 'category' => 'strength', 'intensity' => 2, 'dur' => 30, 'reps' => '8 Wdh.',
             'gear' => ['klimmzugstange'],
             'regions' => ['ruecken-schultern'], 'tags' => ['hang', 'strength'],
             'focus' => 'Schulterblattmuskulatur, Einstieg in Klimmzüge',
@@ -152,7 +152,7 @@ return [
             'tips' => ['Arme bleiben gestreckt', 'Kleine, saubere Bewegung', 'Füße entlasten bei Bedarf'],
         ],
         [
-            'key' => 'knieheben-seitlich', 'name' => 'Seitliches Knieheben im Hang', 'category' => 'strength', 'intensity' => 3, 'dur' => 30, 'reps' => '6 Wdh. je Seite',
+            'key' => 'knieheben-seitlich', 'joints' => ['schulter', 'ruecken'], 'name' => 'Seitliches Knieheben im Hang', 'category' => 'strength', 'intensity' => 3, 'dur' => 30, 'reps' => '6 Wdh. je Seite',
             'gear' => ['klimmzugstange'],
             'regions' => ['bauch-core', 'ruecken-schultern'], 'tags' => ['hang', 'strength'],
             'focus' => 'Schräge Bauchmuskeln, Griffkraft',
@@ -160,7 +160,7 @@ return [
             'tips' => ['Kein Schwingen', 'Schultern aktiv', 'Pausen am Boden erlaubt'],
         ],
         [
-            'key' => 'klimmzug-halten', 'name' => 'Isometrisches Halten', 'category' => 'strength', 'intensity' => 2, 'dur' => 30, 'reps' => '3 × 10 Sek.',
+            'key' => 'klimmzug-halten', 'joints' => ['schulter'], 'name' => 'Isometrisches Halten', 'category' => 'strength', 'intensity' => 2, 'dur' => 30, 'reps' => '3 × 10 Sek.',
             'gear' => ['klimmzugstange'],
             'regions' => ['ruecken-schultern', 'brust-arme'], 'tags' => ['hang', 'strength', 'hold'],
             'focus' => 'Rücken, Arme, Griffkraft – gelenkschonend',
@@ -170,7 +170,7 @@ return [
 
         // ───────────── Cardio & Boxsack ─────────────
         [
-            'key' => 'boxsack-geraden', 'name' => 'Gerade Schlagserie', 'category' => 'cardio', 'intensity' => 2, 'dur' => 45, 'reps' => null,
+            'key' => 'boxsack-geraden', 'joints' => ['schulter', 'handgelenk'], 'name' => 'Gerade Schlagserie', 'category' => 'cardio', 'intensity' => 2, 'dur' => 45, 'reps' => null,
             'gear' => ['boxsack'],
             'regions' => ['brust-arme', 'ganzkoerper'], 'tags' => ['strike', 'cardio'],
             'focus' => 'Ausdauer, Schultern, Schlagtechnik',
@@ -178,7 +178,7 @@ return [
             'tips' => ['Handgelenk gerade', 'Hüfte dreht mit', 'Ausatmen beim Treffer'],
         ],
         [
-            'key' => 'boxsack-haken', 'name' => 'Haken-Serie', 'category' => 'cardio', 'intensity' => 2, 'dur' => 40, 'reps' => null,
+            'key' => 'boxsack-haken', 'joints' => ['schulter', 'handgelenk'], 'name' => 'Haken-Serie', 'category' => 'cardio', 'intensity' => 2, 'dur' => 40, 'reps' => null,
             'gear' => ['boxsack'],
             'regions' => ['bauch-core', 'brust-arme'], 'tags' => ['strike', 'cardio'],
             'focus' => 'Rotation, schräge Bauchmuskeln, Puls',
@@ -186,7 +186,7 @@ return [
             'tips' => ['Drehung kommt aus dem Fuß', 'Ellbogen bleibt angewinkelt', 'Deckung oben halten'],
         ],
         [
-            'key' => 'boxsack-tritte', 'name' => 'Stoßtritt-Serie', 'category' => 'cardio', 'intensity' => 3, 'dur' => 40, 'reps' => '8 Wdh. je Bein',
+            'key' => 'boxsack-tritte', 'joints' => ['knie', 'huefte'], 'name' => 'Stoßtritt-Serie', 'category' => 'cardio', 'intensity' => 3, 'dur' => 40, 'reps' => '8 Wdh. je Bein',
             'gear' => ['boxsack'],
             'regions' => ['beine-huefte', 'bauch-core'], 'tags' => ['strike', 'cardio', 'standing'],
             'focus' => 'Beine, Hüftbeuger, Gleichgewicht',
@@ -194,7 +194,7 @@ return [
             'tips' => ['Zehen zurückziehen', 'Standbein leicht gebeugt', 'Niedrige Höhe genügt'],
         ],
         [
-            'key' => 'schattenboxen', 'name' => 'Schattenboxen im Intervall', 'category' => 'cardio', 'intensity' => 2, 'dur' => 45, 'reps' => null,
+            'key' => 'schattenboxen', 'joints' => ['schulter'], 'name' => 'Schattenboxen im Intervall', 'category' => 'cardio', 'intensity' => 2, 'dur' => 45, 'reps' => null,
             'gear' => ['koerpergewicht'],
             'regions' => ['ganzkoerper', 'brust-arme'], 'tags' => ['strike', 'cardio', 'standing'],
             'focus' => 'Kreislauf, Koordination, Beinarbeit',
@@ -204,7 +204,7 @@ return [
 
         // ───────────── Karate-Technik ─────────────
         [
-            'key' => 'zuki-kombi', 'name' => 'Oi-Zuki und Gyaku-Zuki im Wechsel', 'category' => 'karate_tech', 'intensity' => 2, 'dur' => 45, 'reps' => null,
+            'key' => 'zuki-kombi', 'joints' => ['knie'], 'name' => 'Oi-Zuki und Gyaku-Zuki im Wechsel', 'category' => 'karate_tech', 'intensity' => 2, 'dur' => 45, 'reps' => null,
             'gear' => ['koerpergewicht', 'boxsack'],
             'regions' => ['brust-arme', 'ganzkoerper'], 'tags' => ['strike', 'karate', 'standing'],
             'focus' => 'Fauststoß-Technik, Hüfteinsatz, Koordination',
@@ -212,7 +212,7 @@ return [
             'tips' => ['Hikite: Gegenfaust zur Hüfte', 'Schultern tief', 'Kime am Ende jedes Stoßes'],
         ],
         [
-            'key' => 'block-kombi', 'name' => 'Age-Uke und Gedan-Barai im Wechsel', 'category' => 'karate_tech', 'intensity' => 1, 'dur' => 45, 'reps' => null,
+            'key' => 'block-kombi', 'joints' => ['schulter'], 'name' => 'Age-Uke und Gedan-Barai im Wechsel', 'category' => 'karate_tech', 'intensity' => 1, 'dur' => 45, 'reps' => null,
             'gear' => ['koerpergewicht'],
             'regions' => ['ruecken-schultern', 'ganzkoerper'], 'tags' => ['karate', 'standing'],
             'focus' => 'Blocktechnik, Schulterbeweglichkeit',
@@ -220,7 +220,7 @@ return [
             'tips' => ['Unterarm dreht am Ende ein', 'Gegenarm zieht zur Hüfte', 'Stand bleibt stabil'],
         ],
         [
-            'key' => 'stand-wechsel', 'name' => 'Standwechsel Zenkutsu- und Kiba-Dachi', 'category' => 'karate_tech', 'intensity' => 2, 'dur' => 45, 'reps' => null,
+            'key' => 'stand-wechsel', 'joints' => ['knie', 'huefte'], 'name' => 'Standwechsel Zenkutsu- und Kiba-Dachi', 'category' => 'karate_tech', 'intensity' => 2, 'dur' => 45, 'reps' => null,
             'gear' => ['koerpergewicht', 'vibrationsboard'],
             'regions' => ['beine-huefte', 'ganzkoerper'], 'tags' => ['karate', 'standing'],
             'focus' => 'Beinkraft, Hüftmobilität, Gleichgewicht',
@@ -228,7 +228,7 @@ return [
             'tips' => ['Knie über den Zehen', 'Oberkörper aufrecht', 'Hüfte führt die Bewegung'],
         ],
         [
-            'key' => 'mae-geri-kontrolle', 'name' => 'Mae-Geri mit Knie-Halteposition', 'category' => 'karate_tech', 'intensity' => 2, 'dur' => 40, 'reps' => '6 Wdh. je Bein',
+            'key' => 'mae-geri-kontrolle', 'joints' => ['knie', 'huefte'], 'name' => 'Mae-Geri mit Knie-Halteposition', 'category' => 'karate_tech', 'intensity' => 2, 'dur' => 40, 'reps' => '6 Wdh. je Bein',
             'gear' => ['koerpergewicht'],
             'regions' => ['beine-huefte', 'bauch-core'], 'tags' => ['karate', 'standing'],
             'focus' => 'Tritttechnik, Balance, Hüftbeuger',
@@ -238,7 +238,7 @@ return [
 
         // ───────────── Mobilität, Vibration & Dehnen ─────────────
         [
-            'key' => 'einbeinstand', 'name' => 'Einbeinstand mit Armführung', 'category' => 'stretching', 'intensity' => 1, 'dur' => 40, 'reps' => '20 Sek. je Seite',
+            'key' => 'einbeinstand', 'joints' => [], 'name' => 'Einbeinstand mit Armführung', 'category' => 'stretching', 'intensity' => 1, 'dur' => 40, 'reps' => '20 Sek. je Seite',
             'gear' => ['koerpergewicht', 'vibrationsboard'],
             'regions' => ['beine-huefte', 'bauch-core'], 'tags' => ['standing', 'balance'],
             'focus' => 'Gleichgewicht, Fußgelenke, Sturzprophylaxe',
@@ -246,7 +246,7 @@ return [
             'tips' => ['Blick auf einen festen Punkt', 'Standknie nicht durchdrücken', 'Hand darf Halt suchen'],
         ],
         [
-            'key' => 'wadendehnung', 'name' => 'Wadendehnung im Schrittstand', 'category' => 'stretching', 'intensity' => 1, 'dur' => 40, 'reps' => '20 Sek. je Seite',
+            'key' => 'wadendehnung', 'joints' => [], 'name' => 'Wadendehnung im Schrittstand', 'category' => 'stretching', 'intensity' => 1, 'dur' => 40, 'reps' => '20 Sek. je Seite',
             'gear' => ['koerpergewicht', 'vibrationsboard'],
             'regions' => ['beine-huefte'], 'tags' => ['stretch', 'standing'],
             'focus' => 'Waden, Achillessehne',
@@ -254,7 +254,7 @@ return [
             'tips' => ['Fußspitzen zeigen nach vorn', 'Ruhig atmen', 'Kein Wippen'],
         ],
         [
-            'key' => 'schulterdehnung-band', 'name' => 'Schulteröffner über Kopf', 'category' => 'stretching', 'intensity' => 1, 'dur' => 40, 'reps' => null,
+            'key' => 'schulterdehnung-band', 'joints' => ['schulter'], 'name' => 'Schulteröffner über Kopf', 'category' => 'stretching', 'intensity' => 1, 'dur' => 40, 'reps' => null,
             'gear' => ['fitnessbaender', 'koerpergewicht'],
             'regions' => ['ruecken-schultern', 'brust-arme'], 'tags' => ['stretch', 'standing'],
             'focus' => 'Schultergelenk, Brustmuskulatur',
@@ -262,7 +262,7 @@ return [
             'tips' => ['Griff breit genug wählen', 'Rippen bleiben unten', 'Nie in den Schmerz'],
         ],
         [
-            'key' => 'hueftdehnung', 'name' => 'Hüftbeuger-Dehnung im Kniestand', 'category' => 'stretching', 'intensity' => 1, 'dur' => 40, 'reps' => '20 Sek. je Seite',
+            'key' => 'hueftdehnung', 'joints' => ['knie'], 'name' => 'Hüftbeuger-Dehnung im Kniestand', 'category' => 'stretching', 'intensity' => 1, 'dur' => 40, 'reps' => '20 Sek. je Seite',
             'gear' => ['koerpergewicht'],
             'regions' => ['beine-huefte'], 'tags' => ['stretch', 'floor'],
             'focus' => 'Hüftbeuger, Oberschenkelvorderseite',
@@ -270,7 +270,7 @@ return [
             'tips' => ['Oberkörper aufrecht', 'Gesäß leicht anspannen', 'Langsam ausatmen'],
         ],
         [
-            'key' => 'seitdehnung', 'name' => 'Seitliche Rumpfdehnung', 'category' => 'stretching', 'intensity' => 1, 'dur' => 40, 'reps' => '20 Sek. je Seite',
+            'key' => 'seitdehnung', 'joints' => [], 'name' => 'Seitliche Rumpfdehnung', 'category' => 'stretching', 'intensity' => 1, 'dur' => 40, 'reps' => '20 Sek. je Seite',
             'gear' => ['koerpergewicht', 'fitnessbaender'],
             'regions' => ['bauch-core', 'ruecken-schultern'], 'tags' => ['stretch', 'standing'],
             'focus' => 'Flanken, Zwischenrippenmuskeln, Atmung',
@@ -278,7 +278,7 @@ return [
             'tips' => ['Nicht nach vorn kippen', 'In die Flanke atmen', 'Becken bleibt ruhig'],
         ],
         [
-            'key' => 'bws-rotation', 'name' => 'Brustwirbel-Rotation in Seitlage', 'category' => 'stretching', 'intensity' => 1, 'dur' => 40, 'reps' => '6 Wdh. je Seite',
+            'key' => 'bws-rotation', 'joints' => [], 'name' => 'Brustwirbel-Rotation in Seitlage', 'category' => 'stretching', 'intensity' => 1, 'dur' => 40, 'reps' => '6 Wdh. je Seite',
             'gear' => ['koerpergewicht'],
             'regions' => ['ruecken-schultern'], 'tags' => ['stretch', 'floor'],
             'focus' => 'Brustwirbelsäule, Schultern',
@@ -288,7 +288,7 @@ return [
 
         // ───────────── Faszienrolle (Selbstmassage, 50+ sanft) ─────────────
         [
-            'key' => 'rolle-waden', 'name' => 'Waden ausrollen', 'category' => 'stretching', 'intensity' => 1, 'dur' => 60, 'reps' => '45 Sek. je Bein',
+            'key' => 'rolle-waden', 'joints' => ['handgelenk'], 'name' => 'Waden ausrollen', 'category' => 'stretching', 'intensity' => 1, 'dur' => 60, 'reps' => '45 Sek. je Bein',
             'gear' => ['faszienrolle'],
             'regions' => ['beine-huefte'], 'tags' => ['roll', 'roll-leg', 'floor', 'stretch'],
             'focus' => 'Waden, Achillessehne – lockert nach Tritten und Ständen',
@@ -296,7 +296,7 @@ return [
             'tips' => ['Langsam: 2–3 cm pro Sekunde', 'Nicht über die Kniekehle rollen', 'Schmerz max. 6 von 10'],
         ],
         [
-            'key' => 'rolle-oberschenkel-hinten', 'name' => 'Oberschenkelrückseite ausrollen', 'category' => 'stretching', 'intensity' => 1, 'dur' => 60, 'reps' => '45 Sek. je Bein',
+            'key' => 'rolle-oberschenkel-hinten', 'joints' => ['handgelenk'], 'name' => 'Oberschenkelrückseite ausrollen', 'category' => 'stretching', 'intensity' => 1, 'dur' => 60, 'reps' => '45 Sek. je Bein',
             'gear' => ['faszienrolle'],
             'regions' => ['beine-huefte'], 'tags' => ['roll', 'roll-leg', 'floor', 'stretch'],
             'focus' => 'Beinrückseite, Vorbereitung auf Mae-Geri',
@@ -304,7 +304,7 @@ return [
             'tips' => ['Schultern weg von den Ohren', 'Kniekehle aussparen', 'Ruhig weiteratmen'],
         ],
         [
-            'key' => 'rolle-oberschenkel-vorn', 'name' => 'Oberschenkelvorderseite ausrollen', 'category' => 'stretching', 'intensity' => 2, 'dur' => 60, 'reps' => '45 Sek.',
+            'key' => 'rolle-oberschenkel-vorn', 'joints' => ['schulter'], 'name' => 'Oberschenkelvorderseite ausrollen', 'category' => 'stretching', 'intensity' => 2, 'dur' => 60, 'reps' => '45 Sek.',
             'gear' => ['faszienrolle'],
             'regions' => ['beine-huefte', 'bauch-core'], 'tags' => ['roll', 'roll-leg', 'floor', 'stretch'],
             'focus' => 'Oberschenkelvorderseite, Hüftbeuger',
@@ -312,7 +312,7 @@ return [
             'tips' => ['Kein Hohlkreuz', 'Nicht über die Kniescheibe', 'Unterarme tragen mit'],
         ],
         [
-            'key' => 'rolle-ruecken', 'name' => 'Oberen Rücken ausrollen', 'category' => 'stretching', 'intensity' => 1, 'dur' => 60, 'reps' => '60 Sek.',
+            'key' => 'rolle-ruecken', 'joints' => [], 'name' => 'Oberen Rücken ausrollen', 'category' => 'stretching', 'intensity' => 1, 'dur' => 60, 'reps' => '60 Sek.',
             'gear' => ['faszienrolle'],
             'regions' => ['ruecken-schultern'], 'tags' => ['roll', 'floor', 'stretch'],
             'focus' => 'Oberer Rücken, Schulterblätter, Haltung',
@@ -320,7 +320,7 @@ return [
             'tips' => ['Nie den unteren Rücken rollen', 'Kopf in den Händen ablegen', 'Langsam ausatmen'],
         ],
         [
-            'key' => 'rolle-brustoeffner', 'name' => 'Brustöffner längs auf der Faszienrolle', 'own_phrase' => true, 'category' => 'stretching', 'intensity' => 1, 'dur' => 60, 'reps' => '60 Sek.',
+            'key' => 'rolle-brustoeffner', 'joints' => [], 'name' => 'Brustöffner längs auf der Faszienrolle', 'own_phrase' => true, 'category' => 'stretching', 'intensity' => 1, 'dur' => 60, 'reps' => '60 Sek.',
             'gear' => ['faszienrolle'],
             'regions' => ['ruecken-schultern', 'brust-arme'], 'tags' => ['roll', 'floor', 'stretch'],
             'focus' => 'Brustmuskulatur, Brustwirbelsäule, Atmung',
@@ -328,7 +328,7 @@ return [
             'tips' => ['Kopf liegt auf der Rolle', 'Arme nur so weit sinken lassen wie angenehm', 'Zum Aufstehen seitlich abrollen'],
         ],
         [
-            'key' => 'rolle-gesaess', 'name' => 'Gesäß ausrollen', 'category' => 'stretching', 'intensity' => 1, 'dur' => 60, 'reps' => '45 Sek. je Seite',
+            'key' => 'rolle-gesaess', 'joints' => ['handgelenk'], 'name' => 'Gesäß ausrollen', 'category' => 'stretching', 'intensity' => 1, 'dur' => 60, 'reps' => '45 Sek. je Seite',
             'gear' => ['faszienrolle'],
             'regions' => ['beine-huefte'], 'tags' => ['roll', 'floor', 'stretch'],
             'focus' => 'Gesäßmuskulatur, Hüfte – gut nach Kiba-Dachi',
@@ -336,7 +336,7 @@ return [
             'tips' => ['Kleine, langsame Bewegungen', 'Kein Kribbeln ins Bein', 'Arme stützen mit'],
         ],
         [
-            'key' => 'rolle-fusssohle', 'name' => 'Fußsohle ausrollen im Stand', 'category' => 'warmup', 'intensity' => 1, 'dur' => 40, 'reps' => '20 Sek. je Fuß',
+            'key' => 'rolle-fusssohle', 'joints' => [], 'name' => 'Fußsohle ausrollen im Stand', 'category' => 'warmup', 'intensity' => 1, 'dur' => 40, 'reps' => '20 Sek. je Fuß',
             'gear' => ['faszienrolle'],
             'regions' => ['beine-huefte'], 'tags' => ['roll', 'standing', 'balance'],
             'focus' => 'Fußsohle, Fußgewölbe – gute Basis für alle Stände',
@@ -344,7 +344,7 @@ return [
             'tips' => ['Festhalten nicht vergessen', 'Nur leichter Druck', 'Standbein leicht gebeugt'],
         ],
         [
-            'key' => 'rolle-stuetz', 'name' => 'Unterarmstütz kniend auf der Faszienrolle', 'own_phrase' => true, 'category' => 'strength', 'intensity' => 2, 'dur' => 30, 'reps' => '3 × 10 Sek.',
+            'key' => 'rolle-stuetz', 'joints' => ['schulter', 'knie'], 'name' => 'Unterarmstütz kniend auf der Faszienrolle', 'own_phrase' => true, 'category' => 'strength', 'intensity' => 2, 'dur' => 30, 'reps' => '3 × 10 Sek.',
             'gear' => ['faszienrolle'],
             'regions' => ['bauch-core', 'ruecken-schultern'], 'tags' => ['floor', 'strength', 'hold'],
             'focus' => 'Rumpfstabilität mit leichtem Wackel-Reiz',
@@ -354,7 +354,7 @@ return [
 
         // ───────────── Warm-up ─────────────
         [
-            'key' => 'schulter-mobil', 'name' => 'Schulter-Mobilisation', 'category' => 'warmup', 'intensity' => 1, 'dur' => 40, 'reps' => null,
+            'key' => 'schulter-mobil', 'joints' => [], 'name' => 'Schulter-Mobilisation', 'category' => 'warmup', 'intensity' => 1, 'dur' => 40, 'reps' => null,
             'gear' => ['koerpergewicht', 'fitnessbaender'],
             'regions' => ['ruecken-schultern'], 'tags' => ['standing', 'warmup'],
             'focus' => 'Schultergelenk, obere Rückenmuskulatur',
@@ -362,7 +362,7 @@ return [
             'tips' => ['Langsam beginnen', 'Nacken locker', 'Ruhig atmen'],
         ],
         [
-            'key' => 'beinpendel', 'name' => 'Beinpendel vor und zurück', 'category' => 'warmup', 'intensity' => 1, 'dur' => 40, 'reps' => '10 Wdh. je Bein',
+            'key' => 'beinpendel', 'joints' => [], 'name' => 'Beinpendel vor und zurück', 'category' => 'warmup', 'intensity' => 1, 'dur' => 40, 'reps' => '10 Wdh. je Bein',
             'gear' => ['koerpergewicht'],
             'regions' => ['beine-huefte'], 'tags' => ['standing', 'warmup', 'balance'],
             'focus' => 'Hüftgelenk, Vorbereitung auf Tritte',
@@ -378,7 +378,7 @@ return [
             'step' => 'Ein Bein über das andere legen, so wirkt mehr Druck auf das untere Bein – nur, wenn es angenehm bleibt.', 'tip' => 'Mehr Druck nur, wenn angenehm'],
         ['key' => 'zeitlupe', 'suffix' => 'im Zeitlupentempo', 'needs' => ['strength'], 'intensity' => 0, 'difficulty' => 1,
             'step' => 'Jede Wiederholung 3 Sekunden absenken, 1 Sekunde halten, 3 Sekunden zurück.', 'tip' => 'Tempo 3-1-3 durchzählen'],
-        ['key' => 'kampfstand', 'suffix' => 'im Zenkutsu-Dachi', 'needs' => ['standing', 'held'], 'intensity' => 0, 'difficulty' => 1,
+        ['key' => 'kampfstand', 'suffix' => 'im Zenkutsu-Dachi', 'joints' => ['knie'], 'needs' => ['standing', 'held'], 'intensity' => 0, 'difficulty' => 1,
             'step' => 'Statt im parallelen Stand im Zenkutsu-Dachi (Vorwärtsstellung) üben, nach der Hälfte Seite wechseln.', 'tip' => 'Vorderes Knie über dem Fuß'],
         ['key' => 'einseitig', 'suffix' => 'einseitig', 'needs' => ['held'], 'intensity' => 0, 'difficulty' => 1,
             'step' => 'Nur mit einem Arm arbeiten, die freie Hand stützt an der Hüfte; nach der Hälfte wechseln.', 'tip' => 'Becken bleibt gerade'],

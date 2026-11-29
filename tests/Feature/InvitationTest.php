@@ -22,6 +22,8 @@ class InvitationTest extends TestCase
     {
         return [
             'code' => $code,
+            'fitness_level' => 5,
+            'health_ack' => '1',
             'first_name' => 'Anna',
             'last_name' => 'Berger',
             'email' => 'anna@example.de',

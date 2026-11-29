@@ -15,6 +15,7 @@ final readonly class ExerciseDraft
      * @param  list<string>  $regions  Körperbereich-Slugs, primärer zuerst
      * @param  list<string>  $steps
      * @param  list<string>  $tips  genau 3 Haltungshinweise
+     * @param  list<string>  $joints  besonders belastete Gelenke (JointArea-Werte)
      */
     public function __construct(
         public string $name,
@@ -30,6 +31,7 @@ final readonly class ExerciseDraft
         public LoadLevel $load = LoadLevel::Moderate,
         public bool $isImpact = false,
         public ?int $beltLevel = null,
+        public array $joints = [],
     ) {}
 
     public function canonicalKey(): string

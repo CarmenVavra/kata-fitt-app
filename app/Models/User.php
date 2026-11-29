@@ -20,6 +20,13 @@ use Illuminate\Support\Carbon;
  * @property string $last_name
  * @property string $email
  * @property UserRole $role
+ * @property int $fitness_level
+ * @property bool $gentle_mode
+ * @property list<string>|null $joint_limits
+ * @property Carbon|null $health_acknowledged_at
+ * @property Carbon|null $fitness_confirmed_at
+ * @property Carbon|null $fitness_level_changed_at
+ * @property Carbon|null $suggestion_snoozed_until
  * @property string $theme
  * @property bool $sound_gong
  * @property bool $sound_countdown
@@ -50,6 +57,9 @@ class User extends Authenticatable
         'sound_countdown',
         'reminder_enabled',
         'volume',
+        'fitness_level',
+        'gentle_mode',
+        'joint_limits',
     ];
 
     /**
@@ -64,6 +74,8 @@ class User extends Authenticatable
         'sound_countdown' => true,
         'reminder_enabled' => false,
         'volume' => 2,
+        'fitness_level' => 5,
+        'gentle_mode' => false,
         'xp' => 0,
         'current_streak' => 0,
         'longest_streak' => 0,
@@ -94,7 +106,24 @@ class User extends Authenticatable
             'current_streak' => 'integer',
             'longest_streak' => 'integer',
             'last_workout_on' => 'date',
+            'fitness_level' => 'integer',
+            'gentle_mode' => 'boolean',
+            'joint_limits' => 'array',
+            'health_acknowledged_at' => 'datetime',
+            'fitness_confirmed_at' => 'datetime',
+            'fitness_level_changed_at' => 'datetime',
+            'suggestion_snoozed_until' => 'datetime',
         ];
+    }
+
+    /**
+     * Zu schonende Gelenke (JointArea-Werte).
+     *
+     * @return list<string>
+     */
+    public function jointLimits(): array
+    {
+        return $this->joint_limits ?? [];
     }
 
     public function isAdmin(): bool

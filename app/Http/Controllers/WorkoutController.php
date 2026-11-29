@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\WorkoutStatus;
 use App\Http\Requests\CheckInRequest;
 use App\Http\Requests\CompleteWorkoutRequest;
+use App\Http\Requests\SwapExerciseRequest;
 use App\Http\Resources\WorkoutItemResource;
 use App\Models\User;
 use App\Models\Workout;
@@ -99,17 +100,22 @@ class WorkoutController extends Controller
      * „Alternative für diesen Bereich“: tauscht die Übung gegen eine nicht doppelte
      * Übung für denselben Körperbereich mit dem Equipment dieser Einheit.
      */
-    public function alternative(Request $request, Workout $workout, WorkoutItem $item, WorkoutGeneratorService $generator): WorkoutItemResource|JsonResponse
+    public function alternative(SwapExerciseRequest $request, Workout $workout, WorkoutItem $item, WorkoutGeneratorService $generator): WorkoutItemResource|JsonResponse
     {
         Gate::authorize('update', $workout);
         abort_unless($workout->status === WorkoutStatus::InProgress, 409);
 
         /** @var User $user */
         $user = $request->user();
-        $swapped = $generator->swapForAlternative($item, $user);
+        $easier = $request->easier();
+        $swapped = $generator->swapForAlternative($item, $user, $easier);
 
         if ($swapped === null) {
-            return response()->json(['message' => 'Für diesen Bereich gibt es gerade keine weitere passende Übung.'], 422);
+            $message = $easier
+                ? 'Für diesen Bereich gibt es gerade keine leichtere Übung. Überspringen ist völlig okay.'
+                : 'Für diesen Bereich gibt es gerade keine weitere passende Übung.';
+
+            return response()->json(['message' => $message], 422);
         }
 
         $swapped->load(['exercise.equipment', 'exercise.bodyRegions']);

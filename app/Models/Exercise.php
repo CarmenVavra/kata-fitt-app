@@ -32,6 +32,7 @@ use Illuminate\Support\Collection;
  * @property int $intensity
  * @property LoadLevel $load_level
  * @property bool $is_impact
+ * @property list<string>|null $joint_stress
  * @property string $focus
  * @property list<string> $steps
  * @property list<string> $tips
@@ -51,7 +52,7 @@ class Exercise extends Model
      */
     protected $fillable = [
         'user_id', 'slug', 'name', 'canonical_key', 'category', 'equipment_id', 'muscle_group', 'duration_seconds', 'reps',
-        'belt_level', 'difficulty_level', 'intensity', 'load_level', 'is_impact', 'focus', 'steps', 'tips',
+        'belt_level', 'difficulty_level', 'intensity', 'load_level', 'is_impact', 'joint_stress', 'focus', 'steps', 'tips',
         'media_path', 'is_generated', 'archived_at',
     ];
 
@@ -75,11 +76,22 @@ class Exercise extends Model
             'difficulty_level' => 'integer',
             'intensity' => 'integer',
             'is_impact' => 'boolean',
+            'joint_stress' => 'array',
             'is_generated' => 'boolean',
             'steps' => 'array',
             'tips' => 'array',
             'archived_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Belastet die Übung eines der zu schonenden Gelenke?
+     *
+     * @param  list<string>  $limits
+     */
+    public function stressesAny(array $limits): bool
+    {
+        return $limits !== [] && array_intersect($this->joint_stress ?? [], $limits) !== [];
     }
 
     /**

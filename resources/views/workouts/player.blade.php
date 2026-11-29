@@ -87,9 +87,15 @@
                     <button type="button" @click="skip()" class="btn-outline h-[60px] text-[17px]">
                         <x-glyph name="skip" :size="20" solid />Überspringen
                     </button>
+                    <button type="button" @click="alternative(true)" :disabled="swapping" :aria-busy="swapping"
+                        :aria-label="resting ? 'Nächste Übung gegen eine leichtere tauschen' : 'Zu schwer – gegen eine leichtere Übung tauschen'"
+                        class="btn-outline h-[56px] text-base disabled:cursor-wait disabled:opacity-60">
+                        <x-glyph name="arrow" :size="20" class="rotate-90" />Zu schwer
+                    </button>
                     <button type="button" @click="alternative()" :disabled="swapping" :aria-busy="swapping"
-                        class="btn-outline col-span-2 h-[56px] text-base disabled:cursor-wait disabled:opacity-60">
-                        <x-glyph name="sliders" :size="20" /><span x-text="resting ? 'Nächste Übung tauschen' : 'Alternative für diesen Bereich'">Alternative für diesen Bereich</span>
+                        :aria-label="resting ? 'Nächste Übung tauschen' : 'Alternative für diesen Körperbereich'"
+                        class="btn-outline h-[56px] text-base disabled:cursor-wait disabled:opacity-60">
+                        <x-glyph name="sliders" :size="20" />Alternative
                     </button>
                     <p x-show="swapMessage" x-cloak x-text="swapMessage" role="status" class="col-span-2 m-0 text-center text-sm font-semibold text-muted"></p>
                 </div>
