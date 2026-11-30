@@ -18,8 +18,8 @@
     <title>{{ $title ? $title.' · ' : '' }}KataFit</title>
 
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('app-icons/katafit.svg') }}">
-    <link rel="apple-touch-icon" href="{{ asset('app-icons/katafit-180.png') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('app-icons/katafit.svg').'?v=2' }}">
+    <link rel="apple-touch-icon" href="{{ asset('app-icons/katafit-180.png').'?v=2' }}">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 

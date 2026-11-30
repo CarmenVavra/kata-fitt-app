@@ -81,6 +81,24 @@ class PagesTest extends TestCase
         $this->assertDirectoryDoesNotExist(public_path('icon'));
     }
 
+    public function test_manifest_icons_exist_with_declared_sizes(): void
+    {
+        $manifest = json_decode((string) file_get_contents(public_path('manifest.webmanifest')), true);
+
+        foreach ($manifest['icons'] as $icon) {
+            $path = public_path(ltrim((string) strtok($icon['src'], '?'), '/'));
+            $this->assertFileExists($path);
+
+            if ($icon['type'] === 'image/png') {
+                [$width, $height] = getimagesize($path) ?: [0, 0];
+                $this->assertSame($icon['sizes'], "{$width}x{$height}", $icon['src']);
+            }
+        }
+
+        [$width] = getimagesize(public_path('app-icons/katafit-180.png')) ?: [0];
+        $this->assertSame(180, $width);
+    }
+
     public function test_no_external_font_requests(): void
     {
         $this->get('/anmelden')->assertOk()->assertDontSee('fonts.googleapis.com')->assertDontSee('fonts.gstatic.com');

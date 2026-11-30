@@ -5,7 +5,7 @@
  * - Übungsvideos (/exercise-media/): Cache-first inkl. Range-Requests (Training ohne Netz)
  * - POST-Requests werden nie gecacht
  */
-const VERSION = 'katafit-v2';
+const VERSION = 'katafit-v3';
 const STATIC_CACHE = `${VERSION}-static`;
 const PAGE_CACHE = `${VERSION}-pages`;
 const MEDIA_CACHE = 'katafit-media'; // versionsunabhängig: Clips bleiben bei App-Updates erhalten
@@ -14,7 +14,7 @@ const OFFLINE_URL = '/offline';
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(STATIC_CACHE).then((cache) =>
-            cache.addAll([OFFLINE_URL, '/manifest.webmanifest', '/app-icons/katafit.svg', '/app-icons/katafit-192.png']),
+            cache.addAll([OFFLINE_URL, '/manifest.webmanifest', '/app-icons/katafit.svg?v=2', '/app-icons/katafit-192.png?v=2']),
         ),
     );
     self.skipWaiting();
