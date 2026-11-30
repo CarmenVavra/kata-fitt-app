@@ -11,8 +11,9 @@
         ? [...$nav, ['id' => 'admin', 'route' => 'admin.index', 'label' => 'Verwaltung', 'long' => 'Verwaltung', 'glyph' => 'shield']]
         : $nav;
 @endphp
-<x-layouts.base :title="$pageTitle ?? $title">
-    <div class="flex h-dvh w-full overflow-hidden">
+<x-layouts.base :title="$pageTitle ?? $title" class="app-shell">
+    {{-- App-Rahmen füllt exakt den Bildschirm; nur <main> scrollt, Navigation bleibt stehen --}}
+    <div class="fixed inset-0 flex overflow-hidden">
 
         {{-- Desktop: Sidebar 264 px --}}
         <aside class="hidden w-[264px] flex-none flex-col gap-1.5 border-r border-line bg-surface px-4 py-6 desk:flex" aria-label="Hauptnavigation">
@@ -80,7 +81,7 @@
                 </div>
             </header>
 
-            <main id="inhalt" tabindex="-1" class="no-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 pb-6 pt-4 tab:px-8 tab:pb-8 tab:pt-6 desk:px-10 desk:pb-10 desk:pt-7">
+            <main id="inhalt" tabindex="-1" class="no-scrollbar relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain px-4 pb-6 pt-4 tab:px-8 tab:pb-8 tab:pt-6 desk:px-10 desk:pb-10 desk:pt-7">
                 @if (session('status'))
                     <x-alert class="mx-auto mb-5 max-w-[1120px]">{{ session('status') }}</x-alert>
                 @endif

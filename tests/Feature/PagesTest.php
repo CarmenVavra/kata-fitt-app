@@ -23,6 +23,22 @@ class PagesTest extends TestCase
             ->assertSee('Kiba-Dachi', false);
     }
 
+    public function test_app_pages_use_fixed_shell_so_only_content_scrolls(): void
+    {
+        $user = $this->userWithEquipment();
+
+        foreach (['/heute', '/dojo', '/fortschritt', '/profil'] as $page) {
+            $this->actingAs($user)->get($page)
+                ->assertOk()
+                ->assertSee('<body class="app-shell">', false)
+                ->assertSee('class="fixed inset-0 flex overflow-hidden"', false)
+                ->assertSee('id="inhalt" tabindex="-1" class="no-scrollbar relative', false);
+        }
+
+        // Gast-Seiten scrollen weiterhin normal
+        $this->get('/impressum')->assertOk()->assertDontSee('app-shell');
+    }
+
     public function test_progress_page_shows_belt_path_and_history(): void
     {
         $user = $this->userWithEquipment();

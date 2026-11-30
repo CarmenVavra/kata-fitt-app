@@ -110,6 +110,14 @@
         @apply bg-bg font-sans text-base leading-[1.4] text-ink antialiased;
     }
 
+    /* App-Seiten mit Navigation: Dokument selbst scrollt nie (kein Mitschieben der Bottom-Bar, kein Nachfedern) */
+    html:has(> body.app-shell),
+    body.app-shell {
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
+
     button,
     input,
     select,
