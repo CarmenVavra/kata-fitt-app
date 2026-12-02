@@ -97,12 +97,35 @@ class ExerciseSeeder extends Seeder
         'katzenbuckel-pferderuecken' => ['handgelenk', 'knie'],
         'band-schulterpass' => ['schulter'],
         'ausfallschritt-rotation' => ['knie'],
+        'band-liegestuetz' => ['schulter', 'handgelenk'],
+        'band-schulterdruecken' => ['schulter'],
+        'band-ueberkopf-kniebeuge' => ['schulter', 'knie'],
+        'band-kniebeuge-druecken' => ['schulter', 'knie'],
+        'band-kniebeuge' => ['knie'],
+        'band-kniebeuge-reverse-fly' => ['knie'],
+        'band-ausfallschritt' => ['knie'],
+        'band-ausfallschritt-rueckwaerts' => ['knie'],
+        'band-kreuzheben' => ['ruecken'],
+        'band-kreuzheben-einbeinig' => ['ruecken', 'knie'],
+        'band-pull-through' => ['ruecken'],
+        'band-rudern-vorgebeugt' => ['ruecken'],
+        'band-vorgebeugter-fly' => ['ruecken'],
+        'band-trizeps-kickback' => ['ruecken'],
+        'band-crunch-kniend' => ['knie'],
+        'band-holzhacker-kniend' => ['knie'],
+        'band-kickback-po' => ['knie', 'handgelenk'],
+        'band-klimmzug-knie' => ['schulter'],
+        'band-klimmzug-fuss' => ['schulter'],
+        'band-laufen-stationaer' => ['knie', 'huefte'],
     ];
 
     public function run(): void
     {
         /** @var list<array<string, mixed>> $items */
-        $items = require database_path('data/exercises.php');
+        $items = array_merge(
+            require database_path('data/exercises.php'),
+            require database_path('data/band_exercises.php'),
+        );
 
         $equipmentIds = Equipment::query()->system()->pluck('id', 'slug');
         $bodyweightId = $equipmentIds[Equipment::BODYWEIGHT] ?? null;
@@ -131,6 +154,7 @@ class ExerciseSeeder extends Seeder
                         'equipment_id' => $ids[0] ?? null,
                         'muscle_group' => $item['muscle'],
                         'duration_seconds' => $item['dur'],
+                        'reps' => $item['reps'] ?? null,
                         'belt_level' => $item['belt'],
                         'difficulty_level' => max(1, min(5, $intensity + intdiv($belt + 1, 2))),
                         'intensity' => $intensity,

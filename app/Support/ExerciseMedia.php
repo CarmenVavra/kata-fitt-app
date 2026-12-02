@@ -3,10 +3,11 @@
 namespace App\Support;
 
 /**
- * Findet selbst gehostete Übungsvideos in public/exercise-media/.
+ * Findet selbst gehostete Übungsvideos und -bilder in public/exercise-media/.
  *
  * Konvention: <slug>.webm und/oder <slug>.mp4, optional Vorschaubild <slug>.jpg / <slug>.webp.
- * Fehlt eine Datei, zeigt die App weiter den gestreiften Platzhalter.
+ * Gibt es nur ein Bild (ohne Video), wird es als Standbild gezeigt (`image`).
+ * Fehlt beides, zeigt die App weiter den gestreiften Platzhalter.
  */
 final class ExerciseMedia
 {
@@ -17,7 +18,7 @@ final class ExerciseMedia
     private const POSTER_TYPES = ['webp', 'jpg', 'jpeg', 'png'];
 
     /**
-     * @return array{sources: list<array{src: string, type: string}>, poster: string|null}|null
+     * @return array{sources: list<array{src: string, type: string}>, poster: string|null, image: string|null}|null
      */
     public static function for(string $slug): ?array
     {
@@ -29,10 +30,6 @@ final class ExerciseMedia
             }
         }
 
-        if ($sources === []) {
-            return null;
-        }
-
         $poster = null;
         foreach (self::POSTER_TYPES as $ext) {
             $file = self::path($slug, $ext);
@@ -42,7 +39,11 @@ final class ExerciseMedia
             }
         }
 
-        return ['sources' => $sources, 'poster' => $poster];
+        if ($sources === []) {
+            return $poster === null ? null : ['sources' => [], 'poster' => $poster, 'image' => $poster];
+        }
+
+        return ['sources' => $sources, 'poster' => $poster, 'image' => null];
     }
 
     private static function path(string $slug, string $ext): string

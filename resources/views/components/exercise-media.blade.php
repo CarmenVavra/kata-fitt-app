@@ -1,5 +1,5 @@
 {{--
-    Übungsvideo (selbst gehostet) oder gestreifter Platzhalter.
+    Übungsvideo (selbst gehostet), Übungsbild (Standbild) oder gestreifter Platzhalter.
     `item` ist ein Alpine-Ausdruck für ein Objekt mit { slug, name, media }.
     Videos werden vollständig im eigenen Seitenverhältnis gezeigt (Hoch- oder Querformat, kein Zuschnitt) und lassen sich im Vollbild öffnen.
     `placeholder` = Höhen-Klassen für den Platzhalter (wie im Design).
@@ -11,7 +11,12 @@
 <div {{ $attributes->class('relative overflow-hidden') }}>
     <template x-for="m in [{{ $item }}]" :key="m.slug">
         <div class="w-full">
-            <template x-if="m.media">
+            <template x-if="m.media && m.media.image">
+                <div class="w-full bg-white">
+                    <img :src="m.media.image" :alt="'Übungsbild: ' + m.name" class="mx-auto block h-auto max-h-[60vh] w-full object-contain">
+                </div>
+            </template>
+            <template x-if="m.media && !m.media.image">
                 <div class="relative w-full bg-black" x-data="{
                     full() {
                         const v = this.$refs.video;

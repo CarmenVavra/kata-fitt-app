@@ -64,13 +64,14 @@
                         <span class="stripes relative flex h-24 w-full items-end overflow-hidden px-3 py-2.5">
                             {{-- Vorschaubild statt laufender Videos im Raster --}}
                             <template x-if="e.media && e.media.poster">
-                                <img :src="e.media.poster" alt="" loading="lazy" class="absolute inset-0 size-full object-cover">
+                                <img :src="e.media.poster" alt="" loading="lazy" class="absolute"
+                                    :class="e.media.image ? 'bottom-0 right-0 top-0 h-full w-auto max-w-[55%] rounded-l-[14px] bg-white object-contain' : 'inset-0 size-full object-cover'">
                             </template>
                             <span class="relative inline-flex h-7 items-center rounded-full px-3 text-[13px] font-bold"
                                 :class="e.tone_class"
                                 x-text="e.category_label"></span>
                             <span x-show="e.is_own" class="absolute left-3 top-2.5 inline-flex h-6 items-center rounded-full bg-gold-soft px-2.5 text-xs font-bold text-gold-ink">Eigene</span>
-                            <span x-show="e.media" class="absolute bottom-2.5 right-3 inline-flex h-7 items-center gap-1 rounded-full bg-surface px-2.5 text-xs font-bold text-ink">
+                            <span x-show="e.media && !e.media.image" class="absolute bottom-2.5 right-3 inline-flex h-7 items-center gap-1 rounded-full bg-surface px-2.5 text-xs font-bold text-ink">
                                 <x-glyph name="play" :size="14" filled />Video
                             </span>
                             <span x-show="!e.media" class="absolute bottom-2.5 right-3 font-mono text-xs text-muted" aria-hidden="true">VIDEO</span>
